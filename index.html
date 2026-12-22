@@ -23,11 +23,31 @@
   html { -webkit-text-size-adjust: 100%; }
   body { background: var(--bg); color: var(--text); padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 14px); padding-left: var(--safe-left); padding-right: var(--safe-right); overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
 
+  /* --- Login Overlay --- */
+  .login-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .login-card {
+    background: #fff; border-radius: 16px; padding: 28px 22px;
+    width: 100%; max-width: 360px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .login-logo { font-size: 40px; text-align: center; margin-bottom: 8px; }
+  .login-card h2 { font-size: 18px; font-weight: 800; color: var(--navy); text-align: center; }
+  .login-sub { font-size: 12px; color: var(--muted); text-align: center; margin-bottom: 18px; }
+  .login-error { color: var(--red); font-size: 12px; font-weight: 600; min-height: 18px; margin-bottom: 6px; text-align: center; }
+
   .topbar { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); color: #fff; padding: calc(14px + var(--safe-top)) 16px 14px 16px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(15,23,42,0.18); display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-left: calc(16px + var(--safe-left)); padding-right: calc(16px + var(--safe-right)); }
   .topbar h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.3px; }
   .topbar span { font-size: 10.5px; color: #94a3b8; display: block; margin-top: 2px; }
   .badge-live { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(16,185,129,0.4); padding: 4px 9px; border-radius: 20px; font-size: 10.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
   .badge-live.offline { background: rgba(239,68,68,0.2); color: #f87171; border-color: rgba(239,68,68,0.4); }
+  .topbar-right { display: flex; align-items: center; gap: 6px; }
+  .logout-btn { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: 5px 9px; border-radius: 6px; font-size: 10.5px; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+  .user-chip { font-size: 10.5px; color: #cbd5e1; max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   .container { max-width: 680px; margin: 0 auto; padding: 12px; }
   .section { display: none; animation: fadeIn 0.2s ease; }
@@ -114,12 +134,35 @@
 </head>
 <body>
 
+<!-- LOGIN EKRANI -->
+<div id="login-overlay" class="login-overlay">
+  <div class="login-card">
+    <div class="login-logo">🍕</div>
+    <h2>VeLLino Ön Muhasebe</h2>
+    <p class="login-sub">Devam etmek için giriş yapın</p>
+    <div class="form-group">
+      <label>Kullanıcı Adı</label>
+      <input type="text" id="login-username" placeholder="örn: burak" autocomplete="username" autocapitalize="none" spellcheck="false">
+    </div>
+    <div class="form-group">
+      <label>Şifre</label>
+      <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <div id="login-error" class="login-error"></div>
+    <button class="btn btn-blue" id="login-btn" onclick="doLogin()">Giriş Yap</button>
+  </div>
+</div>
+
 <div class="topbar">
   <div>
     <h1>VeLLino Ön Muhasebe</h1>
     <span>Kasa, Cari, Veresiye & Platform Takip</span>
   </div>
-  <div class="badge-live" id="sync-badge">● BAĞLANIYOR...</div>
+  <div class="topbar-right">
+    <span class="user-chip" id="user-info"></span>
+    <div class="badge-live" id="sync-badge">● BAĞLANIYOR...</div>
+    <button class="logout-btn" onclick="doLogout()">Çıkış</button>
+  </div>
 </div>
 
 <div class="container">
@@ -357,8 +400,10 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, onValue, push, set, update, remove, get, runTransaction }
+import { getDatabase, ref, onValue, push, set, update, remove }
   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCh1A5TMlnQLwJg2PNkMGQffOxsKzTscZM",
@@ -373,6 +418,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
+const auth = getAuth(app);
 
 const TEDARIKCILER = ["Celikkayalar","Endy Ambalaj","Mustafa Hancıoğlu","Manav","Diğer Toptancı","Toptancı 6 (Boş)","Toptancı 7 (Boş)","Toptancı 8 (Boş)","Muhasebeci","Elektrik+Su+İnternet","Doğal Gaz","Aidat+Kira","İnternet","Kurye Taşıma Bedeli","Online Alışveriş","Online Alışveriş K","Tamirat Bakım","Sarf Malzemeleri","DGDR","Ekstra Gider 1 (Boş)","Ekstra Gider 2 (Boş)","Ekstra Gider 3 (Boş)"];
 const PERSONELLER = ["Per Yeni","EsO1","FA2","SaE3","DaB4","Per 1","Per 2","Per 3","Per 4"];
@@ -384,21 +430,15 @@ const DEFAULT_CARIS = [
   ...PERSONELLER.map((name, i) => ({ code: String(201 + i), name, type: "personel", isDefault: true }))
 ];
 
-// Firebase uzerinde tutulan state (onValue ile guncellenecek)
 let state = {
   devirPlat: 0,
-  caris: {},           // { key: {code, name, type, createdAt} }
-  cirolar: {},         // { key: {...} }
-  platformOdemeler: {},// { key: {...} }
-  giderler: {},        // { key: {...} }
-  veresiyeler: {}      // { key: {...} }
+  caris: {}, cirolar: {}, platformOdemeler: {}, giderler: {}, veresiyeler: {}
 };
 
-let currentUser = "anonim"; // Cihaz bazli, sonra gercek auth eklenebilir
 let editingCiroId = null, editingGiderId = null, editingVeresiyeId = null;
 let connected = false;
+let listenersAttached = false;
 
-// --- Yardimcilar ---
 function fmt(n) { return (n || 0).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ₺"; }
 function todayStr() { return new Date().toISOString().split("T")[0]; }
 function escAttr(s) { return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
@@ -408,18 +448,61 @@ function formatCreatedAt(iso) {
     return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
   } catch(e) { return ""; }
 }
-
-// Local'de hangi cihaz oldugumuzu tutalim (cakisma cozumu icin)
 function deviceId() {
   let id = localStorage.getItem("vellino_device_id");
   if (!id) { id = "dev_" + Math.random().toString(36).slice(2, 10); localStorage.setItem("vellino_device_id", id); }
   return id;
 }
 
-// --- Firebase dinleme ---
-function attachListeners() {
-  const base = ref(db);
+// ---------- AUTH ----------
+window.doLogin = async function() {
+  const username = document.getElementById("login-username").value.trim();
+  const password = document.getElementById("login-password").value;
+  const errEl = document.getElementById("login-error");
+  const btn = document.getElementById("login-btn");
+  errEl.textContent = "";
+  if (!username || !password) { errEl.textContent = "Kullanıcı adı ve şifre gerekli."; return; }
+  btn.disabled = true; btn.textContent = "Giriş yapılıyor...";
+  try {
+    await signInWithEmailAndPassword(auth, username + "@vellino.local", password);
+  } catch (e) {
+    let msg = "Giriş başarısız.";
+    if (e.code === "auth/invalid-credential" || e.code === "auth/wrong-password" || e.code === "auth/user-not-found")
+      msg = "Kullanıcı adı veya şifre hatalı.";
+    else if (e.code === "auth/too-many-requests")
+      msg = "Çok fazla deneme. Lütfen biraz bekleyin.";
+    errEl.textContent = msg;
+  } finally {
+    btn.disabled = false; btn.textContent = "Giriş Yap";
+  }
+};
 
+window.doLogout = async function() {
+  if (!confirm("Çıkış yapılsın mı?")) return;
+  try { await signOut(auth); } catch(e) {}
+  location.reload();
+};
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    document.getElementById("login-overlay").style.display = "none";
+    document.getElementById("user-info").textContent = user.email.replace("@vellino.local", "");
+    if (!listenersAttached) { attachListeners(); listenersAttached = true; }
+  } else {
+    document.getElementById("login-overlay").style.display = "flex";
+    document.getElementById("user-info").textContent = "";
+  }
+});
+
+document.getElementById("login-password").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") window.doLogin();
+});
+document.getElementById("login-username").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") document.getElementById("login-password").focus();
+});
+
+// ---------- DINLEME ----------
+function attachListeners() {
   onValue(ref(db, ".info/connected"), snap => {
     connected = !!snap.val();
     const badge = document.getElementById("sync-badge");
@@ -435,10 +518,8 @@ function attachListeners() {
   onValue(ref(db, "veresiyeler"), snap => { state.veresiyeler = snap.val() || {}; renderAll(); });
 }
 
-// --- Cari yardimcilari ---
-function customCarisArray() {
-  return Object.entries(state.caris || {}).map(([k, v]) => ({ key: k, ...v }));
-}
+// ---------- CARI ----------
+function customCarisArray() { return Object.entries(state.caris || {}).map(([k, v]) => ({ key: k, ...v })); }
 function getAllCaris() { return [...DEFAULT_CARIS, ...customCarisArray()]; }
 function findCariByCode(code) { return getAllCaris().find(c => c.code === String(code)); }
 function findCariByName(name) { return getAllCaris().find(c => c.name === name); }
@@ -477,7 +558,6 @@ function finalizeCariInput() {
   updateCariHint();
 }
 
-// --- Init ---
 function initUI() {
   const vSel = document.getElementById("v-isletme");
   vSel.innerHTML = ISLETMELER.map(x => `<option value="${x}">${x}</option>`).join("");
@@ -497,24 +577,24 @@ function adjustNavHeight() {
   else { nav.style.display = "grid"; document.body.style.paddingBottom = ""; }
 }
 
-function navTo(sec, btn) {
+window.navTo = function(sec, btn) {
   document.querySelectorAll(".section").forEach(el => el.classList.remove("active"));
   document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
   document.getElementById("sec-" + sec).classList.add("active");
   btn.classList.add("active");
   window.scrollTo({ top: 0, behavior: 'instant' });
-}
+};
 
-function switchSubTab(tab, btn) {
+window.switchSubTab = function(tab, btn) {
   document.querySelectorAll(".sub-tab").forEach(el => el.classList.remove("active"));
   btn.classList.add("active");
   document.getElementById("sub-tedarikci").style.display = tab === "tedarikci" ? "block" : "none";
   document.getElementById("sub-personel").style.display = tab === "personel" ? "block" : "none";
   document.getElementById("sub-musteri").style.display = tab === "musteri" ? "block" : "none";
-}
+};
 
-// --- CIRO ---
-async function addCiro() {
+// ---------- CIRO ----------
+window.addCiro = async function() {
   const tarih = document.getElementById("c-tarih").value;
   const nakit = Math.max(0, parseFloat(document.getElementById("c-nakit").value) || 0);
   const pos = Math.max(0, parseFloat(document.getElementById("c-pos").value) || 0);
@@ -526,13 +606,12 @@ async function addCiro() {
     if (editingCiroId) {
       await update(ref(db, "cirolar/" + editingCiroId), { tarih, nakit, pos, online, diger, updatedAt: now });
     } else {
-      const newRef = push(ref(db, "cirolar"));
-      await set(newRef, { tarih, nakit, pos, online, diger, createdAt: now, deviceId: deviceId() });
+      await set(push(ref(db, "cirolar")), { tarih, nakit, pos, online, diger, createdAt: now, deviceId: deviceId() });
     }
     resetCiroForm();
   } catch (e) { alert("Kayıt başarısız: " + e.message); }
-}
-function editCiro(id) {
+};
+window.editCiro = function(id) {
   const c = state.cirolar[id]; if (!c) return;
   editingCiroId = id;
   document.getElementById("c-tarih").value = c.tarih || todayStr();
@@ -543,25 +622,25 @@ function editCiro(id) {
   document.getElementById("btn-ciro-save").textContent = "Güncelle";
   document.getElementById("btn-ciro-cancel").style.display = "block";
   window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-function resetCiroForm() {
+};
+window.resetCiroForm = function() {
   editingCiroId = null;
   ["c-nakit","c-pos","c-online","c-diger"].forEach(id => document.getElementById(id).value = "");
   document.getElementById("btn-ciro-save").textContent = "+ Günlük Ciroyu Kaydet";
   document.getElementById("btn-ciro-cancel").style.display = "none";
-}
-async function delCiro(id) {
+};
+window.delCiro = async function(id) {
   if (!confirm("Bu ciro kaydı silinsin mi?")) return;
   try { await remove(ref(db, "cirolar/" + id)); } catch(e) { alert("Silme başarısız: " + e.message); }
-}
+};
 
-// --- PLATFORM ---
-async function saveDevir() {
+// ---------- PLATFORM ----------
+window.saveDevir = async function() {
   const v = Math.max(0, parseFloat(document.getElementById("plat-devir").value) || 0);
   try { await set(ref(db, "devirPlat"), v); alert("Devreden alacak güncellendi."); }
   catch(e) { alert("Güncelleme başarısız: " + e.message); }
-}
-async function addPlatformPay() {
+};
+window.addPlatformPay = async function() {
   const tarih = document.getElementById("p-tarih").value;
   const platform = document.getElementById("p-platform").value;
   const tutar = Math.max(0, parseFloat(document.getElementById("p-tutar").value) || 0);
@@ -572,14 +651,14 @@ async function addPlatformPay() {
     document.getElementById("p-tutar").value = ""; document.getElementById("p-not").value = "";
     alert("Ödeme kaydedildi.");
   } catch(e) { alert("Kayıt başarısız: " + e.message); }
-}
-async function delPlatformPay(id) {
+};
+window.delPlatformPay = async function(id) {
   if (!confirm("Bu platform ödeme kaydı silinsin mi?")) return;
   try { await remove(ref(db, "platformOdemeler/" + id)); } catch(e) { alert("Silme başarısız: " + e.message); }
-}
+};
 
-// --- GIDER ---
-async function addGider() {
+// ---------- GIDER ----------
+window.addGider = async function() {
   const tarih = document.getElementById("g-tarih").value;
   const kalem = document.getElementById("g-kalem").value.trim();
   const borc = Math.max(0, parseFloat(document.getElementById("g-borc").value) || 0);
@@ -597,8 +676,8 @@ async function addGider() {
     }
     resetGiderForm();
   } catch (e) { alert("Kayıt başarısız: " + e.message); }
-}
-function editGider(id) {
+};
+window.editGider = function(id) {
   const g = state.giderler[id]; if (!g) return;
   editingGiderId = id;
   document.getElementById("g-tarih").value = g.tarih || todayStr();
@@ -612,22 +691,22 @@ function editGider(id) {
   document.getElementById("btn-gider-save").textContent = "Güncelle";
   document.getElementById("btn-gider-cancel").style.display = "block";
   window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-function resetGiderForm() {
+};
+window.resetGiderForm = function() {
   editingGiderId = null;
   ["g-borc","g-odenen","g-not"].forEach(id => document.getElementById(id).value = "");
   document.getElementById("g-kalem-input").value = ""; document.getElementById("g-kalem").value = "";
   document.getElementById("g-kalem-hint").textContent = "";
   document.getElementById("btn-gider-save").textContent = "+ Hareketi Kaydet";
   document.getElementById("btn-gider-cancel").style.display = "none";
-}
-async function delGider(id) {
+};
+window.delGider = async function(id) {
   if (!confirm("Bu gider kaydı silinsin mi?")) return;
   try { await remove(ref(db, "giderler/" + id)); } catch(e) { alert("Silme başarısız: " + e.message); }
-}
+};
 
-// --- VERESIYE ---
-async function addVeresiye() {
+// ---------- VERESIYE ----------
+window.addVeresiye = async function() {
   const tarih = document.getElementById("v-tarih").value;
   const isletme = document.getElementById("v-isletme").value;
   const spco = Math.max(0, parseInt(document.getElementById("v-spco").value, 10) || 0);
@@ -646,8 +725,8 @@ async function addVeresiye() {
     }
     resetVeresiyeForm();
   } catch (e) { alert("Kayıt başarısız: " + e.message); }
-}
-function editVeresiye(id) {
+};
+window.editVeresiye = function(id) {
   const v = state.veresiyeler[id]; if (!v) return;
   editingVeresiyeId = id;
   document.getElementById("v-tarih").value = v.tarih || todayStr();
@@ -660,21 +739,21 @@ function editVeresiye(id) {
   document.getElementById("btn-veresiye-save").textContent = "Güncelle";
   document.getElementById("btn-veresiye-cancel").style.display = "block";
   window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-function resetVeresiyeForm() {
+};
+window.resetVeresiyeForm = function() {
   editingVeresiyeId = null;
   ["v-spco","v-spcb","v-kavo","v-kavb"].forEach(id => document.getElementById(id).value = "0");
   document.getElementById("v-odenen").value = "";
   document.getElementById("btn-veresiye-save").textContent = "+ Veresiye Kaydı Ekle";
   document.getElementById("btn-veresiye-cancel").style.display = "none";
-}
-async function delVeresiye(id) {
+};
+window.delVeresiye = async function(id) {
   if (!confirm("Bu veresiye kaydı silinsin mi?")) return;
   try { await remove(ref(db, "veresiyeler/" + id)); } catch(e) { alert("Silme başarısız: " + e.message); }
-}
+};
 
-// --- CARI ---
-async function addCari() {
+// ---------- CARI EKLE/SIL ----------
+window.addCari = async function() {
   const code = document.getElementById("new-cari-code").value.trim();
   const name = document.getElementById("new-cari-name").value.trim();
   const type = document.getElementById("new-cari-type").value;
@@ -689,18 +768,18 @@ async function addCari() {
     document.getElementById("new-cari-name").value = "";
     alert(`"${name}" carisi eklendi (kod: ${code}).`);
   } catch(e) { alert("Kayıt başarısız: " + e.message); }
-}
-async function delCari(key) {
+};
+window.delCari = async function(key) {
   const cari = state.caris[key]; if (!cari) return;
   const txCount = Object.values(state.giderler || {}).filter(g => g.kalem === cari.name).length;
   const msg = txCount > 0 ? `"${cari.name}" carisine ait ${txCount} hareket var. Cari silinirse özet tablosunda görünmez, ancak hareketler korunur. Devam edilsin mi?` : `"${cari.name}" carisi silinsin mi?`;
   if (!confirm(msg)) return;
   try { await remove(ref(db, "caris/" + key)); } catch(e) { alert("Silme başarısız: " + e.message); }
-}
+};
 
-// --- MODAL ---
-function closeModal() { document.getElementById("modal-overlay").style.display = "none"; document.body.style.overflow = ""; }
-function showCariHistory(name) {
+// ---------- MODAL ----------
+window.closeModal = function() { document.getElementById("modal-overlay").style.display = "none"; document.body.style.overflow = ""; };
+window.showCariHistory = function(name) {
   const cari = findCariByName(name);
   const entries = Object.entries(state.giderler || {});
   const rows = entries.filter(([k, g]) => g.kalem === name).map(([k, g]) => ({ id: k, ...g }))
@@ -717,8 +796,8 @@ function showCariHistory(name) {
   document.getElementById("modal-title").textContent = cari ? `${cari.code} - ${cari.name}` : name;
   document.getElementById("modal-body").innerHTML = html;
   document.getElementById("modal-overlay").style.display = "flex"; document.body.style.overflow = "hidden";
-}
-function showVeresiyeHistory(isletme) {
+};
+window.showVeresiyeHistory = function(isletme) {
   const rows = Object.entries(state.veresiyeler || {}).filter(([k,v]) => v.isletme === isletme).map(([k,v]) => ({ id: k, ...v }))
     .sort((a,b) => { const da = a.tarih || '', db = b.tarih || ''; if (db !== da) return db.localeCompare(da); return (b.createdAt || '').localeCompare(a.createdAt || ''); });
   let html = `<div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Toplam <strong>${rows.length}</strong> hareket</div>`;
@@ -734,9 +813,9 @@ function showVeresiyeHistory(isletme) {
   document.getElementById("modal-title").textContent = isletme;
   document.getElementById("modal-body").innerHTML = html;
   document.getElementById("modal-overlay").style.display = "flex"; document.body.style.overflow = "hidden";
-}
+};
 
-// --- RENDER ---
+// ---------- RENDER ----------
 function renderCustomCaris() {
   const custom = customCarisArray();
   const card = document.getElementById("custom-cari-list-card");
@@ -859,7 +938,7 @@ function renderAll() {
   renderRecentActivity();
 }
 
-// --- Yedekleme ---
+// ---------- YEDEKLEME ----------
 function collectStateForExport() {
   return {
     devirPlat: state.devirPlat,
@@ -870,14 +949,14 @@ function collectStateForExport() {
     veresiyeler: Object.values(state.veresiyeler || {})
   };
 }
-function exportBackup() {
+window.exportBackup = function() {
   const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(collectStateForExport(), null, 2));
   const a = document.createElement("a");
   a.setAttribute("href", dataStr);
   a.setAttribute("download", "VeLLino_Muhasebe_Yedek_" + new Date().toISOString().slice(0,10) + ".json");
   document.body.appendChild(a); a.click(); a.remove();
-}
-async function importBackup(ev) {
+};
+window.importBackup = async function(ev) {
   const file = ev.target.files[0]; if (!file) return;
   const reader = new FileReader();
   reader.onload = async function(e) {
@@ -892,45 +971,21 @@ async function importBackup(ev) {
         if (findCariByCode(c.code) || findCariByName(c.name)) continue;
         await set(push(ref(db, "caris")), { code: String(c.code), name: c.name, type: c.type === "personel" ? "personel" : "tedarikci", createdAt: c.createdAt || now, deviceId: dev });
       }
-      for (const c of (imported.cirolar || [])) {
-        const { id, ...rest } = c;
-        await set(push(ref(db, "cirolar")), { ...rest, createdAt: rest.createdAt || now, deviceId: dev });
-      }
-      for (const p of (imported.platformOdemeler || [])) {
-        const { id, ...rest } = p;
-        await set(push(ref(db, "platformOdemeler")), { ...rest, createdAt: rest.createdAt || now, deviceId: dev });
-      }
-      for (const g of (imported.giderler || [])) {
-        const { id, ...rest } = g;
-        await set(push(ref(db, "giderler")), { ...rest, createdAt: rest.createdAt || now, deviceId: dev });
-      }
-      for (const v of (imported.veresiyeler || [])) {
-        const { id, ...rest } = v;
-        await set(push(ref(db, "veresiyeler")), { ...rest, createdAt: rest.createdAt || now, deviceId: dev });
-      }
+      for (const c of (imported.cirolar || [])) { const { id, ...rest } = c; await set(push(ref(db, "cirolar")), { ...rest, createdAt: rest.createdAt || now, deviceId: dev }); }
+      for (const p of (imported.platformOdemeler || [])) { const { id, ...rest } = p; await set(push(ref(db, "platformOdemeler")), { ...rest, createdAt: rest.createdAt || now, deviceId: dev }); }
+      for (const g of (imported.giderler || [])) { const { id, ...rest } = g; await set(push(ref(db, "giderler")), { ...rest, createdAt: rest.createdAt || now, deviceId: dev }); }
+      for (const v of (imported.veresiyeler || [])) { const { id, ...rest } = v; await set(push(ref(db, "veresiyeler")), { ...rest, createdAt: rest.createdAt || now, deviceId: dev }); }
       alert("Yedek başarıyla yüklendi ve buluta eklendi!");
     } catch (err) { alert("Dosya okunamadı veya geçersiz yedek: " + err.message); }
     finally { ev.target.value = ""; }
   };
   reader.readAsText(file);
-}
-
-// Global'e ac (inline onclick icin)
-window.navTo = navTo;
-window.switchSubTab = switchSubTab;
-window.addCiro = addCiro; window.editCiro = editCiro; window.resetCiroForm = resetCiroForm; window.delCiro = delCiro;
-window.saveDevir = saveDevir; window.addPlatformPay = addPlatformPay; window.delPlatformPay = delPlatformPay;
-window.addGider = addGider; window.editGider = editGider; window.resetGiderForm = resetGiderForm; window.delGider = delGider;
-window.addVeresiye = addVeresiye; window.editVeresiye = editVeresiye; window.resetVeresiyeForm = resetVeresiyeForm; window.delVeresiye = delVeresiye;
-window.addCari = addCari; window.delCari = delCari;
-window.closeModal = closeModal; window.showCariHistory = showCariHistory; window.showVeresiyeHistory = showVeresiyeHistory;
-window.exportBackup = exportBackup; window.importBackup = importBackup;
+};
 
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 document.addEventListener("focusin", e => { const t = e.target; if (!t.matches("input, select, textarea")) return; setTimeout(() => { try { t.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (err) {} }, 250); });
 
 initUI();
-attachListeners();
 renderAll();
 </script>
 </body>
