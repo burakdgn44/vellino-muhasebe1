@@ -23,18 +23,8 @@
   html { -webkit-text-size-adjust: 100%; }
   body { background: var(--bg); color: var(--text); padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 14px); padding-left: var(--safe-left); padding-right: var(--safe-right); overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
 
-  /* --- Login Overlay --- */
-  .login-overlay {
-    position: fixed; inset: 0; z-index: 9999;
-    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
-    display: flex; align-items: center; justify-content: center;
-    padding: 20px;
-  }
-  .login-card {
-    background: #fff; border-radius: 16px; padding: 28px 22px;
-    width: 100%; max-width: 360px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-  }
+  .login-overlay { position: fixed; inset: 0; z-index: 9999; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .login-card { background: #fff; border-radius: 16px; padding: 28px 22px; width: 100%; max-width: 360px; box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
   .login-logo { font-size: 40px; text-align: center; margin-bottom: 8px; }
   .login-card h2 { font-size: 18px; font-weight: 800; color: var(--navy); text-align: center; }
   .login-sub { font-size: 12px; color: var(--muted); text-align: center; margin-bottom: 18px; }
@@ -93,6 +83,10 @@
   .btn-danger { background: var(--red); }
   .btn-ghost { background: #e2e8f0; color: var(--navy); }
 
+  .range-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .range-btn { flex: 1 1 auto; padding: 8px 10px; border: 1px solid var(--border); background: #fff; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; min-height: 38px; touch-action: manipulation; }
+  .range-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
   .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -4px; padding: 0 4px; }
   table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
   th { background: #f8fafc; color: var(--muted); font-weight: 700; text-align: left; padding: 9px 8px; border-bottom: 1.5px solid var(--border); font-size: 10.5px; text-transform: uppercase; white-space: nowrap; }
@@ -134,7 +128,6 @@
 </head>
 <body>
 
-<!-- LOGIN EKRANI -->
 <div id="login-overlay" class="login-overlay">
   <div class="login-card">
     <div class="login-logo">🍕</div>
@@ -167,10 +160,27 @@
 
 <div class="container">
 
-  <!-- 1. PANEL -->
+  <!-- 1. PANEL / RAPOR -->
   <div id="sec-panel" class="section active">
+    <div class="card">
+      <div class="card-title">Rapor Aralığı</div>
+      <div class="range-btns">
+        <button class="range-btn active" onclick="setReportMode('all', this)">Tümü</button>
+        <button class="range-btn" onclick="setReportMode('today', this)">Bugün</button>
+        <button class="range-btn" onclick="setReportMode('yesterday', this)">Dün</button>
+        <button class="range-btn" onclick="setReportMode('week', this)">Bu Hafta</button>
+        <button class="range-btn" onclick="setReportMode('month', this)">Bu Ay</button>
+      </div>
+      <div class="form-row" style="margin-top:10px">
+        <div class="form-group"><label>Başlangıç</label><input type="date" id="rep-from" onchange="setCustomRange()"></div>
+        <div class="form-group"><label>Bitiş</label><input type="date" id="rep-to" onchange="setCustomRange()"></div>
+      </div>
+      <div id="rep-range-info" style="font-size:11px;color:var(--muted);margin-bottom:8px;"></div>
+      <button class="btn btn-blue" onclick="exportReportCSV()">Raporu CSV İndir (Excel)</button>
+    </div>
+
     <div class="kpi-grid">
-      <div class="kpi-card kpi-green"><div class="kpi-lbl">Toplam Net Ciro</div><div class="kpi-val" id="kpi-net-ciro">0,00 ₺</div></div>
+      <div class="kpi-card kpi-green"><div class="kpi-lbl">Net Ciro</div><div class="kpi-val" id="kpi-net-ciro">0,00 ₺</div></div>
       <div class="kpi-card kpi-amber"><div class="kpi-lbl">Toplam Giderler</div><div class="kpi-val" id="kpi-gider">0,00 ₺</div></div>
       <div class="kpi-card kpi-indigo"><div class="kpi-lbl">Net Kâr / Zarar</div><div class="kpi-val" id="kpi-kar">0,00 ₺</div></div>
       <div class="kpi-card kpi-red"><div class="kpi-lbl">Kalan Borçlar</div><div class="kpi-val" id="kpi-borc">0,00 ₺</div></div>
@@ -380,12 +390,12 @@
 
 </div>
 
-<div class="bottom-nav">
-  <button class="nav-btn active" onclick="navTo('panel', this)"><span class="nav-icon">📊</span><span>Panel</span></button>
-  <button class="nav-btn" onclick="navTo('ciro', this)"><span class="nav-icon">💰</span><span>Ciro</span></button>
-  <button class="nav-btn" onclick="navTo('gider', this)"><span class="nav-icon">🧾</span><span>Girdiler</span></button>
-  <button class="nav-btn" onclick="navTo('veresiye', this)"><span class="nav-icon">🍕</span><span>Veresiye</span></button>
-  <button class="nav-btn" onclick="navTo('cari', this)"><span class="nav-icon">👥</span><span>Cariler</span></button>
+<div class="bottom-nav" id="bottom-nav">
+  <button class="nav-btn active" data-sec="panel" onclick="navTo('panel', this)"><span class="nav-icon">📊</span><span>Panel</span></button>
+  <button class="nav-btn" data-sec="ciro" onclick="navTo('ciro', this)"><span class="nav-icon">💰</span><span>Ciro</span></button>
+  <button class="nav-btn" data-sec="gider" onclick="navTo('gider', this)"><span class="nav-icon">🧾</span><span>Girdiler</span></button>
+  <button class="nav-btn" data-sec="veresiye" onclick="navTo('veresiye', this)"><span class="nav-icon">🍕</span><span>Veresiye</span></button>
+  <button class="nav-btn" data-sec="cari" onclick="navTo('cari', this)"><span class="nav-icon">👥</span><span>Cariler</span></button>
 </div>
 
 <div id="modal-overlay" class="modal-overlay" style="display:none" onclick="if(event.target===this)closeModal()">
@@ -400,7 +410,7 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, onValue, push, set, update, remove }
+import { getDatabase, ref, onValue, push, set, update, remove, get }
   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut }
   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -430,11 +440,9 @@ const DEFAULT_CARIS = [
   ...PERSONELLER.map((name, i) => ({ code: String(201 + i), name, type: "personel", isDefault: true }))
 ];
 
-let state = {
-  devirPlat: 0,
-  caris: {}, cirolar: {}, platformOdemeler: {}, giderler: {}, veresiyeler: {}
-};
-
+let state = { devirPlat: 0, caris: {}, cirolar: {}, platformOdemeler: {}, giderler: {}, veresiyeler: {} };
+let currentUser = null;
+let reportFilter = { mode: 'all', from: '', to: '' };
 let editingCiroId = null, editingGiderId = null, editingVeresiyeId = null;
 let connected = false;
 let listenersAttached = false;
@@ -453,8 +461,45 @@ function deviceId() {
   if (!id) { id = "dev_" + Math.random().toString(36).slice(2, 10); localStorage.setItem("vellino_device_id", id); }
   return id;
 }
+function isAdmin() { return currentUser && currentUser.role === 'admin'; }
 
-// ---------- AUTH ----------
+// ---------- PROFIL ----------
+async function ensureProfile(user) {
+  const uid = user.uid;
+  const snap = await get(ref(db, 'users/' + uid));
+  if (snap.exists()) return snap.val();
+  const usersSnap = await get(ref(db, 'users'));
+  const uname = user.email.replace('@vellino.local','');
+  if (!usersSnap.exists()) {
+    const profile = { role: 'admin', name: uname };
+    await set(ref(db, 'users/' + uid), profile);
+    return profile;
+  }
+  let name = '';
+  while (!name) {
+    const v = prompt("Adınızı girin (kayıtlarda 'Giren' olarak görünecek):", uname);
+    if (v === null) { name = uname; break; }
+    name = v.trim();
+  }
+  const profile = { role: 'personel', name };
+  await set(ref(db, 'users/' + uid), profile);
+  return profile;
+}
+
+function applyRoleUI() {
+  if (!currentUser) return;
+  if (!isAdmin()) {
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      if (b.dataset.sec !== 'veresiye') b.style.display = 'none';
+    });
+    document.getElementById('bottom-nav').style.gridTemplateColumns = '1fr';
+    document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+    document.getElementById('sec-veresiye').classList.add('active');
+    const vb = document.querySelector('.nav-btn[data-sec="veresiye"]');
+    if (vb) vb.classList.add('active');
+  }
+}
+
 window.doLogin = async function() {
   const username = document.getElementById("login-username").value.trim();
   const password = document.getElementById("login-password").value;
@@ -483,12 +528,22 @@ window.doLogout = async function() {
   location.reload();
 };
 
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, async (user) => {
   if (user) {
-    document.getElementById("login-overlay").style.display = "none";
-    document.getElementById("user-info").textContent = user.email.replace("@vellino.local", "");
-    if (!listenersAttached) { attachListeners(); listenersAttached = true; }
+    try {
+      const profile = await ensureProfile(user);
+      currentUser = { uid: user.uid, email: user.email, name: profile.name, role: profile.role };
+      document.getElementById("login-overlay").style.display = "none";
+      const chip = document.getElementById("user-info");
+      chip.textContent = currentUser.name;
+      chip.title = currentUser.role === 'admin' ? 'Yönetici' : 'Personel';
+      applyRoleUI();
+      if (!listenersAttached) { attachListeners(); listenersAttached = true; }
+    } catch (e) {
+      alert("Profil yüklenemedi: " + e.message + "\nKuralları yayınladığınızdan emin olun.");
+    }
   } else {
+    currentUser = null;
     document.getElementById("login-overlay").style.display = "flex";
     document.getElementById("user-info").textContent = "";
   }
@@ -510,12 +565,59 @@ function attachListeners() {
     else { badge.textContent = "● ÇEVRİMDIŞI"; badge.classList.add("offline"); }
   });
 
-  onValue(ref(db, "devirPlat"), snap => { state.devirPlat = Number(snap.val()) || 0; document.getElementById("plat-devir").value = state.devirPlat || ""; renderAll(); });
-  onValue(ref(db, "caris"), snap => { state.caris = snap.val() || {}; renderCariDatalist(); renderAll(); });
-  onValue(ref(db, "cirolar"), snap => { state.cirolar = snap.val() || {}; renderAll(); });
-  onValue(ref(db, "platformOdemeler"), snap => { state.platformOdemeler = snap.val() || {}; renderAll(); });
-  onValue(ref(db, "giderler"), snap => { state.giderler = snap.val() || {}; renderAll(); });
   onValue(ref(db, "veresiyeler"), snap => { state.veresiyeler = snap.val() || {}; renderAll(); });
+
+  if (isAdmin()) {
+    onValue(ref(db, "devirPlat"), snap => { state.devirPlat = Number(snap.val()) || 0; document.getElementById("plat-devir").value = state.devirPlat || ""; renderAll(); });
+    onValue(ref(db, "caris"), snap => { state.caris = snap.val() || {}; renderCariDatalist(); renderAll(); });
+    onValue(ref(db, "cirolar"), snap => { state.cirolar = snap.val() || {}; renderAll(); });
+    onValue(ref(db, "platformOdemeler"), snap => { state.platformOdemeler = snap.val() || {}; renderAll(); });
+    onValue(ref(db, "giderler"), snap => { state.giderler = snap.val() || {}; renderAll(); });
+  }
+}
+
+// ---------- RAPOR FILTRESI ----------
+function pad2(n){ return String(n).padStart(2,'0'); }
+function dstr(d){ return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()); }
+
+window.setReportMode = function(mode, btn) {
+  document.querySelectorAll('.range-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const today = new Date();
+  let from = '', to = '';
+  if (mode === 'today') { from = to = dstr(today); }
+  else if (mode === 'yesterday') { const y = new Date(today); y.setDate(y.getDate()-1); from = to = dstr(y); }
+  else if (mode === 'week') { const d = new Date(today); const day = (d.getDay()+6)%7; d.setDate(d.getDate()-day); from = dstr(d); to = dstr(today); }
+  else if (mode === 'month') { const d = new Date(today.getFullYear(), today.getMonth(), 1); from = dstr(d); to = dstr(today); }
+  reportFilter = { mode, from, to };
+  document.getElementById('rep-from').value = from;
+  document.getElementById('rep-to').value = to;
+  updateRangeInfo();
+  renderAll();
+};
+
+window.setCustomRange = function() {
+  const from = document.getElementById('rep-from').value;
+  const to = document.getElementById('rep-to').value;
+  document.querySelectorAll('.range-btn').forEach(b => b.classList.remove('active'));
+  reportFilter = { mode: 'custom', from, to };
+  updateRangeInfo();
+  renderAll();
+};
+
+function updateRangeInfo() {
+  const el = document.getElementById('rep-range-info');
+  if (!el) return;
+  if (reportFilter.mode === 'all') el.textContent = 'Tüm zamanlar gösteriliyor.';
+  else el.textContent = 'Aralık: ' + (reportFilter.from || '...') + ' → ' + (reportFilter.to || '...');
+}
+
+function inReportRange(tarih) {
+  if (reportFilter.mode === 'all') return true;
+  if (!tarih) return false;
+  if (reportFilter.from && tarih < reportFilter.from) return false;
+  if (reportFilter.to && tarih > reportFilter.to) return false;
+  return true;
 }
 
 // ---------- CARI ----------
@@ -567,6 +669,7 @@ function initUI() {
   gInp.addEventListener("input", updateCariHint);
   gInp.addEventListener("blur", finalizeCariInput);
   if (window.visualViewport) { window.visualViewport.addEventListener("resize", adjustNavHeight); adjustNavHeight(); }
+  updateRangeInfo();
 }
 
 function adjustNavHeight() {
@@ -604,9 +707,9 @@ window.addCiro = async function() {
   const now = new Date().toISOString();
   try {
     if (editingCiroId) {
-      await update(ref(db, "cirolar/" + editingCiroId), { tarih, nakit, pos, online, diger, updatedAt: now });
+      await update(ref(db, "cirolar/" + editingCiroId), { tarih, nakit, pos, online, diger, updatedAt: now, updatedByName: currentUser.name });
     } else {
-      await set(push(ref(db, "cirolar")), { tarih, nakit, pos, online, diger, createdAt: now, deviceId: deviceId() });
+      await set(push(ref(db, "cirolar")), { tarih, nakit, pos, online, diger, createdAt: now, createdByName: currentUser.name, createdByUid: currentUser.uid, deviceId: deviceId() });
     }
     resetCiroForm();
   } catch (e) { alert("Kayıt başarısız: " + e.message); }
@@ -647,7 +750,7 @@ window.addPlatformPay = async function() {
   const not = document.getElementById("p-not").value;
   if (!tarih || tutar <= 0) return alert("Lütfen tarih ve yatan tutarı girin.");
   try {
-    await set(push(ref(db, "platformOdemeler")), { tarih, platform, tutar, not, createdAt: new Date().toISOString(), deviceId: deviceId() });
+    await set(push(ref(db, "platformOdemeler")), { tarih, platform, tutar, not, createdAt: new Date().toISOString(), createdByName: currentUser.name, createdByUid: currentUser.uid, deviceId: deviceId() });
     document.getElementById("p-tutar").value = ""; document.getElementById("p-not").value = "";
     alert("Ödeme kaydedildi.");
   } catch(e) { alert("Kayıt başarısız: " + e.message); }
@@ -670,9 +773,9 @@ window.addGider = async function() {
   const now = new Date().toISOString();
   try {
     if (editingGiderId) {
-      await update(ref(db, "giderler/" + editingGiderId), { tarih, kalem, yontem, borc, odenen, not, updatedAt: now });
+      await update(ref(db, "giderler/" + editingGiderId), { tarih, kalem, yontem, borc, odenen, not, updatedAt: now, updatedByName: currentUser.name });
     } else {
-      await set(push(ref(db, "giderler")), { tarih, kalem, yontem, borc, odenen, not, createdAt: now, deviceId: deviceId() });
+      await set(push(ref(db, "giderler")), { tarih, kalem, yontem, borc, odenen, not, createdAt: now, createdByName: currentUser.name, createdByUid: currentUser.uid, deviceId: deviceId() });
     }
     resetGiderForm();
   } catch (e) { alert("Kayıt başarısız: " + e.message); }
@@ -719,9 +822,9 @@ window.addVeresiye = async function() {
   const now = new Date().toISOString();
   try {
     if (editingVeresiyeId) {
-      await update(ref(db, "veresiyeler/" + editingVeresiyeId), { tarih, isletme, spco, spcb, kavo, kavb, odenen, updatedAt: now });
+      await update(ref(db, "veresiyeler/" + editingVeresiyeId), { tarih, isletme, spco, spcb, kavo, kavb, odenen, updatedAt: now, updatedByName: currentUser.name });
     } else {
-      await set(push(ref(db, "veresiyeler")), { tarih, isletme, spco, spcb, kavo, kavb, odenen, createdAt: now, deviceId: deviceId() });
+      await set(push(ref(db, "veresiyeler")), { tarih, isletme, spco, spcb, kavo, kavb, odenen, createdAt: now, createdByName: currentUser.name, createdByUid: currentUser.uid, deviceId: deviceId() });
     }
     resetVeresiyeForm();
   } catch (e) { alert("Kayıt başarısız: " + e.message); }
@@ -763,7 +866,7 @@ window.addCari = async function() {
   const byCode = findCariByCode(code); if (byCode) return alert(`"${code}" kodu zaten kullanılıyor: ${byCode.name}`);
   const byName = findCariByName(name); if (byName) return alert(`"${name}" adı zaten mevcut (kod: ${byName.code}).`);
   try {
-    await set(push(ref(db, "caris")), { code, name, type, createdAt: new Date().toISOString(), deviceId: deviceId() });
+    await set(push(ref(db, "caris")), { code, name, type, createdAt: new Date().toISOString(), createdByName: currentUser.name, deviceId: deviceId() });
     document.getElementById("new-cari-code").value = "";
     document.getElementById("new-cari-name").value = "";
     alert(`"${name}" carisi eklendi (kod: ${code}).`);
@@ -789,8 +892,8 @@ window.showCariHistory = function(name) {
   html += `Toplam <strong>${rows.length}</strong> hareket</div>`;
   if (rows.length === 0) html += `<p style="text-align:center;color:var(--muted);padding:24px 0;">Bu cariye ait hareket bulunmuyor.</p>`;
   else {
-    html += `<div class="table-wrap"><table><thead><tr><th>Tarih / Eklendi</th><th>İşlem</th><th class="num">Borç</th><th class="num">Ödenen</th><th>Not</th></tr></thead><tbody>`;
-    rows.forEach(g => { html += `<tr><td>${g.tarih||'-'}<br><span style="font-size:9.5px;color:var(--muted)">${formatCreatedAt(g.createdAt)||'-'}</span></td><td style="font-size:11px">${g.yontem||'-'}</td><td class="num">${fmt(g.borc)}</td><td class="num" style="color:var(--green)">${fmt(g.odenen)}</td><td style="font-size:11px;color:var(--muted)">${g.not||'-'}</td></tr>`; });
+    html += `<div class="table-wrap"><table><thead><tr><th>Tarih / Eklendi</th><th>İşlem</th><th class="num">Borç</th><th class="num">Ödenen</th><th>Giren</th><th>Not</th></tr></thead><tbody>`;
+    rows.forEach(g => { html += `<tr><td>${g.tarih||'-'}<br><span style="font-size:9.5px;color:var(--muted)">${formatCreatedAt(g.createdAt)||'-'}</span></td><td style="font-size:11px">${g.yontem||'-'}</td><td class="num">${fmt(g.borc)}</td><td class="num" style="color:var(--green)">${fmt(g.odenen)}</td><td style="font-size:11px">${g.createdByName||'-'}</td><td style="font-size:11px;color:var(--muted)">${g.not||'-'}</td></tr>`; });
     html += `</tbody></table></div>`;
   }
   document.getElementById("modal-title").textContent = cari ? `${cari.code} - ${cari.name}` : name;
@@ -803,10 +906,10 @@ window.showVeresiyeHistory = function(isletme) {
   let html = `<div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Toplam <strong>${rows.length}</strong> hareket</div>`;
   if (rows.length === 0) html += `<p style="text-align:center;color:var(--muted);padding:24px 0;">Bu işletmeye ait veresiye kaydı yok.</p>`;
   else {
-    html += `<div class="table-wrap"><table><thead><tr><th>Tarih / Eklendi</th><th>Ürünler</th><th class="num">Tutar</th><th class="num">Ödenen</th></tr></thead><tbody>`;
+    html += `<div class="table-wrap"><table><thead><tr><th>Tarih / Eklendi</th><th>Ürünler</th><th class="num">Tutar</th><th class="num">Ödenen</th><th>Giren</th></tr></thead><tbody>`;
     rows.forEach(v => {
       const tutar = v.spco*FIYATLAR.spco + v.spcb*FIYATLAR.spcb + v.kavo*FIYATLAR.kavo + v.kavb*FIYATLAR.kavb;
-      html += `<tr><td>${v.tarih||'-'}<br><span style="font-size:9.5px;color:var(--muted)">${formatCreatedAt(v.createdAt)||'-'}</span></td><td style="font-size:11px">S:${v.spco}/${v.spcb} K:${v.kavo}/${v.kavb}</td><td class="num">${fmt(tutar)}</td><td class="num" style="color:var(--green)">${fmt(v.odenen)}</td></tr>`;
+      html += `<tr><td>${v.tarih||'-'}<br><span style="font-size:9.5px;color:var(--muted)">${formatCreatedAt(v.createdAt)||'-'}</span></td><td style="font-size:11px">S:${v.spco}/${v.spcb} K:${v.kavo}/${v.kavb}</td><td class="num">${fmt(tutar)}</td><td class="num" style="color:var(--green)">${fmt(v.odenen)}</td><td style="font-size:11px">${v.createdByName||'-'}</td></tr>`;
     });
     html += `</tbody></table></div>`;
   }
@@ -829,9 +932,9 @@ function renderCustomCaris() {
 
 function renderRecentActivity() {
   const all = [];
-  Object.entries(state.cirolar || {}).forEach(([k,c]) => all.push({ type:'Ciro', tarih:c.tarih, createdAt:c.createdAt, label:'Ciro', amount:c.nakit+c.pos+c.online*0.87+c.diger }));
-  Object.entries(state.giderler || {}).forEach(([k,g]) => all.push({ type:'Girdi', tarih:g.tarih, createdAt:g.createdAt, label:`${g.kalem}${g.borc?' (borç)':''}${g.odenen?' (ödeme)':''}`, amount:g.borc||g.odenen }));
-  Object.entries(state.veresiyeler || {}).forEach(([k,v]) => all.push({ type:'Veresiye', tarih:v.tarih, createdAt:v.createdAt, label:`${v.isletme} - ${v.spco+v.spcb+v.kavo+v.kavb} adet`, amount:v.spco*FIYATLAR.spco+v.spcb*FIYATLAR.spcb+v.kavo*FIYATLAR.kavo+v.kavb*FIYATLAR.kavb }));
+  Object.entries(state.cirolar || {}).forEach(([k,c]) => all.push({ type:'Ciro', tarih:c.tarih, createdAt:c.createdAt, by:c.createdByName, label:'Ciro', amount:c.nakit+c.pos+c.online*0.87+c.diger }));
+  Object.entries(state.giderler || {}).forEach(([k,g]) => all.push({ type:'Girdi', tarih:g.tarih, createdAt:g.createdAt, by:g.createdByName, label:`${g.kalem}${g.borc?' (borç)':''}${g.odenen?' (ödeme)':''}`, amount:g.borc||g.odenen }));
+  Object.entries(state.veresiyeler || {}).forEach(([k,v]) => all.push({ type:'Veresiye', tarih:v.tarih, createdAt:v.createdAt, by:v.createdByName, label:`${v.isletme} - ${v.spco+v.spcb+v.kavo+v.kavb} adet`, amount:v.spco*FIYATLAR.spco+v.spcb*FIYATLAR.spcb+v.kavo*FIYATLAR.kavo+v.kavb*FIYATLAR.kavb }));
   all.sort((a,b) => { const ta = a.createdAt || (a.tarih ? a.tarih+'T00:00:00' : ''); const tb = b.createdAt || (b.tarih ? b.tarih+'T00:00:00' : ''); return tb.localeCompare(ta); });
   const recent = all.slice(0, 8);
   if (recent.length === 0) { document.getElementById("recent-activity").innerHTML = `<p style="text-align:center;color:var(--muted);padding:10px;font-size:12px;">Henüz hareket yok.</p>`; return; }
@@ -841,26 +944,31 @@ function renderRecentActivity() {
       <div style="min-width:0;flex:1;">
         <span class="pill" style="background:${colorFor(r.type)}20;color:${colorFor(r.type)}">${r.type}</span>
         <span style="margin-left:6px;font-size:12.5px;">${r.label}</span>
-        <br><span style="font-size:10px;color:var(--muted)">${r.tarih||'-'}${r.createdAt?' • '+formatCreatedAt(r.createdAt):''}</span>
+        <br><span style="font-size:10px;color:var(--muted)">${r.tarih||'-'}${r.createdAt?' • '+formatCreatedAt(r.createdAt):''}${r.by?' • Giren: '+r.by:''}</span>
       </div>
       <div style="font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12.5px;">${fmt(r.amount)}</div>
     </div>`).join("");
 }
 
 function renderAll() {
+  const cirolarF = Object.values(state.cirolar || {}).filter(c => inReportRange(c.tarih));
+  const giderlerF = Object.values(state.giderler || {}).filter(g => inReportRange(g.tarih));
+  const veresiyelerF = Object.values(state.veresiyeler || {}).filter(v => inReportRange(v.tarih));
+  const platF = Object.values(state.platformOdemeler || {}).filter(p => inReportRange(p.tarih));
+
   let tNakit=0, tPos=0, tOnBrut=0, tDiger=0;
-  Object.values(state.cirolar || {}).forEach(c => { tNakit+=c.nakit; tPos+=c.pos; tOnBrut+=c.online; tDiger+=c.diger; });
+  cirolarF.forEach(c => { tNakit+=c.nakit; tPos+=c.pos; tOnBrut+=c.online; tDiger+=c.diger; });
   const tOnNet = tOnBrut * 0.87;
   const tNetCiro = tNakit + tPos + tOnNet + tDiger;
-  const tPlatYatan = Object.values(state.platformOdemeler || {}).reduce((a,b) => a + b.tutar, 0);
-  const platKalan = (state.devirPlat || 0) + tOnNet - tPlatYatan;
+  const tPlatYatan = platF.reduce((a,b) => a + b.tutar, 0);
+  const platKalan = (reportFilter.mode === 'all' ? (state.devirPlat || 0) : 0) + tOnNet - tPlatYatan;
 
   let tedBorc=0, tedOdenen=0, perBorc=0, perOdenen=0;
-  Object.values(state.giderler || {}).forEach(g => { if (isPersonel(g.kalem)) { perBorc+=g.borc; perOdenen+=g.odenen; } else { tedBorc+=g.borc; tedOdenen+=g.odenen; } });
+  giderlerF.forEach(g => { if (isPersonel(g.kalem)) { perBorc+=g.borc; perOdenen+=g.odenen; } else { tedBorc+=g.borc; tedOdenen+=g.odenen; } });
   const topGider = tedBorc + perBorc, topOdenen = tedOdenen + perOdenen, kalanBorc = topGider - topOdenen;
 
   let verTopBorc=0, verTopOdenen=0;
-  Object.values(state.veresiyeler || {}).forEach(v => { const t = v.spco*FIYATLAR.spco + v.spcb*FIYATLAR.spcb + v.kavo*FIYATLAR.kavo + v.kavb*FIYATLAR.kavb; verTopBorc+=t; verTopOdenen+=v.odenen; });
+  veresiyelerF.forEach(v => { const t = v.spco*FIYATLAR.spco + v.spcb*FIYATLAR.spcb + v.kavo*FIYATLAR.kavo + v.kavb*FIYATLAR.kavb; verTopBorc+=t; verTopOdenen+=v.odenen; });
   const verKalan = verTopBorc - verTopOdenen;
   const netKar = tNetCiro - topGider;
 
@@ -883,26 +991,30 @@ function renderAll() {
   const platEntries = Object.entries(state.platformOdemeler || {}).map(([k,p]) => ({ id:k, ...p })).sort((a,b) => (b.tarih||'').localeCompare(a.tarih||''));
   document.getElementById("tbl-plat").innerHTML = platEntries.length === 0
     ? `<tr><td colspan="3" style="text-align:center;color:var(--muted);font-size:12px;">Henüz yatan platform ödemesi yok.</td></tr>`
-    : platEntries.map(p => `<tr><td><strong>${p.platform}</strong><br><span style="font-size:11px;color:var(--muted)">${p.tarih}${p.not?' • '+p.not:''}</span></td><td class="num" style="color:var(--blue)">${fmt(p.tutar)}</td><td class="num" style="white-space:nowrap"><button class="btn btn-xs btn-danger" onclick="delPlatformPay('${escAttr(p.id)}')">✕</button></td></tr>`).join("");
+    : platEntries.map(p => `<tr><td><strong>${p.platform}</strong><br><span style="font-size:11px;color:var(--muted)">${p.tarih}${p.not?' • '+p.not:''}${p.createdByName?' • Giren: '+p.createdByName:''}</span></td><td class="num" style="color:var(--blue)">${fmt(p.tutar)}</td><td class="num" style="white-space:nowrap"><button class="btn btn-xs btn-danger" onclick="delPlatformPay('${escAttr(p.id)}')">✕</button></td></tr>`).join("");
 
   const ciroEntries = Object.entries(state.cirolar || {}).map(([k,c]) => ({ id:k, ...c })).sort((a,b) => (b.tarih||'').localeCompare(a.tarih||''));
   document.getElementById("tbl-ciro").innerHTML = ciroEntries.map(c => {
     const net = c.nakit + c.pos + c.online*0.87 + c.diger;
-    return `<tr><td>${c.tarih}${c.createdAt?`<br><span style="font-size:9.5px;color:var(--muted)">${formatCreatedAt(c.createdAt)}</span>`:''}</td><td class="num">${fmt(c.online)}</td><td class="num" style="color:var(--green)">${fmt(net)}</td><td class="num" style="white-space:nowrap"><button class="btn btn-xs btn-blue" onclick="editCiro('${escAttr(c.id)}')">✎</button> <button class="btn btn-xs btn-danger" onclick="delCiro('${escAttr(c.id)}')">✕</button></td></tr>`;
+    return `<tr><td>${c.tarih}${c.createdAt?`<br><span style="font-size:9.5px;color:var(--muted)">${formatCreatedAt(c.createdAt)}${c.createdByName?' • Giren: '+c.createdByName:''}</span>`:''}</td><td class="num">${fmt(c.online)}</td><td class="num" style="color:var(--green)">${fmt(net)}</td><td class="num" style="white-space:nowrap"><button class="btn btn-xs btn-blue" onclick="editCiro('${escAttr(c.id)}')">✎</button> <button class="btn btn-xs btn-danger" onclick="delCiro('${escAttr(c.id)}')">✕</button></td></tr>`;
   }).join("");
 
   const giderEntries = Object.entries(state.giderler || {}).map(([k,g]) => ({ id:k, ...g })).sort((a,b) => {
     const da = a.tarih||'', db = b.tarih||''; if (db !== da) return db.localeCompare(da); return (b.createdAt||'').localeCompare(a.createdAt||'');
   });
-  document.getElementById("tbl-gider").innerHTML = giderEntries.map(g => `<tr><td><strong>${g.kalem}</strong><br><span style="font-size:11px;color:var(--muted)">${g.tarih} • ${g.yontem}${g.not?' • '+g.not:''}</span>${g.createdAt?`<br><span style="font-size:9.5px;color:var(--muted)">Eklendi: ${formatCreatedAt(g.createdAt)}</span>`:''}</td><td class="num">${fmt(g.borc)}</td><td class="num" style="color:var(--green)">${fmt(g.odenen)}</td><td class="num" style="white-space:nowrap"><button class="btn btn-xs btn-blue" onclick="editGider('${escAttr(g.id)}')">✎</button> <button class="btn btn-xs btn-danger" onclick="delGider('${escAttr(g.id)}')">✕</button></td></tr>`).join("");
+  document.getElementById("tbl-gider").innerHTML = giderEntries.map(g => `<tr><td><strong>${g.kalem}</strong><br><span style="font-size:11px;color:var(--muted)">${g.tarih} • ${g.yontem}${g.not?' • '+g.not:''}</span>${g.createdAt?`<br><span style="font-size:9.5px;color:var(--muted)">Eklendi: ${formatCreatedAt(g.createdAt)}${g.createdByName?' • Giren: '+g.createdByName:''}</span>`:''}</td><td class="num">${fmt(g.borc)}</td><td class="num" style="color:var(--green)">${fmt(g.odenen)}</td><td class="num" style="white-space:nowrap"><button class="btn btn-xs btn-blue" onclick="editGider('${escAttr(g.id)}')">✎</button> <button class="btn btn-xs btn-danger" onclick="delGider('${escAttr(g.id)}')">✕</button></td></tr>`).join("");
 
   const verEntries = Object.entries(state.veresiyeler || {}).map(([k,v]) => ({ id:k, ...v })).sort((a,b) => {
     const da = a.tarih||'', db = b.tarih||''; if (db !== da) return db.localeCompare(da); return (b.createdAt||'').localeCompare(a.createdAt||'');
   });
+  const canManage = isAdmin();
   document.getElementById("tbl-veresiye").innerHTML = verEntries.map(v => {
     const adet = v.spco + v.spcb + v.kavo + v.kavb;
     const tutar = v.spco*FIYATLAR.spco + v.spcb*FIYATLAR.spcb + v.kavo*FIYATLAR.kavo + v.kavb*FIYATLAR.kavb;
-    return `<tr><td><strong>${v.isletme}</strong><br><span style="font-size:11px;color:var(--muted)">${v.tarih||'-'}</span></td><td>${adet} ad.</td><td class="num">${fmt(tutar)}</td><td class="num" style="color:var(--green)">${fmt(v.odenen)}</td><td class="num" style="white-space:nowrap"><button class="btn btn-xs btn-blue" onclick="editVeresiye('${escAttr(v.id)}')">✎</button> <button class="btn btn-xs btn-danger" onclick="delVeresiye('${escAttr(v.id)}')">✕</button></td></tr>`;
+    const actions = canManage
+      ? `<button class="btn btn-xs btn-blue" onclick="editVeresiye('${escAttr(v.id)}')">✎</button> <button class="btn btn-xs btn-danger" onclick="delVeresiye('${escAttr(v.id)}')">✕</button>`
+      : '';
+    return `<tr><td><strong>${v.isletme}</strong><br><span style="font-size:11px;color:var(--muted)">${v.tarih||'-'}</span><br><span style="font-size:10px;color:var(--muted)">Giren: ${v.createdByName||'-'}</span></td><td>${adet} ad.</td><td class="num">${fmt(tutar)}</td><td class="num" style="color:var(--green)">${fmt(v.odenen)}</td><td class="num" style="white-space:nowrap">${actions}</td></tr>`;
   }).join("");
 
   document.getElementById("ozet-tedarikci").innerHTML = getAllCaris().filter(c => c.type === 'tedarikci').map(c => {
@@ -937,6 +1049,33 @@ function renderAll() {
   renderCustomCaris();
   renderRecentActivity();
 }
+
+// ---------- CSV RAPOR ----------
+window.exportReportCSV = function() {
+  const rows = [['Tur','Tarih','Aciklama','Tutar','Odenen','Giren']];
+  Object.values(state.cirolar||{}).filter(c=>inReportRange(c.tarih)).forEach(c=>{
+    const net = c.nakit + c.pos + c.online*0.87 + c.diger;
+    rows.push(['Ciro', c.tarih, `Nakit ${c.nakit} | POS ${c.pos} | Online ${c.online} | Diger ${c.diger}`, net, '', c.createdByName||'']);
+  });
+  Object.values(state.giderler||{}).filter(g=>inReportRange(g.tarih)).forEach(g=>{
+    rows.push(['Gider', g.tarih, `${g.kalem} (${g.yontem})${g.not?' - '+g.not:''}`, g.borc, g.odenen, g.createdByName||'']);
+  });
+  Object.values(state.veresiyeler||{}).filter(v=>inReportRange(v.tarih)).forEach(v=>{
+    const tutar = v.spco*FIYATLAR.spco + v.spcb*FIYATLAR.spcb + v.kavo*FIYATLAR.kavo + v.kavb*FIYATLAR.kavb;
+    rows.push(['Veresiye', v.tarih, `${v.isletme} S:${v.spco}/${v.spcb} K:${v.kavo}/${v.kavb}`, tutar, v.odenen, v.createdByName||'']);
+  });
+  Object.values(state.platformOdemeler||{}).filter(p=>inReportRange(p.tarih)).forEach(p=>{
+    rows.push(['Platform', p.tarih, `${p.platform}${p.not?' - '+p.not:''}`, p.tutar, '', p.createdByName||'']);
+  });
+  const csv = '\uFEFF' + rows.map(r => r.map(x => `"${String(x==null?'':x).replace(/"/g,'""')}"`).join(';')).join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `VeLLino_Rapor_${reportFilter.from||'tum'}_${reportFilter.to||''}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
+};
 
 // ---------- YEDEKLEME ----------
 function collectStateForExport() {
