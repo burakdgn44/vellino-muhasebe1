@@ -241,6 +241,16 @@
         <input type="file" id="importFile" style="display:none" accept=".json" onchange="importBackup(event)">
       </div>
     </div>
+
+    <div class="card" id="deleted-card" style="display:none">
+      <div class="card-title">Silinen Kayıtlar <span style="font-size:10px;font-weight:400;color:var(--muted)">sadece admin görür</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tür</th><th>Tarih / Açıklama</th><th class="num">Tutar</th><th>Silen</th><th>Silinme</th><th></th></tr></thead>
+          <tbody id="tbl-silinen"></tbody>
+        </table>
+      </div>
+    </div>
   </div>
 
   <!-- 2. CİRO -->
@@ -527,7 +537,7 @@ const DEFAULT_CARIS = [
   ...PERSONELLER.map((name, i) => ({ code: String(201 + i), name, type: "personel", isDefault: true }))
 ];
 
-let state = { devirPlat: 0, caris: {}, cirolar: {}, platformOdemeler: {}, giderler: {}, veresiyeler: {}, kuryeKayitlari: {}, kuryeOdemeleri: {} };
+let state = { devirPlat: 0, caris: {}, cirolar: {}, platformOdemeler: {}, giderler: {}, veresiyeler: {}, kuryeKayitlari: {}, kuryeOdemeleri: {}, silinenler: {} };
 let currentUser = null;
 let reportFilter = { mode: 'all', from: '', to: '' };
 let kuryeRange = { mode: 'week', from: '', to: '' };
@@ -658,6 +668,7 @@ function attachListeners() {
     onValue(ref(db, "cirolar"), snap => { state.cirolar = snap.val() || {}; renderAll(); });
     onValue(ref(db, "platformOdemeler"), snap => { state.platformOdemeler = snap.val() || {}; renderAll(); });
     onValue(ref(db, "giderler"), snap => { state.giderler = snap.val() || {}; renderAll(); });
+    onValue(ref(db, "silinenler"), snap => { state.silinenler = snap.val() || {}; renderAll(); });
   }
 }
 
@@ -810,6 +821,28 @@ window.switchSubTab = function(tab, btn) {
   document.getElementById("sub-musteri").style.display = tab === "musteri" ? "block" : "none";
 };
 
+window.moveToDeleted = async function(node, id, data, label) {
+  if (!confirm("Bu kayıt silinsin mi? (Silinen Kayıtlar'a taşınacak, admin görebilir)")) return;
+  try {
+    await set(push(ref(db, "silinenler")), {
+      tur: node,
+      label: label || "",
+      orijinal: data || {},
+      silenAd: currentUser.name,
+      silenUid: currentUser.uid,
+      silinmeMs: Date.now(),
+      silinmeIso: new Date().toISOString()
+    });
+    await remove(ref(db, node + "/" + id));
+  } catch (e) { alert("Silme başarısız: " + e.message); }
+};
+
+window.hardDelSilinen = async function(id) {
+  if (!isAdmin()) return;
+  if (!confirm("Bu kayıt kalıcı olarak silinsin mi? (Geri getirilemez)")) return;
+  try { await remove(ref(db, "silinenler/" + id)); } catch (e) { alert("Silme başarısız: " + e.message); }
+};
+
 window.addCiro = async function() {
   const tarih = document.getElementById("c-tarih").value;
   const nakit = Math.max(0, parseFloat(document.getElementById("c-nakit").value) || 0);
@@ -846,8 +879,8 @@ window.resetCiroForm = function() {
   document.getElementById("btn-ciro-cancel").style.display = "none";
 };
 window.delCiro = async function(id) {
-  if (!confirm("Bu ciro kaydı silinsin mi?")) return;
-  try { await remove(ref(db, "cirolar/" + id)); } catch(e) { alert("Silme başarısız: " + e.message); }
+  const c = state.cirolar[id]; if (!c) return;
+  await moveToDeleted("cirolar", id, c, "Ciro");
 };
 
 window.saveDevir = async function() {
@@ -868,8 +901,8 @@ window.addPlatformPay = async function() {
   } catch(e) { alert("Kayıt başarısız: " + e.message); }
 };
 window.delPlatformPay = async function(id) {
-  if (!confirm("Bu platform ödeme kaydı silinsin mi?")) return;
-  try { await remove(ref(db, "platformOdemeler/" + id)); } catch(e) { alert("Silme başarısız: " + e.message); }
+  const p = state.platformOdemeler[id]; if (!p) return;
+  await moveToDeleted("platformOdemeler", id, p, "Platform Ödeme");
 };
 
 window.addGider = async function() {
@@ -915,8 +948,8 @@ window.resetGiderForm = function() {
   document.getElementById("btn-gider-cancel").style.display = "none";
 };
 window.delGider = async function(id) {
-  if (!confirm("Bu gider kaydı silinsin mi?")) return;
-  try { await remove(ref(db, "giderler/" + id)); } catch(e) { alert("Silme başarısız: " + e.message); }
+  const g = state.giderler[id]; if (!g) return;
+  await moveToDeleted("giderler", id, g, "Gider");
 };
 
 window.addVeresiye = async function() {
@@ -930,16 +963,24 @@ window.addVeresiye = async function() {
   if (!tarih) return alert("Lütfen tarih girin.");
   if ((spco+spcb+kavo+kavb) === 0 && odenen === 0) return alert("Lütfen pizza adedi veya tahsilat tutarı girin.");
   const now = new Date().toISOString();
+  const nowMs = Date.now();
   try {
     if (editingVeresiyeId) {
       await update(ref(db, "veresiyeler/" + editingVeresiyeId), { tarih, isletme, spco, spcb, kavo, kavb, odenen, updatedAt: now, updatedByName: currentUser.name });
     } else {
-      await set(push(ref(db, "veresiyeler")), { tarih, isletme, spco, spcb, kavo, kavb, odenen, createdAt: now, createdByName: currentUser.name, createdByUid: currentUser.uid, deviceId: deviceId() });
+      await set(push(ref(db, "veresiyeler")), { tarih, isletme, spco, spcb, kavo, kavb, odenen, createdAt: now, createdAtMs: nowMs, createdByName: currentUser.name, createdByUid: currentUser.uid, deviceId: deviceId() });
     }
     resetVeresiyeForm();
   } catch (e) { alert("Kayıt başarısız: " + e.message); }
 };
 window.editVeresiye = function(id) {
+  if (!isAdmin()) {
+    const v0 = state.veresiyeler[id];
+    if (!v0) return;
+    if (v0.createdByUid !== currentUser.uid) return alert("Sadece kendi kayıtlarınızı düzenleyebilirsiniz.");
+    const ms0 = Number(v0.createdAtMs) || 0;
+    if (!ms0 || (Date.now() - ms0) > 300000) return alert("Bu kaydı düzenleme süreniz doldu (5 dakika).");
+  }
   const v = state.veresiyeler[id]; if (!v) return;
   editingVeresiyeId = id;
   document.getElementById("v-tarih").value = v.tarih || todayStr();
@@ -961,8 +1002,9 @@ window.resetVeresiyeForm = function() {
   document.getElementById("btn-veresiye-cancel").style.display = "none";
 };
 window.delVeresiye = async function(id) {
-  if (!confirm("Bu veresiye kaydı silinsin mi?")) return;
-  try { await remove(ref(db, "veresiyeler/" + id)); } catch(e) { alert("Silme başarısız: " + e.message); }
+  if (!isAdmin()) return alert("Silme yetkiniz yok.");
+  const v = state.veresiyeler[id]; if (!v) return;
+  await moveToDeleted("veresiyeler", id, v, "Veresiye");
 };
 
 function kuryeHesap(k) {
@@ -1032,8 +1074,8 @@ window.resetKuryeForm = function() {
 };
 
 window.delKuryeKayit = async function(id) {
-  if (!confirm("Bu Neon Go kaydı silinsin mi?")) return;
-  try { await remove(ref(db, "kuryeKayitlari/" + id)); } catch(e) { alert("Silme başarısız: " + e.message); }
+  const k = state.kuryeKayitlari[id]; if (!k) return;
+  await moveToDeleted("kuryeKayitlari", id, k, "Neon Go");
 };
 
 window.addKuryeOdeme = async function() {
@@ -1051,8 +1093,8 @@ window.addKuryeOdeme = async function() {
 };
 
 window.delKuryeOdeme = async function(id) {
-  if (!confirm("Bu Neon Go ödeme kaydı silinsin mi?")) return;
-  try { await remove(ref(db, "kuryeOdemeleri/" + id)); } catch(e) { alert("Silme başarısız: " + e.message); }
+  const o = state.kuryeOdemeleri[id]; if (!o) return;
+  await moveToDeleted("kuryeOdemeleri", id, o, "Neon Go Ödeme");
 };
 
 window.addCari = async function() {
@@ -1195,11 +1237,9 @@ function renderAll() {
 
   const netKar = tNetCiro - topGider - ngNet;
 
-  // En üst Brüt Ciro + Online Net
   document.getElementById("top-brut-ciro").textContent = fmt(tBrutCiro);
   document.getElementById("top-online-net").textContent = fmt(tOnNet);
 
-  // KPI'lar
   document.getElementById("kpi-net-ciro").textContent = fmt(tNetCiro);
   document.getElementById("kpi-gider").textContent = fmt(topGider + ngNet);
   document.getElementById("kpi-kar").textContent = fmt(netKar);
@@ -1240,16 +1280,28 @@ function renderAll() {
   });
   document.getElementById("tbl-gider").innerHTML = giderEntries.map(g => `<tr><td><strong>${g.kalem}</strong><br><span style="font-size:11px;color:var(--muted)">${g.tarih} • ${g.yontem}${g.not?' • '+g.not:''}</span>${g.createdAt?`<br><span style="font-size:9.5px;color:var(--muted)">Eklendi: ${formatCreatedAt(g.createdAt)}${g.createdByName?' • Giren: '+g.createdByName:''}</span>`:''}</td><td class="num">${fmt(g.borc)}</td><td class="num" style="color:var(--green)">${fmt(g.odenen)}</td><td class="num" style="white-space:nowrap"><button class="btn btn-xs btn-blue" onclick="editGider('${escAttr(g.id)}')">✎</button> <button class="btn btn-xs btn-danger" onclick="delGider('${escAttr(g.id)}')">✕</button></td></tr>`).join("");
 
-  const verEntries = Object.entries(state.veresiyeler || {}).map(([k,v]) => ({ id:k, ...v })).sort((a,b) => {
+  const now = new Date();
+  const six = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 6, 0, 0, 0);
+  if (now < six) six.setDate(six.getDate() - 1);
+  const vardiyaBaslangicMs = six.getTime();
+  const verEntriesRaw = Object.entries(state.veresiyeler || {}).map(([k,v]) => ({ id:k, ...v }));
+  const verEntriesFiltered = isAdmin() ? verEntriesRaw : verEntriesRaw.filter(v => {
+    const ms = Number(v.createdAtMs);
+    return ms && ms >= vardiyaBaslangicMs;
+  });
+  const verEntries = verEntriesFiltered.sort((a,b) => {
     const da = a.tarih||'', db = b.tarih||''; if (db !== da) return db.localeCompare(da); return (b.createdAt||'').localeCompare(a.createdAt||'');
   });
   const canManage = isAdmin();
   document.getElementById("tbl-veresiye").innerHTML = verEntries.map(v => {
     const adet = v.spco + v.spcb + v.kavo + v.kavb;
     const tutar = v.spco*FIYATLAR.spco + v.spcb*FIYATLAR.spcb + v.kavo*FIYATLAR.kavo + v.kavb*FIYATLAR.kavb;
-    const actions = canManage
-      ? `<button class="btn btn-xs btn-blue" onclick="editVeresiye('${escAttr(v.id)}')">✎</button> <button class="btn btn-xs btn-danger" onclick="delVeresiye('${escAttr(v.id)}')">✕</button>`
-      : `<button class="btn btn-xs btn-blue" onclick="editVeresiye('${escAttr(v.id)}')">✎</button>`;
+    const isMine = v.createdByUid === currentUser.uid;
+    const ms = Number(v.createdAtMs) || 0;
+    const within5min = ms && (Date.now() - ms) <= 300000;
+    const canEditThis = canManage || (isMine && within5min);
+    const actions = (canEditThis ? `<button class="btn btn-xs btn-blue" onclick="editVeresiye('${escAttr(v.id)}')">✎</button>` : '') +
+      (canManage ? ` <button class="btn btn-xs btn-danger" onclick="delVeresiye('${escAttr(v.id)}')">✕</button>` : '');
     return `<tr><td><strong>${v.isletme}</strong><br><span style="font-size:11px;color:var(--muted)">${v.tarih||'-'}</span><br><span style="font-size:10px;color:var(--muted)">Giren: ${v.createdByName||'-'}</span></td><td>${adet} ad.</td><td class="num">${fmt(tutar)}</td><td class="num" style="color:var(--green)">${fmt(v.odenen)}</td><td class="num" style="white-space:nowrap">${actions}</td></tr>`;
   }).join("");
 
@@ -1319,6 +1371,39 @@ function renderAll() {
     return `<tr class="clickable" onclick="showVeresiyeHistory(this.dataset.name)" data-name="${escAttr(isl)}"><td><strong>${isl}</strong></td><td class="num">${adet} ad.<br><span style="font-size:9.5px;color:var(--muted)">S:${spco}/${spcb} K:${kavo}/${kavb}</span></td><td class="num">${fmt(borc)}</td><td class="num"><span class="pill ${kal > 0 ? 'pill-blue' : 'pill-green'}">${fmt(kal)}</span></td></tr>`;
   }).join("");
 
+  // Silinen Kayıtlar (sadece admin)
+  const delCard = document.getElementById("deleted-card");
+  const silinenEntries = Object.entries(state.silinenler || {}).map(([k, x]) => ({ id:k, ...x }))
+    .sort((a,b) => (b.silinmeMs||0) - (a.silinmeMs||0));
+  if (isAdmin()) {
+    delCard.style.display = "block";
+    document.getElementById("tbl-silinen").innerHTML = silinenEntries.length === 0
+      ? `<tr><td colspan="6" style="text-align:center;color:var(--muted);font-size:12px;">Silinen kayıt yok.</td></tr>`
+      : silinenEntries.map(x => {
+        const o = x.orijinal || {};
+        const tur = x.tur || '-';
+        let aciklama = "-";
+        let tutar = 0;
+        if (tur === "cirolar") { tutar = (o.nakit||0) + (o.pos||0) + (o.online||0)*0.87 + (o.diger||0); aciklama = `Nakit ${o.nakit||0} | POS ${o.pos||0} | Online ${o.online||0} | Diğer ${o.diger||0}`; }
+        else if (tur === "giderler") { tutar = o.borc || o.odenen || 0; aciklama = `${o.kalem||'-'} • ${o.yontem||'-'}${o.not?' • '+o.not:''}`; }
+        else if (tur === "veresiyeler") { tutar = (o.spco||0)*FIYATLAR.spco + (o.spcb||0)*FIYATLAR.spcb + (o.kavo||0)*FIYATLAR.kavo + (o.kavb||0)*FIYATLAR.kavb; aciklama = `${o.isletme||'-'} S:${o.spco||0}/${o.spcb||0} K:${o.kavo||0}/${o.kavb||0}`; }
+        else if (tur === "kuryeKayitlari") { const h = kuryeHesap(o); tutar = h.hak; aciklama = `${h.paket} paket • ciro ${fmt(h.ciro)}`; }
+        else if (tur === "kuryeOdemeleri") { tutar = o.tutar || 0; aciklama = o.not || "Neon Go ödeme"; }
+        else if (tur === "platformOdemeler") { tutar = o.tutar || 0; aciklama = `${o.platform||'-'}${o.not?' • '+o.not:''}`; }
+        const tarih = o.tarih || '-';
+        return `<tr>
+          <td><span class="pill pill-red">${x.label || tur}</span></td>
+          <td style="font-size:11px">${tarih}<br><span style="color:var(--muted)">${aciklama}</span></td>
+          <td class="num">${fmt(tutar)}</td>
+          <td style="font-size:11px">${x.silenAd||'-'}</td>
+          <td style="font-size:10px;color:var(--muted)">${formatCreatedAt(x.silinmeIso)||'-'}</td>
+          <td class="num"><button class="btn btn-xs btn-danger" onclick="hardDelSilinen('${escAttr(x.id)}')">Kalıcı Sil</button></td>
+        </tr>`;
+      }).join("");
+  } else {
+    delCard.style.display = "none";
+  }
+
   renderCustomCaris();
   renderRecentActivity();
 }
@@ -1365,7 +1450,8 @@ function collectStateForExport() {
     giderler: Object.values(state.giderler || {}),
     veresiyeler: Object.values(state.veresiyeler || {}),
     kuryeKayitlari: Object.values(state.kuryeKayitlari || {}),
-    kuryeOdemeleri: Object.values(state.kuryeOdemeleri || {})
+    kuryeOdemeleri: Object.values(state.kuryeOdemeleri || {}),
+    silinenler: Object.values(state.silinenler || {})
   };
 }
 window.exportBackup = function() {
