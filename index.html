@@ -44,6 +44,13 @@
   .section.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
+  .brut-card { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); border-radius: 14px; padding: 18px 18px 16px 18px; margin-bottom: 12px; color: #fff; box-shadow: 0 4px 14px rgba(15,23,42,0.25); position: relative; overflow: hidden; }
+  .brut-card::after { content: ""; position: absolute; right: -30px; top: -30px; width: 120px; height: 120px; background: radial-gradient(circle, rgba(16,185,129,0.25) 0%, transparent 70%); border-radius: 50%; pointer-events: none; }
+  .brut-lbl { font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.6px; }
+  .brut-val { font-size: 30px; font-weight: 800; margin-top: 6px; color: #fff; word-break: break-word; font-variant-numeric: tabular-nums; }
+  .brut-sub { font-size: 12px; color: #cbd5e1; margin-top: 6px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .brut-sub strong { color: #60a5fa; font-variant-numeric: tabular-nums; }
+
   .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
   .kpi-card { background: var(--card); border-radius: 12px; padding: 12px 13px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04); position: relative; overflow: hidden; }
   .kpi-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; }
@@ -126,7 +133,7 @@
   .modal-header h3 { font-size: 16px; font-weight: 700; color: var(--navy); }
   .modal-close { background: none; border: none; font-size: 22px; line-height: 1; color: var(--muted); cursor: pointer; padding: 6px 10px; min-height: 40px; min-width: 40px; touch-action: manipulation; }
 
-  @media (max-width: 380px) { .kpi-grid { grid-template-columns: 1fr; } .form-row-3 { grid-template-columns: 1fr 1fr; } .form-row-4 { grid-template-columns: 1fr 1fr; } .kpi-val { font-size: 16px; } .topbar h1 { font-size: 15px; } }
+  @media (max-width: 380px) { .kpi-grid { grid-template-columns: 1fr; } .form-row-3 { grid-template-columns: 1fr 1fr; } .form-row-4 { grid-template-columns: 1fr 1fr; } .kpi-val { font-size: 16px; } .topbar h1 { font-size: 15px; } .brut-val { font-size: 26px; } }
   @media (max-height: 480px) and (orientation: landscape) { .topbar { padding-top: calc(8px + var(--safe-top)); padding-bottom: 8px; } .container { padding: 8px 12px; } }
 </style>
 </head>
@@ -153,7 +160,7 @@
 <div class="topbar">
   <div>
     <h1>VeLLino Ön Muhasebe</h1>
-    <span>Kasa, Cari, Veresiye, Kurye & Platform Takip</span>
+    <span>Kasa, Cari, Veresiye, Neon Go & Platform Takip</span>
   </div>
   <div class="topbar-right">
     <span class="user-chip" id="user-info"></span>
@@ -164,8 +171,16 @@
 
 <div class="container">
 
-  <!-- 1. PANEL / RAPOR -->
+  <!-- 1. PANEL -->
   <div id="sec-panel" class="section active">
+    <div class="brut-card">
+      <div class="brut-lbl">Brüt Ciro</div>
+      <div class="brut-val" id="top-brut-ciro">0,00 ₺</div>
+      <div class="brut-sub">
+        <span>Online Net Hakediş (-%13): <strong id="top-online-net">0,00 ₺</strong></span>
+      </div>
+    </div>
+
     <div class="card">
       <div class="card-title">Rapor Aralığı</div>
       <div class="range-btns">
@@ -190,25 +205,26 @@
       <div class="kpi-card kpi-red"><div class="kpi-lbl">Kalan Borçlar</div><div class="kpi-val" id="kpi-borc">0,00 ₺</div></div>
       <div class="kpi-card kpi-blue"><div class="kpi-lbl">Platform Alacak</div><div class="kpi-val" id="kpi-plat">0,00 ₺</div></div>
       <div class="kpi-card kpi-blue"><div class="kpi-lbl">Veresiye Alacak</div><div class="kpi-val" id="kpi-veresiye">0,00 ₺</div></div>
-      <div class="kpi-card kpi-teal"><div class="kpi-lbl">Kurye Paket</div><div class="kpi-val" id="kpi-kurye-paket">0 adet</div></div>
-      <div class="kpi-card kpi-teal"><div class="kpi-lbl">Kurye Kalan Borç</div><div class="kpi-val" id="kpi-kurye-kalan">0,00 ₺</div></div>
+      <div class="kpi-card kpi-teal"><div class="kpi-lbl">Neon Go Paket</div><div class="kpi-val" id="kpi-kurye-paket">0 adet</div></div>
+      <div class="kpi-card kpi-teal"><div class="kpi-lbl">Neon Go Kalan Borç</div><div class="kpi-val" id="kpi-kurye-kalan">0,00 ₺</div></div>
     </div>
 
     <div class="card">
       <div class="card-title">Finansal Durum Özeti</div>
       <div class="summary-row"><span>Nakit Kasa Cirosu</span><strong id="sum-nakit">0,00 ₺</strong></div>
       <div class="summary-row"><span>Kredi Kartı / POS Cirosu</span><strong id="sum-pos">0,00 ₺</strong></div>
-      <div class="summary-row"><span>Online Brüt Satış</span><strong id="sum-on-brut">0,00 ₺</strong></div>
+      <div class="summary-row"><span>Online Brüt Satış (Ciro + Neon Go)</span><strong id="sum-on-brut">0,00 ₺</strong></div>
       <div class="summary-row"><span>Online Net Hakediş (-%13)</span><strong id="sum-on-net" style="color:var(--blue)">0,00 ₺</strong></div>
       <div class="summary-row"><span>Diğer Gelirler</span><strong id="sum-diger">0,00 ₺</strong></div>
+      <div class="summary-row"><span>Neon Go Paket Cirosu (Byersoft)</span><strong id="sum-kurye-ciro" style="color:var(--teal)">0,00 ₺</strong></div>
       <div class="summary-row"><span>Tedarikçi & Genel Giderler</span><strong id="sum-ted-gider">0,00 ₺</strong></div>
       <div class="summary-row"><span>Personel Maaş & Avans</span><strong id="sum-per-gider">0,00 ₺</strong></div>
       <div class="summary-row"><span>Yapılan Toplam Ödeme</span><strong id="sum-odenen">0,00 ₺</strong></div>
-      <div class="summary-row"><span>Kurye Brüt Hakediş</span><strong id="sum-kurye-brut">0,00 ₺</strong></div>
-      <div class="summary-row"><span>Kurye Giderleri</span><strong id="sum-kurye-gider">0,00 ₺</strong></div>
-      <div class="summary-row"><span>Kurye Net Hakediş</span><strong id="sum-kurye-net">0,00 ₺</strong></div>
-      <div class="summary-row"><span>Kuryelere Ödenen</span><strong id="sum-kurye-odenen">0,00 ₺</strong></div>
-      <div class="summary-row"><span>Kurye Paket Ortalaması</span><strong id="sum-kurye-ort">0,00 ₺</strong></div>
+      <div class="summary-row"><span>Neon Go Brüt Hakediş (Paket×90)</span><strong id="sum-kurye-brut">0,00 ₺</strong></div>
+      <div class="summary-row"><span>Neon Go Giderleri</span><strong id="sum-kurye-gider">0,00 ₺</strong></div>
+      <div class="summary-row"><span>Neon Go Net Hakediş</span><strong id="sum-kurye-net">0,00 ₺</strong></div>
+      <div class="summary-row"><span>Neon Go'ya Ödenen</span><strong id="sum-kurye-odenen">0,00 ₺</strong></div>
+      <div class="summary-row"><span>Neon Go Paket Ortalaması</span><strong id="sum-kurye-ort">0,00 ₺</strong></div>
     </div>
 
     <div class="card">
@@ -355,49 +371,37 @@
     </div>
   </div>
 
-  <!-- 5. KURYE -->
+  <!-- 5. NEON GO -->
   <div id="sec-kurye" class="section">
     <div class="card">
-      <div class="card-title">Kurye Günlük Kayıt <span class="pill pill-teal">Otomatik Hesaplama</span></div>
+      <div class="card-title">Neon Go Günlük Kayıt <span class="pill pill-teal">Paket × 90₺</span></div>
       <div class="form-row">
         <div class="form-group"><label>Tarih</label><input type="date" id="k-tarih"></div>
-        <div class="form-group">
-          <label>Kurye</label>
-          <input type="text" id="k-adi" list="kurye-datalist" placeholder="Örn: Ali Kurye" autocomplete="off">
-          <datalist id="kurye-datalist"></datalist>
-        </div>
+        <div class="form-group"><label>Günlük Paket Toplamı (adet)</label><input type="number" id="k-paket" min="0" inputmode="numeric" placeholder="0" oninput="updateKuryePreview()"></div>
       </div>
-      <div class="form-row-3">
-        <div class="form-group"><label>Paket Adedi</label><input type="number" id="k-paket" min="0" inputmode="numeric" placeholder="0" oninput="updateKuryePreview()"></div>
-        <div class="form-group"><label>Paket Başı (₺)</label><input type="number" id="k-birim" min="0" step="0.01" inputmode="decimal" value="90" oninput="updateKuryePreview()"></div>
-        <div class="form-group"><label>Günlük Ciro (₺)</label><input type="number" id="k-ciro" min="0" step="0.01" inputmode="decimal" placeholder="0.00" oninput="updateKuryePreview()"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Paket Cirosu (Byersoft) (₺)</label><input type="number" id="k-ciro" min="0" step="0.01" inputmode="decimal" placeholder="0.00" oninput="updateKuryePreview()"></div>
+        <div class="form-group"><label>Gider (₺) <span style="font-weight:400;color:var(--muted)">opsiyonel</span></label><input type="number" id="k-gider" min="0" step="0.01" inputmode="decimal" placeholder="0.00" oninput="updateKuryePreview()"></div>
       </div>
-      <div class="form-group"><label>Kurye Gideri (₺) <span style="font-weight:400;color:var(--muted)">yakıt, bakım vb. (opsiyonel)</span></label><input type="number" id="k-gider" min="0" step="0.01" inputmode="decimal" placeholder="0.00" oninput="updateKuryePreview()"></div>
       <div id="k-preview" style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:8px;padding:10px;font-size:12.5px;margin-bottom:10px;line-height:1.7;"></div>
       <div class="form-row">
-        <button class="btn btn-teal" id="btn-kurye-save" onclick="addKuryeKayit()">+ Kurye Kaydını Ekle</button>
+        <button class="btn btn-teal" id="btn-kurye-save" onclick="addKuryeKayit()">+ Neon Go Kaydını Ekle</button>
         <button class="btn btn-ghost" id="btn-kurye-cancel" style="display:none" onclick="resetKuryeForm()">İptal</button>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-title">Kurye Ödemesi (Manuel Düş)</div>
+      <div class="card-title">Neon Go Ödemesi (Manuel Düş)</div>
       <div class="form-row">
         <div class="form-group"><label>Tarih</label><input type="date" id="ko-tarih"></div>
-        <div class="form-group">
-          <label>Kurye</label>
-          <input type="text" id="ko-adi" list="kurye-datalist" placeholder="Örn: Ali Kurye" autocomplete="off">
-        </div>
-      </div>
-      <div class="form-row">
         <div class="form-group"><label>Ödenen Tutar (₺)</label><input type="number" id="ko-tutar" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
-        <div class="form-group"><label>Not</label><input type="text" id="ko-not" placeholder="Haftalık ödeme, avans vb."></div>
       </div>
+      <div class="form-group"><label>Not</label><input type="text" id="ko-not" placeholder="Haftalık ödeme, avans vb."></div>
       <button class="btn btn-amber" onclick="addKuryeOdeme()">+ Ödemeyi Kaydet</button>
     </div>
 
     <div class="card">
-      <div class="card-title">Kurye Haftalık Özet <span style="font-size:10px;font-weight:400;color:var(--muted)">Pzt–Paz veya seçili aralık</span></div>
+      <div class="card-title">Neon Go Haftalık Özet <span style="font-size:10px;font-weight:400;color:var(--muted)">Pzt–Paz veya seçili aralık</span></div>
       <div class="range-btns" style="margin-bottom:10px">
         <button class="range-btn active" onclick="setKuryeRangeMode('week', this)">Bu Hafta</button>
         <button class="range-btn" onclick="setKuryeRangeMode('lastweek', this)">Geçen Hafta</button>
@@ -405,22 +409,23 @@
         <button class="range-btn" onclick="setKuryeRangeMode('all', this)">Tümü</button>
       </div>
       <div id="kurye-range-info" style="font-size:11px;color:var(--muted);margin-bottom:8px;"></div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Kurye</th><th class="num">Paket</th><th class="num">Hakediş</th><th class="num">Gider</th><th class="num">Ödenen</th><th class="num">Kalan</th></tr></thead>
-          <tbody id="ozet-kurye"></tbody>
-        </table>
-      </div>
+      <div class="summary-row"><span>Toplam Paket</span><strong id="ozet-ng-paket">0 adet</strong></div>
+      <div class="summary-row"><span>Brüt Hakediş (Paket×90)</span><strong id="ozet-ng-brut">0,00 ₺</strong></div>
+      <div class="summary-row"><span>Giderler</span><strong id="ozet-ng-gider">0,00 ₺</strong></div>
+      <div class="summary-row"><span>Net Hakediş</span><strong id="ozet-ng-net">0,00 ₺</strong></div>
+      <div class="summary-row"><span>Ödenen</span><strong id="ozet-ng-odenen">0,00 ₺</strong></div>
+      <div class="summary-row"><span>Kalan Borç</span><strong id="ozet-ng-kalan">0,00 ₺</strong></div>
+      <div class="summary-row"><span>Paket Ortalaması (Ciro/Paket)</span><strong id="ozet-ng-ort">0,00 ₺</strong></div>
     </div>
 
     <div class="card">
-      <div class="card-title">Kurye Kayıtları</div>
-      <div class="table-wrap"><table><thead><tr><th>Tarih / Kurye</th><th class="num">Paket</th><th class="num">Birim</th><th class="num">Ciro</th><th class="num">Ort.</th><th class="num">Hakediş</th><th class="num">Gider</th><th></th></tr></thead><tbody id="tbl-kurye"></tbody></table></div>
+      <div class="card-title">Neon Go Kayıtları</div>
+      <div class="table-wrap"><table><thead><tr><th>Tarih</th><th class="num">Paket</th><th class="num">Ciro</th><th class="num">Ort.</th><th class="num">Hakediş</th><th class="num">Gider</th><th></th></tr></thead><tbody id="tbl-kurye"></tbody></table></div>
     </div>
 
     <div class="card">
-      <div class="card-title">Kurye Ödeme Geçmişi</div>
-      <div class="table-wrap"><table><thead><tr><th>Tarih / Kurye</th><th>Not</th><th class="num">Tutar</th><th>Giren</th><th></th></tr></thead><tbody id="tbl-kurye-odeme"></tbody></table></div>
+      <div class="card-title">Neon Go Ödeme Geçmişi</div>
+      <div class="table-wrap"><table><thead><tr><th>Tarih</th><th>Not</th><th class="num">Tutar</th><th>Giren</th><th></th></tr></thead><tbody id="tbl-kurye-odeme"></tbody></table></div>
     </div>
   </div>
 
@@ -475,7 +480,7 @@
   <button class="nav-btn" data-sec="ciro" onclick="navTo('ciro', this)"><span class="nav-icon">💰</span><span>Ciro</span></button>
   <button class="nav-btn" data-sec="gider" onclick="navTo('gider', this)"><span class="nav-icon">🧾</span><span>Girdiler</span></button>
   <button class="nav-btn" data-sec="veresiye" onclick="navTo('veresiye', this)"><span class="nav-icon">🍕</span><span>Veresiye</span></button>
-  <button class="nav-btn" data-sec="kurye" onclick="navTo('kurye', this)"><span class="nav-icon">🛵</span><span>Kurye</span></button>
+  <button class="nav-btn" data-sec="kurye" onclick="navTo('kurye', this)"><span class="nav-icon">🛵</span><span>Neon Go</span></button>
   <button class="nav-btn" data-sec="cari" onclick="navTo('cari', this)"><span class="nav-icon">👥</span><span>Cariler</span></button>
 </div>
 
@@ -515,6 +520,7 @@ const TEDARIKCILER = ["Celikkayalar","Endy Ambalaj","Mustafa Hancıoğlu","Manav
 const PERSONELLER = ["Per Yeni","EsO1","FA2","SaE3","DaB4","Per 1","Per 2","Per 3","Per 4"];
 const ISLETMELER = ["Monaco","Joker","İşletme 3","İşletme 4","İşletme 5","İşletme 6","İşletme 7"];
 const FIYATLAR = { spco: 180, spcb: 220, kavo: 220, kavb: 250 };
+const KURYE_BIRIM = 90;
 
 const DEFAULT_CARIS = [
   ...TEDARIKCILER.map((name, i) => ({ code: String(101 + i), name, type: "tedarikci", isDefault: true })),
@@ -546,7 +552,6 @@ function deviceId() {
 }
 function isAdmin() { return currentUser && currentUser.role === 'admin'; }
 
-// ---------- PROFIL ----------
 async function ensureProfile(user) {
   const uid = user.uid;
   const snap = await get(ref(db, 'users/' + uid));
@@ -573,9 +578,9 @@ function applyRoleUI() {
   if (!currentUser) return;
   if (!isAdmin()) {
     document.querySelectorAll('.nav-btn').forEach(b => {
-      if (b.dataset.sec !== 'veresiye' && b.dataset.sec !== 'kurye') b.style.display = 'none';
+      if (b.dataset.sec !== 'veresiye') b.style.display = 'none';
     });
-    document.getElementById('bottom-nav').style.gridTemplateColumns = 'repeat(2, 1fr)';
+    document.getElementById('bottom-nav').style.gridTemplateColumns = '1fr';
     document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
     document.getElementById('sec-veresiye').classList.add('active');
     const vb = document.querySelector('.nav-btn[data-sec="veresiye"]');
@@ -632,14 +637,9 @@ onAuthStateChanged(auth, async (user) => {
   }
 });
 
-document.getElementById("login-password").addEventListener("keydown", (e) => {
-  if (e.key === "Enter") window.doLogin();
-});
-document.getElementById("login-username").addEventListener("keydown", (e) => {
-  if (e.key === "Enter") document.getElementById("login-password").focus();
-});
+document.getElementById("login-password").addEventListener("keydown", (e) => { if (e.key === "Enter") window.doLogin(); });
+document.getElementById("login-username").addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("login-password").focus(); });
 
-// ---------- DINLEME ----------
 function attachListeners() {
   onValue(ref(db, ".info/connected"), snap => {
     connected = !!snap.val();
@@ -649,10 +649,10 @@ function attachListeners() {
   });
 
   onValue(ref(db, "veresiyeler"), snap => { state.veresiyeler = snap.val() || {}; renderAll(); });
-  onValue(ref(db, "kuryeKayitlari"), snap => { state.kuryeKayitlari = snap.val() || {}; renderKuryeDatalist(); renderAll(); });
-  onValue(ref(db, "kuryeOdemeleri"), snap => { state.kuryeOdemeleri = snap.val() || {}; renderAll(); });
 
   if (isAdmin()) {
+    onValue(ref(db, "kuryeKayitlari"), snap => { state.kuryeKayitlari = snap.val() || {}; renderAll(); });
+    onValue(ref(db, "kuryeOdemeleri"), snap => { state.kuryeOdemeleri = snap.val() || {}; renderAll(); });
     onValue(ref(db, "devirPlat"), snap => { state.devirPlat = Number(snap.val()) || 0; document.getElementById("plat-devir").value = state.devirPlat || ""; renderAll(); });
     onValue(ref(db, "caris"), snap => { state.caris = snap.val() || {}; renderCariDatalist(); renderAll(); });
     onValue(ref(db, "cirolar"), snap => { state.cirolar = snap.val() || {}; renderAll(); });
@@ -661,7 +661,6 @@ function attachListeners() {
   }
 }
 
-// ---------- RAPOR FILTRESI ----------
 function pad2(n){ return String(n).padStart(2,'0'); }
 function dstr(d){ return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()); }
 
@@ -705,7 +704,6 @@ function inReportRange(tarih) {
   return true;
 }
 
-// ---------- KURYE ARALIK ----------
 window.setKuryeRangeMode = function(mode, btn) {
   document.querySelectorAll('#sec-kurye .range-btn').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
@@ -735,7 +733,6 @@ function inKuryeRange(tarih) {
   return true;
 }
 
-// ---------- CARI ----------
 function customCarisArray() { return Object.entries(state.caris || {}).map(([k, v]) => ({ key: k, ...v })); }
 function getAllCaris() { return [...DEFAULT_CARIS, ...customCarisArray()]; }
 function findCariByCode(code) { return getAllCaris().find(c => c.code === String(code)); }
@@ -745,14 +742,6 @@ function isPersonel(name) { return getAllCaris().some(c => c.type === "personel"
 function renderCariDatalist() {
   const all = getAllCaris().slice().sort((a,b) => a.code.localeCompare(b.code, undefined, { numeric: true }));
   document.getElementById("cari-datalist").innerHTML = all.map(c => `<option value="${escAttr(c.code)} - ${escAttr(c.name)}"></option>`).join("");
-}
-
-function renderKuryeDatalist() {
-  const names = new Set();
-  Object.values(state.kuryeKayitlari || {}).forEach(k => { if (k.kurye) names.add(k.kurye); });
-  const arr = Array.from(names).sort((a,b) => a.localeCompare(b,'tr'));
-  const dl = document.getElementById("kurye-datalist");
-  if (dl) dl.innerHTML = arr.map(n => `<option value="${escAttr(n)}"></option>`).join("");
 }
 
 function updateCariHint() {
@@ -821,7 +810,6 @@ window.switchSubTab = function(tab, btn) {
   document.getElementById("sub-musteri").style.display = tab === "musteri" ? "block" : "none";
 };
 
-// ---------- CIRO ----------
 window.addCiro = async function() {
   const tarih = document.getElementById("c-tarih").value;
   const nakit = Math.max(0, parseFloat(document.getElementById("c-nakit").value) || 0);
@@ -862,7 +850,6 @@ window.delCiro = async function(id) {
   try { await remove(ref(db, "cirolar/" + id)); } catch(e) { alert("Silme başarısız: " + e.message); }
 };
 
-// ---------- PLATFORM ----------
 window.saveDevir = async function() {
   const v = Math.max(0, parseFloat(document.getElementById("plat-devir").value) || 0);
   try { await set(ref(db, "devirPlat"), v); alert("Devreden alacak güncellendi."); }
@@ -885,7 +872,6 @@ window.delPlatformPay = async function(id) {
   try { await remove(ref(db, "platformOdemeler/" + id)); } catch(e) { alert("Silme başarısız: " + e.message); }
 };
 
-// ---------- GIDER ----------
 window.addGider = async function() {
   const tarih = document.getElementById("g-tarih").value;
   const kalem = document.getElementById("g-kalem").value.trim();
@@ -933,7 +919,6 @@ window.delGider = async function(id) {
   try { await remove(ref(db, "giderler/" + id)); } catch(e) { alert("Silme başarısız: " + e.message); }
 };
 
-// ---------- VERESIYE ----------
 window.addVeresiye = async function() {
   const tarih = document.getElementById("v-tarih").value;
   const isletme = document.getElementById("v-isletme").value;
@@ -980,12 +965,11 @@ window.delVeresiye = async function(id) {
   try { await remove(ref(db, "veresiyeler/" + id)); } catch(e) { alert("Silme başarısız: " + e.message); }
 };
 
-// ---------- KURYE ----------
 function kuryeHesap(k) {
   const paket = Number(k.paket) || 0;
-  const birim = Number(k.birim) || 0;
   const ciro = Number(k.ciro) || 0;
   const gider = Number(k.gider) || 0;
+  const birim = KURYE_BIRIM;
   const hak = paket * birim;
   const ort = paket > 0 ? ciro / paket : 0;
   const net = hak - gider;
@@ -994,35 +978,31 @@ function kuryeHesap(k) {
 
 window.updateKuryePreview = function() {
   const paket = Math.max(0, parseInt(document.getElementById("k-paket").value, 10) || 0);
-  const birim = Math.max(0, parseFloat(document.getElementById("k-birim").value) || 0);
   const ciro = Math.max(0, parseFloat(document.getElementById("k-ciro").value) || 0);
   const gider = Math.max(0, parseFloat(document.getElementById("k-gider").value) || 0);
-  const hak = paket * birim;
+  const hak = paket * KURYE_BIRIM;
   const ort = paket > 0 ? ciro / paket : 0;
   const net = hak - gider;
   const el = document.getElementById("k-preview");
   if (!el) return;
-  el.innerHTML = `Paket: <strong>${fmtInt(paket)}</strong> × ${fmt(birim)} = <strong>${fmt(hak)}</strong><br>` +
+  el.innerHTML = `Paket: <strong>${fmtInt(paket)}</strong> × ${fmt(KURYE_BIRIM)} = <strong>${fmt(hak)}</strong><br>` +
     `Ciro / paket ortalaması: <strong>${fmt(ort)}</strong><br>` +
     `Gider: ${fmt(gider)} → Net hakediş: <strong style="color:var(--teal)">${fmt(net)}</strong>`;
 };
 
 window.addKuryeKayit = async function() {
   const tarih = document.getElementById("k-tarih").value;
-  const kurye = document.getElementById("k-adi").value.trim();
   const paket = Math.max(0, parseInt(document.getElementById("k-paket").value, 10) || 0);
-  const birim = Math.max(0, parseFloat(document.getElementById("k-birim").value) || 0);
   const ciro = Math.max(0, parseFloat(document.getElementById("k-ciro").value) || 0);
   const gider = Math.max(0, parseFloat(document.getElementById("k-gider").value) || 0);
   if (!tarih) return alert("Lütfen tarih girin.");
-  if (!kurye) return alert("Lütfen kurye adını girin.");
   if (paket === 0 && ciro === 0) return alert("Paket adedi veya ciro girin.");
   const now = new Date().toISOString();
   try {
     if (editingKuryeId) {
-      await update(ref(db, "kuryeKayitlari/" + editingKuryeId), { tarih, kurye, paket, birim, ciro, gider, updatedAt: now, updatedByName: currentUser.name });
+      await update(ref(db, "kuryeKayitlari/" + editingKuryeId), { tarih, paket, ciro, gider, updatedAt: now, updatedByName: currentUser.name });
     } else {
-      await set(push(ref(db, "kuryeKayitlari")), { tarih, kurye, paket, birim, ciro, gider, createdAt: now, createdByName: currentUser.name, createdByUid: currentUser.uid, deviceId: deviceId() });
+      await set(push(ref(db, "kuryeKayitlari")), { tarih, paket, ciro, gider, createdAt: now, createdByName: currentUser.name, createdByUid: currentUser.uid, deviceId: deviceId() });
     }
     resetKuryeForm();
   } catch (e) { alert("Kayıt başarısız: " + e.message); }
@@ -1032,9 +1012,7 @@ window.editKuryeKayit = function(id) {
   const k = state.kuryeKayitlari[id]; if (!k) return;
   editingKuryeId = id;
   document.getElementById("k-tarih").value = k.tarih || todayStr();
-  document.getElementById("k-adi").value = k.kurye || "";
   document.getElementById("k-paket").value = k.paket || 0;
-  document.getElementById("k-birim").value = k.birim || 90;
   document.getElementById("k-ciro").value = k.ciro || "";
   document.getElementById("k-gider").value = k.gider || "";
   document.getElementById("btn-kurye-save").textContent = "Güncelle";
@@ -1046,30 +1024,26 @@ window.editKuryeKayit = function(id) {
 window.resetKuryeForm = function() {
   editingKuryeId = null;
   document.getElementById("k-paket").value = "";
-  document.getElementById("k-birim").value = "90";
   document.getElementById("k-ciro").value = "";
   document.getElementById("k-gider").value = "";
-  document.getElementById("k-adi").value = "";
-  document.getElementById("btn-kurye-save").textContent = "+ Kurye Kaydını Ekle";
+  document.getElementById("btn-kurye-save").textContent = "+ Neon Go Kaydını Ekle";
   document.getElementById("btn-kurye-cancel").style.display = "none";
   updateKuryePreview();
 };
 
 window.delKuryeKayit = async function(id) {
-  if (!confirm("Bu kurye kaydı silinsin mi?")) return;
+  if (!confirm("Bu Neon Go kaydı silinsin mi?")) return;
   try { await remove(ref(db, "kuryeKayitlari/" + id)); } catch(e) { alert("Silme başarısız: " + e.message); }
 };
 
 window.addKuryeOdeme = async function() {
   const tarih = document.getElementById("ko-tarih").value;
-  const kurye = document.getElementById("ko-adi").value.trim();
   const tutar = Math.max(0, parseFloat(document.getElementById("ko-tutar").value) || 0);
   const not = document.getElementById("ko-not").value.trim();
   if (!tarih) return alert("Lütfen tarih girin.");
-  if (!kurye) return alert("Lütfen kurye adını girin.");
   if (tutar <= 0) return alert("Lütfen tutar girin.");
   try {
-    await set(push(ref(db, "kuryeOdemeleri")), { tarih, kurye, tutar, not, createdAt: new Date().toISOString(), createdByName: currentUser.name, createdByUid: currentUser.uid, deviceId: deviceId() });
+    await set(push(ref(db, "kuryeOdemeleri")), { tarih, tutar, not, createdAt: new Date().toISOString(), createdByName: currentUser.name, createdByUid: currentUser.uid, deviceId: deviceId() });
     document.getElementById("ko-tutar").value = "";
     document.getElementById("ko-not").value = "";
     alert("Ödeme kaydedildi.");
@@ -1077,11 +1051,10 @@ window.addKuryeOdeme = async function() {
 };
 
 window.delKuryeOdeme = async function(id) {
-  if (!confirm("Bu kurye ödeme kaydı silinsin mi?")) return;
+  if (!confirm("Bu Neon Go ödeme kaydı silinsin mi?")) return;
   try { await remove(ref(db, "kuryeOdemeleri/" + id)); } catch(e) { alert("Silme başarısız: " + e.message); }
 };
 
-// ---------- CARI EKLE/SIL ----------
 window.addCari = async function() {
   const code = document.getElementById("new-cari-code").value.trim();
   const name = document.getElementById("new-cari-name").value.trim();
@@ -1106,7 +1079,6 @@ window.delCari = async function(key) {
   try { await remove(ref(db, "caris/" + key)); } catch(e) { alert("Silme başarısız: " + e.message); }
 };
 
-// ---------- MODAL ----------
 window.closeModal = function() { document.getElementById("modal-overlay").style.display = "none"; document.body.style.overflow = ""; };
 window.showCariHistory = function(name) {
   const cari = findCariByName(name);
@@ -1144,7 +1116,6 @@ window.showVeresiyeHistory = function(isletme) {
   document.getElementById("modal-overlay").style.display = "flex"; document.body.style.overflow = "hidden";
 };
 
-// ---------- RENDER ----------
 function renderCustomCaris() {
   const custom = customCarisArray();
   const card = document.getElementById("custom-cari-list-card");
@@ -1161,12 +1132,12 @@ function renderRecentActivity() {
   Object.entries(state.cirolar || {}).forEach(([k,c]) => all.push({ type:'Ciro', tarih:c.tarih, createdAt:c.createdAt, by:c.createdByName, label:'Ciro', amount:c.nakit+c.pos+c.online*0.87+c.diger }));
   Object.entries(state.giderler || {}).forEach(([k,g]) => all.push({ type:'Girdi', tarih:g.tarih, createdAt:g.createdAt, by:g.createdByName, label:`${g.kalem}${g.borc?' (borç)':''}${g.odenen?' (ödeme)':''}`, amount:g.borc||g.odenen }));
   Object.entries(state.veresiyeler || {}).forEach(([k,v]) => all.push({ type:'Veresiye', tarih:v.tarih, createdAt:v.createdAt, by:v.createdByName, label:`${v.isletme} - ${v.spco+v.spcb+v.kavo+v.kavb} adet`, amount:v.spco*FIYATLAR.spco+v.spcb*FIYATLAR.spcb+v.kavo*FIYATLAR.kavo+v.kavb*FIYATLAR.kavb }));
-  Object.entries(state.kuryeKayitlari || {}).forEach(([k,x]) => { const h = kuryeHesap(x); all.push({ type:'Kurye', tarih:x.tarih, createdAt:x.createdAt, by:x.createdByName, label:`${x.kurye} - ${h.paket} paket`, amount:h.net }); });
-  Object.entries(state.kuryeOdemeleri || {}).forEach(([k,o]) => all.push({ type:'Kurye Ödeme', tarih:o.tarih, createdAt:o.createdAt, by:o.createdByName, label:`${o.kurye}${o.not?' - '+o.not:''}`, amount:o.tutar }));
+  Object.entries(state.kuryeKayitlari || {}).forEach(([k,x]) => { const h = kuryeHesap(x); all.push({ type:'Neon Go', tarih:x.tarih, createdAt:x.createdAt, by:x.createdByName, label:`${h.paket} paket${h.ciro?' • ciro '+fmt(h.ciro):''}`, amount:h.net }); });
+  Object.entries(state.kuryeOdemeleri || {}).forEach(([k,o]) => all.push({ type:'Neon Go Ödeme', tarih:o.tarih, createdAt:o.createdAt, by:o.createdByName, label:`Ödeme${o.not?' - '+o.not:''}`, amount:o.tutar }));
   all.sort((a,b) => { const ta = a.createdAt || (a.tarih ? a.tarih+'T00:00:00' : ''); const tb = b.createdAt || (b.tarih ? b.tarih+'T00:00:00' : ''); return tb.localeCompare(ta); });
   const recent = all.slice(0, 8);
   if (recent.length === 0) { document.getElementById("recent-activity").innerHTML = `<p style="text-align:center;color:var(--muted);padding:10px;font-size:12px;">Henüz hareket yok.</p>`; return; }
-  const colorFor = t => t === 'Ciro' ? 'var(--green)' : t === 'Girdi' ? 'var(--amber)' : t === 'Veresiye' ? 'var(--blue)' : t === 'Kurye' ? 'var(--teal)' : 'var(--indigo)';
+  const colorFor = t => t === 'Ciro' ? 'var(--green)' : t === 'Girdi' ? 'var(--amber)' : t === 'Veresiye' ? 'var(--blue)' : t === 'Neon Go' ? 'var(--teal)' : 'var(--indigo)';
   document.getElementById("recent-activity").innerHTML = recent.map(r => `
     <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);gap:8px;">
       <div style="min-width:0;flex:1;">
@@ -1179,7 +1150,6 @@ function renderRecentActivity() {
 }
 
 function renderAll() {
-  // Panel raporu (tarih aralığına göre)
   const cirolarF = Object.values(state.cirolar || {}).filter(c => inReportRange(c.tarih));
   const giderlerF = Object.values(state.giderler || {}).filter(g => inReportRange(g.tarih));
   const veresiyelerF = Object.values(state.veresiyeler || {}).filter(v => inReportRange(v.tarih));
@@ -1187,9 +1157,25 @@ function renderAll() {
   const kuryeF = Object.values(state.kuryeKayitlari || {}).filter(k => inReportRange(k.tarih));
   const kuryeOdemeleriF = Object.values(state.kuryeOdemeleri || {}).filter(o => inReportRange(o.tarih));
 
-  let tNakit=0, tPos=0, tOnBrut=0, tDiger=0;
-  cirolarF.forEach(c => { tNakit+=c.nakit; tPos+=c.pos; tOnBrut+=c.online; tDiger+=c.diger; });
+  let tNakit=0, tPos=0, tOnBrutNormal=0, tDiger=0;
+  cirolarF.forEach(c => { tNakit+=c.nakit; tPos+=c.pos; tOnBrutNormal+=c.online; tDiger+=c.diger; });
+
+  let ngPaket=0, ngHak=0, ngGider=0, ngCiroOnline=0;
+  kuryeF.forEach(k => {
+    const h = kuryeHesap(k);
+    ngPaket += h.paket; ngHak += h.hak; ngGider += h.gider;
+    ngCiroOnline += h.ciro;
+  });
+
+  const tOnBrut = tOnBrutNormal + ngCiroOnline;
   const tOnNet = tOnBrut * 0.87;
+  const tBrutCiro = tNakit + tPos + tOnBrut + tDiger;
+
+  const ngNet = ngHak - ngGider;
+  const ngOdenenRap = kuryeOdemeleriF.reduce((a,b) => a + (Number(b.tutar)||0), 0);
+  const ngKalanRap = ngNet - ngOdenenRap;
+  const ngOrt = ngPaket > 0 ? ngCiroOnline / ngPaket : 0;
+
   const tNetCiro = tNakit + tPos + tOnNet + tDiger;
   const tPlatYatan = platF.reduce((a,b) => a + b.tutar, 0);
   const platKalan = (reportFilter.mode === 'all' ? (state.devirPlat || 0) : 0) + tOnNet - tPlatYatan;
@@ -1202,29 +1188,25 @@ function renderAll() {
   veresiyelerF.forEach(v => { const t = v.spco*FIYATLAR.spco + v.spcb*FIYATLAR.spcb + v.kavo*FIYATLAR.kavo + v.kavb*FIYATLAR.kavb; verTopBorc+=t; verTopOdenen+=v.odenen; });
   const verKalan = verTopBorc - verTopOdenen;
 
-  // Kurye (rapor aralığında)
-  let kPaket=0, kHak=0, kGider=0, kCiro=0;
-  kuryeF.forEach(k => { const h = kuryeHesap(k); kPaket+=h.paket; kHak+=h.hak; kGider+=h.gider; kCiro+=h.ciro; });
-  const kNet = kHak - kGider;
-  const kOdenenRap = kuryeOdemeleriF.reduce((a,b) => a + (Number(b.tutar)||0), 0);
-  const kKalanRap = kNet - kOdenenRap;
-  const kOrt = kPaket > 0 ? kCiro / kPaket : 0;
-
-  // Kurye genel bakiye (tüm zamanlar) - KPI için değil, sekmede
   let allPaket=0, allHak=0, allGider=0;
   Object.values(state.kuryeKayitlari||{}).forEach(k => { const h = kuryeHesap(k); allPaket+=h.paket; allHak+=h.hak; allGider+=h.gider; });
   const allOdenen = Object.values(state.kuryeOdemeleri||{}).reduce((a,b) => a + (Number(b.tutar)||0), 0);
   const allKalan = (allHak - allGider) - allOdenen;
 
-  const netKar = tNetCiro - topGider - kNet;
+  const netKar = tNetCiro - topGider - ngNet;
 
+  // En üst Brüt Ciro + Online Net
+  document.getElementById("top-brut-ciro").textContent = fmt(tBrutCiro);
+  document.getElementById("top-online-net").textContent = fmt(tOnNet);
+
+  // KPI'lar
   document.getElementById("kpi-net-ciro").textContent = fmt(tNetCiro);
-  document.getElementById("kpi-gider").textContent = fmt(topGider + kGider);
+  document.getElementById("kpi-gider").textContent = fmt(topGider + ngNet);
   document.getElementById("kpi-kar").textContent = fmt(netKar);
-  document.getElementById("kpi-borc").textContent = fmt(kalanBorc);
+  document.getElementById("kpi-borc").textContent = fmt(kalanBorc + allKalan);
   document.getElementById("kpi-plat").textContent = fmt(platKalan);
   document.getElementById("kpi-veresiye").textContent = fmt(verKalan);
-  document.getElementById("kpi-kurye-paket").textContent = fmtInt(kPaket) + " adet";
+  document.getElementById("kpi-kurye-paket").textContent = fmtInt(ngPaket) + " adet";
   document.getElementById("kpi-kurye-kalan").textContent = fmt(allKalan);
 
   document.getElementById("sum-nakit").textContent = fmt(tNakit);
@@ -1232,35 +1214,32 @@ function renderAll() {
   document.getElementById("sum-on-brut").textContent = fmt(tOnBrut);
   document.getElementById("sum-on-net").textContent = fmt(tOnNet);
   document.getElementById("sum-diger").textContent = fmt(tDiger);
+  document.getElementById("sum-kurye-ciro").textContent = fmt(ngCiroOnline);
   document.getElementById("sum-ted-gider").textContent = fmt(tedBorc);
   document.getElementById("sum-per-gider").textContent = fmt(perBorc);
   document.getElementById("sum-odenen").textContent = fmt(topOdenen);
-  document.getElementById("sum-kurye-brut").textContent = fmt(kHak);
-  document.getElementById("sum-kurye-gider").textContent = fmt(kGider);
-  document.getElementById("sum-kurye-net").textContent = fmt(kNet);
-  document.getElementById("sum-kurye-odenen").textContent = fmt(kOdenenRap);
-  document.getElementById("sum-kurye-ort").textContent = fmt(kOrt);
+  document.getElementById("sum-kurye-brut").textContent = fmt(ngHak);
+  document.getElementById("sum-kurye-gider").textContent = fmt(ngGider);
+  document.getElementById("sum-kurye-net").textContent = fmt(ngNet);
+  document.getElementById("sum-kurye-odenen").textContent = fmt(ngOdenenRap);
+  document.getElementById("sum-kurye-ort").textContent = fmt(ngOrt);
 
-  // Platform tablosu
   const platEntries = Object.entries(state.platformOdemeler || {}).map(([k,p]) => ({ id:k, ...p })).sort((a,b) => (b.tarih||'').localeCompare(a.tarih||''));
   document.getElementById("tbl-plat").innerHTML = platEntries.length === 0
     ? `<tr><td colspan="3" style="text-align:center;color:var(--muted);font-size:12px;">Henüz yatan platform ödemesi yok.</td></tr>`
     : platEntries.map(p => `<tr><td><strong>${p.platform}</strong><br><span style="font-size:11px;color:var(--muted)">${p.tarih}${p.not?' • '+p.not:''}${p.createdByName?' • Giren: '+p.createdByName:''}</span></td><td class="num" style="color:var(--blue)">${fmt(p.tutar)}</td><td class="num" style="white-space:nowrap"><button class="btn btn-xs btn-danger" onclick="delPlatformPay('${escAttr(p.id)}')">✕</button></td></tr>`).join("");
 
-  // Ciro tablosu
   const ciroEntries = Object.entries(state.cirolar || {}).map(([k,c]) => ({ id:k, ...c })).sort((a,b) => (b.tarih||'').localeCompare(a.tarih||''));
   document.getElementById("tbl-ciro").innerHTML = ciroEntries.map(c => {
     const net = c.nakit + c.pos + c.online*0.87 + c.diger;
     return `<tr><td>${c.tarih}${c.createdAt?`<br><span style="font-size:9.5px;color:var(--muted)">${formatCreatedAt(c.createdAt)}${c.createdByName?' • Giren: '+c.createdByName:''}</span>`:''}</td><td class="num">${fmt(c.online)}</td><td class="num" style="color:var(--green)">${fmt(net)}</td><td class="num" style="white-space:nowrap"><button class="btn btn-xs btn-blue" onclick="editCiro('${escAttr(c.id)}')">✎</button> <button class="btn btn-xs btn-danger" onclick="delCiro('${escAttr(c.id)}')">✕</button></td></tr>`;
   }).join("");
 
-  // Gider tablosu
   const giderEntries = Object.entries(state.giderler || {}).map(([k,g]) => ({ id:k, ...g })).sort((a,b) => {
     const da = a.tarih||'', db = b.tarih||''; if (db !== da) return db.localeCompare(da); return (b.createdAt||'').localeCompare(a.createdAt||'');
   });
   document.getElementById("tbl-gider").innerHTML = giderEntries.map(g => `<tr><td><strong>${g.kalem}</strong><br><span style="font-size:11px;color:var(--muted)">${g.tarih} • ${g.yontem}${g.not?' • '+g.not:''}</span>${g.createdAt?`<br><span style="font-size:9.5px;color:var(--muted)">Eklendi: ${formatCreatedAt(g.createdAt)}${g.createdByName?' • Giren: '+g.createdByName:''}</span>`:''}</td><td class="num">${fmt(g.borc)}</td><td class="num" style="color:var(--green)">${fmt(g.odenen)}</td><td class="num" style="white-space:nowrap"><button class="btn btn-xs btn-blue" onclick="editGider('${escAttr(g.id)}')">✎</button> <button class="btn btn-xs btn-danger" onclick="delGider('${escAttr(g.id)}')">✕</button></td></tr>`).join("");
 
-  // Veresiye tablosu
   const verEntries = Object.entries(state.veresiyeler || {}).map(([k,v]) => ({ id:k, ...v })).sort((a,b) => {
     const da = a.tarih||'', db = b.tarih||''; if (db !== da) return db.localeCompare(da); return (b.createdAt||'').localeCompare(a.createdAt||'');
   });
@@ -1270,77 +1249,47 @@ function renderAll() {
     const tutar = v.spco*FIYATLAR.spco + v.spcb*FIYATLAR.spcb + v.kavo*FIYATLAR.kavo + v.kavb*FIYATLAR.kavb;
     const actions = canManage
       ? `<button class="btn btn-xs btn-blue" onclick="editVeresiye('${escAttr(v.id)}')">✎</button> <button class="btn btn-xs btn-danger" onclick="delVeresiye('${escAttr(v.id)}')">✕</button>`
-      : '';
+      : `<button class="btn btn-xs btn-blue" onclick="editVeresiye('${escAttr(v.id)}')">✎</button>`;
     return `<tr><td><strong>${v.isletme}</strong><br><span style="font-size:11px;color:var(--muted)">${v.tarih||'-'}</span><br><span style="font-size:10px;color:var(--muted)">Giren: ${v.createdByName||'-'}</span></td><td>${adet} ad.</td><td class="num">${fmt(tutar)}</td><td class="num" style="color:var(--green)">${fmt(v.odenen)}</td><td class="num" style="white-space:nowrap">${actions}</td></tr>`;
   }).join("");
 
-  // Kurye tablosu
   const kuryeEntries = Object.entries(state.kuryeKayitlari || {}).map(([k,x]) => ({ id:k, ...x })).sort((a,b) => {
     const da = a.tarih||'', db = b.tarih||''; if (db !== da) return db.localeCompare(da); return (b.createdAt||'').localeCompare(a.createdAt||'');
   });
   document.getElementById("tbl-kurye").innerHTML = kuryeEntries.length === 0
-    ? `<tr><td colspan="8" style="text-align:center;color:var(--muted);font-size:12px;">Henüz kurye kaydı yok.</td></tr>`
+    ? `<tr><td colspan="7" style="text-align:center;color:var(--muted);font-size:12px;">Henüz Neon Go kaydı yok.</td></tr>`
     : kuryeEntries.map(k => {
       const h = kuryeHesap(k);
-      const actions = canManage
-        ? `<button class="btn btn-xs btn-blue" onclick="editKuryeKayit('${escAttr(k.id)}')">✎</button> <button class="btn btn-xs btn-danger" onclick="delKuryeKayit('${escAttr(k.id)}')">✕</button>`
-        : '';
-      return `<tr><td><strong>${k.kurye}</strong><br><span style="font-size:11px;color:var(--muted)">${k.tarih||'-'}${k.createdByName?' • Giren: '+k.createdByName:''}</span></td><td class="num">${fmtInt(h.paket)}</td><td class="num">${fmt(h.birim)}</td><td class="num">${fmt(h.ciro)}</td><td class="num">${fmt(h.ort)}</td><td class="num" style="color:var(--teal)">${fmt(h.hak)}</td><td class="num" style="color:var(--red)">${fmt(h.gider)}</td><td class="num" style="white-space:nowrap">${actions}</td></tr>`;
+      const actions = `<button class="btn btn-xs btn-blue" onclick="editKuryeKayit('${escAttr(k.id)}')">✎</button> <button class="btn btn-xs btn-danger" onclick="delKuryeKayit('${escAttr(k.id)}')">✕</button>`;
+      return `<tr><td>${k.tarih||'-'}${k.createdByName?`<br><span style="font-size:9.5px;color:var(--muted)">Giren: ${k.createdByName}</span>`:''}</td><td class="num">${fmtInt(h.paket)}</td><td class="num">${fmt(h.ciro)}</td><td class="num">${fmt(h.ort)}</td><td class="num" style="color:var(--teal)">${fmt(h.hak)}</td><td class="num" style="color:var(--red)">${fmt(h.gider)}</td><td class="num" style="white-space:nowrap">${actions}</td></tr>`;
     }).join("");
 
-  // Kurye ödeme tablosu
   const kuryeOdemeEntries = Object.entries(state.kuryeOdemeleri || {}).map(([k,o]) => ({ id:k, ...o })).sort((a,b) => {
     const da = a.tarih||'', db = b.tarih||''; if (db !== da) return db.localeCompare(da); return (b.createdAt||'').localeCompare(a.createdAt||'');
   });
   document.getElementById("tbl-kurye-odeme").innerHTML = kuryeOdemeEntries.length === 0
-    ? `<tr><td colspan="5" style="text-align:center;color:var(--muted);font-size:12px;">Henüz kurye ödemesi yok.</td></tr>`
+    ? `<tr><td colspan="5" style="text-align:center;color:var(--muted);font-size:12px;">Henüz Neon Go ödemesi yok.</td></tr>`
     : kuryeOdemeEntries.map(o => {
-      const actions = canManage
-        ? `<button class="btn btn-xs btn-danger" onclick="delKuryeOdeme('${escAttr(o.id)}')">✕</button>`
-        : '';
-      return `<tr><td><strong>${o.kurye}</strong><br><span style="font-size:11px;color:var(--muted)">${o.tarih||'-'}</span></td><td style="font-size:11px;color:var(--muted)">${o.not||'-'}</td><td class="num" style="color:var(--amber)">${fmt(o.tutar)}</td><td style="font-size:11px">${o.createdByName||'-'}</td><td class="num">${actions}</td></tr>`;
+      const actions = `<button class="btn btn-xs btn-danger" onclick="delKuryeOdeme('${escAttr(o.id)}')">✕</button>`;
+      return `<tr><td>${o.tarih||'-'}</td><td style="font-size:11px;color:var(--muted)">${o.not||'-'}</td><td class="num" style="color:var(--amber)">${fmt(o.tutar)}</td><td style="font-size:11px">${o.createdByName||'-'}</td><td class="num">${actions}</td></tr>`;
     }).join("");
 
-  // Kurye haftalık özet
-  const kuryeNames = new Set();
-  Object.values(state.kuryeKayitlari||{}).forEach(k => { if (k.kurye) kuryeNames.add(k.kurye); });
-  Object.values(state.kuryeOdemeleri||{}).forEach(o => { if (o.kurye) kuryeNames.add(o.kurye); });
-  const namesArr = Array.from(kuryeNames).sort((a,b) => a.localeCompare(b,'tr'));
-  const ozetSatirlari = namesArr.map(name => {
-    const kayitlar = Object.values(state.kuryeKayitlari||{}).filter(k => k.kurye === name && inKuryeRange(k.tarih));
-    const odemeler = Object.values(state.kuryeOdemeleri||{}).filter(o => o.kurye === name && inKuryeRange(o.tarih));
-    let paket=0, hak=0, gider=0;
-    kayitlar.forEach(k => { const h = kuryeHesap(k); paket+=h.paket; hak+=h.hak; gider+=h.gider; });
-    const netHak = hak - gider;
-    const odenen = odemeler.reduce((a,b) => a + (Number(b.tutar)||0), 0);
-    const kalan = netHak - odenen;
-    return { name, paket, hak, gider, netHak, odenen, kalan };
-  }).filter(r => r.paket > 0 || r.hak > 0 || r.odenen > 0);
+  let hPaket=0, hHak=0, hGider=0, hCiro=0;
+  Object.values(state.kuryeKayitlari||{}).filter(k => inKuryeRange(k.tarih)).forEach(k => {
+    const h = kuryeHesap(k); hPaket+=h.paket; hHak+=h.hak; hGider+=h.gider; hCiro+=h.ciro;
+  });
+  const hNet = hHak - hGider;
+  const hOdenen = Object.values(state.kuryeOdemeleri||{}).filter(o => inKuryeRange(o.tarih)).reduce((a,b) => a + (Number(b.tutar)||0), 0);
+  const hKalan = hNet - hOdenen;
+  const hOrt = hPaket > 0 ? hCiro / hPaket : 0;
+  document.getElementById("ozet-ng-paket").textContent = fmtInt(hPaket) + " adet";
+  document.getElementById("ozet-ng-brut").textContent = fmt(hHak);
+  document.getElementById("ozet-ng-gider").textContent = fmt(hGider);
+  document.getElementById("ozet-ng-net").textContent = fmt(hNet);
+  document.getElementById("ozet-ng-odenen").textContent = fmt(hOdenen);
+  document.getElementById("ozet-ng-kalan").textContent = fmt(hKalan);
+  document.getElementById("ozet-ng-ort").textContent = fmt(hOrt);
 
-  const ozetToplam = ozetSatirlari.reduce((a,r) => ({
-    paket: a.paket + r.paket, hak: a.hak + r.hak, gider: a.gider + r.gider, netHak: a.netHak + r.netHak, odenen: a.odenen + r.odenen, kalan: a.kalan + r.kalan
-  }), { paket:0, hak:0, gider:0, netHak:0, odenen:0, kalan:0 });
-
-  document.getElementById("ozet-kurye").innerHTML = ozetSatirlari.length === 0
-    ? `<tr><td colspan="6" style="text-align:center;color:var(--muted);font-size:12px;">Bu aralıkta kurye kaydı yok.</td></tr>`
-    : ozetSatirlari.map(r => `<tr>
-        <td><strong>${r.name}</strong></td>
-        <td class="num">${fmtInt(r.paket)}</td>
-        <td class="num" style="color:var(--teal)">${fmt(r.hak)}</td>
-        <td class="num" style="color:var(--red)">${fmt(r.gider)}</td>
-        <td class="num" style="color:var(--amber)">${fmt(r.odenen)}</td>
-        <td class="num"><span class="pill ${r.kalan > 0 ? 'pill-teal' : 'pill-green'}">${fmt(r.kalan)}</span></td>
-      </tr>`).join("") +
-      (ozetSatirlari.length > 0 ? `<tr style="font-weight:800;background:#f8fafc;">
-        <td>TOPLAM</td>
-        <td class="num">${fmtInt(ozetToplam.paket)}</td>
-        <td class="num">${fmt(ozetToplam.hak)}</td>
-        <td class="num">${fmt(ozetToplam.gider)}</td>
-        <td class="num">${fmt(ozetToplam.odenen)}</td>
-        <td class="num">${fmt(ozetToplam.kalan)}</td>
-      </tr>` : "");
-
-  // Cari özetleri
   document.getElementById("ozet-tedarikci").innerHTML = getAllCaris().filter(c => c.type === 'tedarikci').map(c => {
     const rows = Object.values(state.giderler || {}).filter(x => x.kalem === c.name);
     const alim = rows.reduce((a,b) => a + b.borc, 0);
@@ -1374,7 +1323,6 @@ function renderAll() {
   renderRecentActivity();
 }
 
-// ---------- CSV RAPOR ----------
 window.exportReportCSV = function() {
   const rows = [['Tur','Tarih','Aciklama','Tutar','Odenen','Giren']];
   Object.values(state.cirolar||{}).filter(c=>inReportRange(c.tarih)).forEach(c=>{
@@ -1390,10 +1338,10 @@ window.exportReportCSV = function() {
   });
   Object.values(state.kuryeKayitlari||{}).filter(k=>inReportRange(k.tarih)).forEach(k=>{
     const h = kuryeHesap(k);
-    rows.push(['Kurye', k.tarih, `${k.kurye} ${h.paket} paket x ${h.birim} (ciro ${h.ciro}, ort ${h.ort.toFixed(2)})`, h.hak, h.gider, k.createdByName||'']);
+    rows.push(['Neon Go', k.tarih, `${h.paket} paket x ${KURYE_BIRIM} (ciro ${h.ciro}, ort ${h.ort.toFixed(2)})`, h.hak, h.gider, k.createdByName||'']);
   });
   Object.values(state.kuryeOdemeleri||{}).filter(o=>inReportRange(o.tarih)).forEach(o=>{
-    rows.push(['Kurye Ödeme', o.tarih, `${o.kurye}${o.not?' - '+o.not:''}`, o.tutar, '', o.createdByName||'']);
+    rows.push(['Neon Go Ödeme', o.tarih, `${o.not||''}`, o.tutar, '', o.createdByName||'']);
   });
   Object.values(state.platformOdemeler||{}).filter(p=>inReportRange(p.tarih)).forEach(p=>{
     rows.push(['Platform', p.tarih, `${p.platform}${p.not?' - '+p.not:''}`, p.tutar, '', p.createdByName||'']);
@@ -1408,7 +1356,6 @@ window.exportReportCSV = function() {
   setTimeout(()=>URL.revokeObjectURL(url), 1000);
 };
 
-// ---------- YEDEKLEME ----------
 function collectStateForExport() {
   return {
     devirPlat: state.devirPlat,
