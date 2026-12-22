@@ -15,6 +15,7 @@
     --green: #059669; --green-bg: #ecfdf5; --red: #dc2626; --red-bg: #fef2f2;
     --blue: #2563eb; --blue-bg: #eff6ff; --amber: #d97706; --amber-bg: #fffbeb;
     --indigo: #4f46e5; --indigo-bg: #eef2ff; --teal: #0d9488; --teal-bg: #f0fdfa;
+    --purple: #7c3aed; --purple-bg: #f5f3ff;
     --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
     --safe-left: env(safe-area-inset-left, 0px); --safe-right: env(safe-area-inset-right, 0px);
     --nav-height: 66px;
@@ -88,6 +89,8 @@
   .btn-blue { background: var(--blue); }
   .btn-amber { background: var(--amber); }
   .btn-teal { background: var(--teal); }
+  .btn-purple { background: var(--purple); }
+  .btn-red { background: var(--red); }
   .btn-sm { padding: 7px 11px; font-size: 12px; width: auto; border-radius: 6px; min-height: 36px; }
   .btn-xs { padding: 6px 9px; font-size: 12px; width: auto; border-radius: 6px; margin-top: 0; min-height: 34px; }
   .btn-danger { background: var(--red); }
@@ -108,6 +111,7 @@
   .pill-blue { background: var(--blue-bg); color: var(--blue); }
   .pill-amber { background: var(--amber-bg); color: var(--amber); }
   .pill-teal { background: var(--teal-bg); color: var(--teal); }
+  .pill-purple { background: var(--purple-bg); color: var(--purple); }
 
   .summary-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; gap: 10px; }
   .summary-row:last-child { border-bottom: none; }
@@ -117,10 +121,10 @@
   .clickable:hover { background: #f8fafc; }
   .clickable:active { background: #f1f5f9; }
 
-  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(6, 1fr); padding: 6px 4px calc(8px + var(--safe-bottom)) 4px; padding-left: calc(4px + var(--safe-left)); padding-right: calc(4px + var(--safe-right)); z-index: 100; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); min-height: var(--nav-height); }
-  .nav-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--muted); font-size: 9.5px; font-weight: 600; cursor: pointer; padding: 6px 2px; gap: 3px; min-height: 48px; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(7, 1fr); padding: 6px 4px calc(8px + var(--safe-bottom)) 4px; padding-left: calc(4px + var(--safe-left)); padding-right: calc(4px + var(--safe-right)); z-index: 100; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); min-height: var(--nav-height); }
+  .nav-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--muted); font-size: 9px; font-weight: 600; cursor: pointer; padding: 6px 2px; gap: 3px; min-height: 48px; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
   .nav-btn.active { color: var(--blue); }
-  .nav-icon { font-size: 18px; line-height: 1; }
+  .nav-icon { font-size: 17px; line-height: 1; }
 
   .sub-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
   .sub-tab { flex: 1; padding: 10px 6px; border: 1px solid var(--border); background: #fff; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; text-align: center; min-height: 42px; touch-action: manipulation; }
@@ -133,7 +137,28 @@
   .modal-header h3 { font-size: 16px; font-weight: 700; color: var(--navy); }
   .modal-close { background: none; border: none; font-size: 22px; line-height: 1; color: var(--muted); cursor: pointer; padding: 6px 10px; min-height: 40px; min-width: 40px; touch-action: manipulation; }
 
-  @media (max-width: 380px) { .kpi-grid { grid-template-columns: 1fr; } .form-row-3 { grid-template-columns: 1fr 1fr; } .form-row-4 { grid-template-columns: 1fr 1fr; } .kpi-val { font-size: 16px; } .topbar h1 { font-size: 15px; } .brut-val { font-size: 26px; } }
+  /* Mesai */
+  .mesai-big-btn { width: 100%; padding: 26px 16px; border: none; border-radius: 14px; font-size: 20px; font-weight: 800; cursor: pointer; color: #fff; min-height: 90px; touch-action: manipulation; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: opacity 0.15s; }
+  .mesai-big-btn:active { opacity: 0.85; }
+  .mesai-big-btn small { font-size: 12px; font-weight: 600; opacity: 0.9; }
+  .mesai-in { background: var(--green); }
+  .mesai-out { background: var(--red); }
+  .mesai-status { background: var(--navy); color: #fff; border-radius: 14px; padding: 20px; text-align: center; margin-bottom: 10px; }
+  .mesai-status .big { font-size: 32px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .mesai-status .lbl { font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; font-weight: 700; }
+  .mesai-warn { border-radius: 10px; padding: 12px 14px; font-size: 13px; font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .mesai-warn.gec { background: var(--red-bg); color: var(--red); border: 1px solid #fecaca; }
+  .mesai-warn.erken { background: var(--amber-bg); color: var(--amber); border: 1px solid #fde68a; }
+  .mesai-warn.ok { background: var(--green-bg); color: var(--green); border: 1px solid #a7f3d0; }
+  .mesai-warn.info { background: var(--blue-bg); color: var(--blue); border: 1px solid #bfdbfe; }
+  .fazla-quick { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .fazla-quick button { flex: 1 1 auto; padding: 10px 8px; border: 1px solid var(--border); background: #fff; border-radius: 8px; font-size: 12.5px; font-weight: 700; color: var(--navy); cursor: pointer; min-height: 42px; touch-action: manipulation; }
+  .fazla-quick button.sel { background: var(--purple); color: #fff; border-color: var(--purple); }
+  .kayit-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #f8fafc; border-radius: 8px; margin-bottom: 6px; gap: 8px; font-size: 12.5px; }
+  .kayit-row .k-left { min-width: 0; flex: 1; }
+  .kayit-row .k-right { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  @media (max-width: 380px) { .kpi-grid { grid-template-columns: 1fr; } .form-row-3 { grid-template-columns: 1fr 1fr; } .form-row-4 { grid-template-columns: 1fr 1fr; } .kpi-val { font-size: 16px; } .topbar h1 { font-size: 15px; } .brut-val { font-size: 26px; } .nav-btn { font-size: 8px; } .nav-icon { font-size: 15px; } }
   @media (max-height: 480px) and (orientation: landscape) { .topbar { padding-top: calc(8px + var(--safe-top)); padding-bottom: 8px; } .container { padding: 8px 12px; } }
 </style>
 </head>
@@ -160,7 +185,7 @@
 <div class="topbar">
   <div>
     <h1>VeLLino Ön Muhasebe</h1>
-    <span>Kasa, Cari, Veresiye, Neon Go & Platform Takip</span>
+    <span>Kasa, Cari, Veresiye, Neon Go, Mesai & Platform</span>
   </div>
   <div class="topbar-right">
     <span class="user-chip" id="user-info"></span>
@@ -228,13 +253,12 @@
     </div>
 
     <div class="card">
-      <div class="card-title">Son Hareketler <span style="font-size:10px;font-weight:400;color:var(--muted)">ne zaman ne yaptım</span></div>
+      <div class="card-title">Son Hareketler</div>
       <div id="recent-activity"></div>
     </div>
 
     <div class="card">
       <div class="card-title">Yedekleme & Veri Aktarımı</div>
-      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">Veriler bulutta otomatik senkronize edilir. Ek yedek almak veya başka bir hesaba aktarmak için dışa/içe aktarım yapabilirsiniz.</p>
       <div class="form-row">
         <button class="btn btn-blue" onclick="exportBackup()">Yedeği İndir (.json)</button>
         <button class="btn" onclick="document.getElementById('importFile').click()">Yedek Yükle</button>
@@ -345,7 +369,6 @@
         <button class="btn btn-ghost" id="btn-gider-cancel" style="display:none" onclick="resetGiderForm()">İptal</button>
       </div>
     </div>
-
     <div class="card">
       <div class="card-title">Son Girdi & Cari Hareketleri</div>
       <div class="table-wrap"><table><thead><tr><th>Tarih / Kalem</th><th class="num">Borç</th><th class="num">Ödenen</th><th></th></tr></thead><tbody id="tbl-gider"></tbody></table></div>
@@ -374,7 +397,6 @@
         <button class="btn btn-ghost" id="btn-veresiye-cancel" style="display:none" onclick="resetVeresiyeForm()">İptal</button>
       </div>
     </div>
-
     <div class="card">
       <div class="card-title">Veresiye Hareket Geçmişi</div>
       <div class="table-wrap"><table><thead><tr><th>İşletme / Tarih</th><th>Adet</th><th class="num">Tutar</th><th class="num">Ödenen</th><th></th></tr></thead><tbody id="tbl-veresiye"></tbody></table></div>
@@ -411,7 +433,7 @@
     </div>
 
     <div class="card">
-      <div class="card-title">Neon Go Haftalık Özet <span style="font-size:10px;font-weight:400;color:var(--muted)">Pzt–Paz veya seçili aralık</span></div>
+      <div class="card-title">Neon Go Haftalık Özet</div>
       <div class="range-btns" style="margin-bottom:10px">
         <button class="range-btn active" onclick="setKuryeRangeMode('week', this)">Bu Hafta</button>
         <button class="range-btn" onclick="setKuryeRangeMode('lastweek', this)">Geçen Hafta</button>
@@ -455,31 +477,100 @@
       <div class="form-group"><label>Ad / Ünvan</label><input type="text" id="new-cari-name" placeholder="Örn: Ali Market"></div>
       <button class="btn btn-green" onclick="addCari()">+ Cari Ekle</button>
     </div>
-
     <div class="card" id="custom-cari-list-card" style="display:none">
       <div class="card-title">Eklenen Özel Cariler</div>
       <div class="table-wrap"><table><thead><tr><th>Kod</th><th>Ad</th><th>Tür</th><th></th></tr></thead><tbody id="tbl-custom-caris"></tbody></table></div>
     </div>
-
     <div class="sub-tabs">
       <button class="sub-tab active" onclick="switchSubTab('tedarikci', this)">Tedarikçi</button>
       <button class="sub-tab" onclick="switchSubTab('personel', this)">Personel</button>
       <button class="sub-tab" onclick="switchSubTab('musteri', this)">Veresiye</button>
     </div>
-
     <div id="sub-tedarikci" class="card">
-      <div class="card-title">Tedarikçi & Genel Gider <span style="font-size:10px;font-weight:400;color:var(--muted)">satıra dokun → geçmiş</span></div>
+      <div class="card-title">Tedarikçi & Genel Gider</div>
       <div class="table-wrap"><table><thead><tr><th>Kalem</th><th class="num">Alım</th><th class="num">Ödenen</th><th class="num">Kalan</th></tr></thead><tbody id="ozet-tedarikci"></tbody></table></div>
     </div>
-
     <div id="sub-personel" class="card" style="display:none">
-      <div class="card-title">Personel Maaş & Avans <span style="font-size:10px;font-weight:400;color:var(--muted)">satıra dokun → geçmiş</span></div>
+      <div class="card-title">Personel Maaş & Avans</div>
       <div class="table-wrap"><table><thead><tr><th>Kod</th><th class="num">Hak Ediş</th><th class="num">Ödenen</th><th class="num">Kalan</th></tr></thead><tbody id="ozet-personel"></tbody></table></div>
     </div>
-
     <div id="sub-musteri" class="card" style="display:none">
-      <div class="card-title">Veresiye Müşteri Bakiyeleri <span style="font-size:10px;font-weight:400;color:var(--muted)">satıra dokun → geçmiş</span></div>
+      <div class="card-title">Veresiye Müşteri Bakiyeleri</div>
       <div class="table-wrap"><table><thead><tr><th>İşletme</th><th class="num">Pizza (S:O/B K:O/B)</th><th class="num">Borç</th><th class="num">Kalan</th></tr></thead><tbody id="ozet-musteri"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- 7. MESAİ -->
+  <div id="sec-mesai" class="section">
+    <!-- Personel ekranı -->
+    <div id="mesai-personel">
+      <div class="card">
+        <div class="card-title">Mesai Kontrol</div>
+        <div id="mp-status"></div>
+        <div id="mp-actions"></div>
+        <div id="mp-fazla" style="display:none; margin-top:12px;">
+          <div class="card-title" style="margin-top:4px;">⏰ Ekstra Mesai Yaptım</div>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Ne kadar ekstra kaldığını seç, admin onayına gönderilsin.</p>
+          <div class="fazla-quick" id="fazla-quick"></div>
+          <div class="form-row">
+            <div class="form-group"><label>Özel (dakika)</label><input type="number" id="fazla-dk" min="1" inputmode="numeric" placeholder="örn 75"></div>
+            <div class="form-group" style="display:flex;align-items:flex-end;"><button class="btn btn-purple" style="margin-top:0" onclick="gonderFazlaMesai()">Onaya Gönder</button></div>
+          </div>
+          <div id="fazla-durum" style="font-size:12px;margin-top:6px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin ekranı -->
+    <div id="mesai-admin" style="display:none;">
+      <div class="card">
+        <div class="card-title">Mesai Ayarları</div>
+        <div class="form-row">
+          <div class="form-group"><label>Mesai Başlangıç</label><input type="time" id="ay-bas"></div>
+          <div class="form-group"><label>Mesai Bitiş</label><input type="time" id="ay-bit"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Geç Kalma Toleransı (dk)</label><input type="number" id="ay-tol" min="0" inputmode="numeric"></div>
+          <div class="form-group" style="display:flex;align-items:flex-end;"><button class="btn btn-blue" style="margin-top:0" onclick="saveAyarlar()">Ayarları Kaydet</button></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Bugünün Durumu</div>
+        <div class="table-wrap"><table><thead><tr><th>Personel</th><th>Durum</th><th>Giriş</th><th>Çıkış</th><th class="num">Süre</th></tr></thead><tbody id="tbl-bugun"></tbody></table></div>
+      </div>
+
+      <div class="card" id="onay-card" style="display:none">
+        <div class="card-title">Fazla Mesai Onayları <span class="pill pill-purple">bekleyen</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Personel</th><th>Tarih</th><th class="num">Talep</th><th class="num">Onaylanacak</th><th></th></tr></thead><tbody id="tbl-onay"></tbody></table></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Saatlik Ücretler <span style="font-size:10px;font-weight:400;color:var(--muted)">sadece admin görür</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Personel</th><th class="num">Saatlik Ücret (₺)</th><th></th></tr></thead><tbody id="tbl-ucret"></tbody></table></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Mesai Kayıtları <span style="font-size:10px;font-weight:400;color:var(--muted)">düzenle / sil</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Tarih / Personel</th><th>Giriş</th><th>Çıkış</th><th class="num">Süre</th><th>Not</th><th></th></tr></thead><tbody id="tbl-mesai"></tbody></table></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Mesai Raporu</div>
+        <div class="range-btns" style="margin-bottom:10px">
+          <button class="range-btn active" onclick="setMesaiRange('week', this)">Bu Hafta</button>
+          <button class="range-btn" onclick="setMesaiRange('month', this)">Bu Ay</button>
+          <button class="range-btn" onclick="setMesaiRange('year', this)">Bu Yıl</button>
+          <button class="range-btn" onclick="setMesaiRange('all', this)">Tümü</button>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Başlangıç</label><input type="date" id="mr-from" onchange="setMesaiCustom()"></div>
+          <div class="form-group"><label>Bitiş</label><input type="date" id="mr-to" onchange="setMesaiCustom()"></div>
+        </div>
+        <div id="mesai-range-info" style="font-size:11px;color:var(--muted);margin-bottom:8px;"></div>
+        <div class="table-wrap"><table><thead><tr><th>Personel</th><th class="num">Gün</th><th class="num">Toplam Süre</th><th class="num">Geç Kalma</th><th class="num">Onaylı FM</th><th class="num">Kazanç</th></tr></thead><tbody id="tbl-mesai-rapor"></tbody></table></div>
+        <button class="btn btn-blue" style="margin-top:10px" onclick="exportMesaiCSV()">Mesai Raporu CSV</button>
+      </div>
     </div>
   </div>
 
@@ -492,6 +583,7 @@
   <button class="nav-btn" data-sec="veresiye" onclick="navTo('veresiye', this)"><span class="nav-icon">🍕</span><span>Veresiye</span></button>
   <button class="nav-btn" data-sec="kurye" onclick="navTo('kurye', this)"><span class="nav-icon">🛵</span><span>Neon Go</span></button>
   <button class="nav-btn" data-sec="cari" onclick="navTo('cari', this)"><span class="nav-icon">👥</span><span>Cariler</span></button>
+  <button class="nav-btn" data-sec="mesai" onclick="navTo('mesai', this)"><span class="nav-icon">⏰</span><span>Mesai</span></button>
 </div>
 
 <div id="modal-overlay" class="modal-overlay" style="display:none" onclick="if(event.target===this)closeModal()">
@@ -505,7 +597,7 @@
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getDatabase, ref, onValue, push, set, update, remove, get }
   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut }
@@ -537,48 +629,37 @@ const DEFAULT_CARIS = [
   ...PERSONELLER.map((name, i) => ({ code: String(201 + i), name, type: "personel", isDefault: true }))
 ];
 
-let state = { devirPlat: 0, caris: {}, cirolar: {}, platformOdemeler: {}, giderler: {}, veresiyeler: {}, kuryeKayitlari: {}, kuryeOdemeleri: {}, silinenler: {} };
+let state = { devirPlat: 0, caris: {}, cirolar: {}, platformOdemeler: {}, giderler: {}, veresiyeler: {}, kuryeKayitlari: {}, kuryeOdemeleri: {}, silinenler: {}, mesai: {}, ayarlar: { baslangic: '09:00', bitis: '18:00', toleransDk: 5 }, ucretler: {}, users: {} };
 let currentUser = null;
 let reportFilter = { mode: 'all', from: '', to: '' };
 let kuryeRange = { mode: 'week', from: '', to: '' };
+let mesaiRange = { mode: 'week', from: '', to: '' };
 let editingCiroId = null, editingGiderId = null, editingVeresiyeId = null, editingKuryeId = null;
 let connected = false;
 let listenersAttached = false;
+let selectedFazlaDk = null;
 
 function fmt(n) { return (n || 0).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ₺"; }
 function fmtInt(n) { return (n || 0).toLocaleString("tr-TR"); }
 function todayStr() { return new Date().toISOString().split("T")[0]; }
 function escAttr(s) { return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-function formatCreatedAt(iso) {
-  if (!iso) return "";
-  try { const d = new Date(iso); if (isNaN(d.getTime())) return "";
-    return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
-  } catch(e) { return ""; }
-}
-function deviceId() {
-  let id = localStorage.getItem("vellino_device_id");
-  if (!id) { id = "dev_" + Math.random().toString(36).slice(2, 10); localStorage.setItem("vellino_device_id", id); }
-  return id;
-}
+function formatCreatedAt(iso) { if (!iso) return ""; try { const d = new Date(iso); if (isNaN(d.getTime())) return ""; return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; } catch(e) { return ""; } }
+function deviceId() { let id = localStorage.getItem("vellino_device_id"); if (!id) { id = "dev_" + Math.random().toString(36).slice(2, 10); localStorage.setItem("vellino_device_id", id); } return id; }
 function isAdmin() { return currentUser && currentUser.role === 'admin'; }
+function pad2(n) { return String(n).padStart(2, '0'); }
+function dstr(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function timeToDk(s) { if (!s) return null; const m = String(s).match(/^(\d{1,2}):(\d{2})$/); if (!m) return null; const h = parseInt(m[1], 10), mn = parseInt(m[2], 10); if (isNaN(h) || isNaN(mn) || h < 0 || h > 23 || mn < 0 || mn > 59) return null; return h * 60 + mn; }
+function dkToStr(dk) { dk = Number(dk) || 0; if (dk <= 0) return '0 dk'; const h = Math.floor(dk / 60), m = dk % 60; if (h === 0) return `${m} dk`; if (m === 0) return `${h} sa`; return `${h} sa ${m} dk`; }
 
 async function ensureProfile(user) {
   const uid = user.uid;
   const snap = await get(ref(db, 'users/' + uid));
   if (snap.exists()) return snap.val();
   const usersSnap = await get(ref(db, 'users'));
-  const uname = user.email.replace('@vellino.local','');
-  if (!usersSnap.exists()) {
-    const profile = { role: 'admin', name: uname };
-    await set(ref(db, 'users/' + uid), profile);
-    return profile;
-  }
+  const uname = user.email.replace('@vellino.local', '');
+  if (!usersSnap.exists()) { const profile = { role: 'admin', name: uname }; await set(ref(db, 'users/' + uid), profile); return profile; }
   let name = '';
-  while (!name) {
-    const v = prompt("Adınızı girin (kayıtlarda 'Giren' olarak görünecek):", uname);
-    if (v === null) { name = uname; break; }
-    name = v.trim();
-  }
+  while (!name) { const v = prompt("Adınızı girin (kayıtlarda görünecek):", uname); if (v === null) { name = uname; break; } name = v.trim(); }
   const profile = { role: 'personel', name };
   await set(ref(db, 'users/' + uid), profile);
   return profile;
@@ -587,14 +668,11 @@ async function ensureProfile(user) {
 function applyRoleUI() {
   if (!currentUser) return;
   if (!isAdmin()) {
-    document.querySelectorAll('.nav-btn').forEach(b => {
-      if (b.dataset.sec !== 'veresiye') b.style.display = 'none';
-    });
-    document.getElementById('bottom-nav').style.gridTemplateColumns = '1fr';
+    document.querySelectorAll('.nav-btn').forEach(b => { if (b.dataset.sec !== 'veresiye' && b.dataset.sec !== 'mesai') b.style.display = 'none'; });
+    document.getElementById('bottom-nav').style.gridTemplateColumns = 'repeat(2, 1fr)';
     document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
     document.getElementById('sec-veresiye').classList.add('active');
-    const vb = document.querySelector('.nav-btn[data-sec="veresiye"]');
-    if (vb) vb.classList.add('active');
+    const vb = document.querySelector('.nav-btn[data-sec="veresiye"]'); if (vb) vb.classList.add('active');
   }
 }
 
@@ -606,25 +684,12 @@ window.doLogin = async function() {
   errEl.textContent = "";
   if (!username || !password) { errEl.textContent = "Kullanıcı adı ve şifre gerekli."; return; }
   btn.disabled = true; btn.textContent = "Giriş yapılıyor...";
-  try {
-    await signInWithEmailAndPassword(auth, username + "@vellino.local", password);
-  } catch (e) {
-    let msg = "Giriş başarısız.";
-    if (e.code === "auth/invalid-credential" || e.code === "auth/wrong-password" || e.code === "auth/user-not-found")
-      msg = "Kullanıcı adı veya şifre hatalı.";
-    else if (e.code === "auth/too-many-requests")
-      msg = "Çok fazla deneme. Lütfen biraz bekleyin.";
-    errEl.textContent = msg;
-  } finally {
-    btn.disabled = false; btn.textContent = "Giriş Yap";
-  }
+  try { await signInWithEmailAndPassword(auth, username + "@vellino.local", password); }
+  catch (e) { let msg = "Giriş başarısız."; if (e.code === "auth/invalid-credential" || e.code === "auth/wrong-password" || e.code === "auth/user-not-found") msg = "Kullanıcı adı veya şifre hatalı."; else if (e.code === "auth/too-many-requests") msg = "Çok fazla deneme. Bekleyin."; errEl.textContent = msg; }
+  finally { btn.disabled = false; btn.textContent = "Giriş Yap"; }
 };
 
-window.doLogout = async function() {
-  if (!confirm("Çıkış yapılsın mı?")) return;
-  try { await signOut(auth); } catch(e) {}
-  location.reload();
-};
+window.doLogout = async function() { if (!confirm("Çıkış yapılsın mı?")) return; try { await signOut(auth); } catch(e) {} location.reload(); };
 
 onAuthStateChanged(auth, async (user) => {
   if (user) {
@@ -632,35 +697,24 @@ onAuthStateChanged(auth, async (user) => {
       const profile = await ensureProfile(user);
       currentUser = { uid: user.uid, email: user.email, name: profile.name, role: profile.role };
       document.getElementById("login-overlay").style.display = "none";
-      const chip = document.getElementById("user-info");
-      chip.textContent = currentUser.name;
-      chip.title = currentUser.role === 'admin' ? 'Yönetici' : 'Personel';
+      const chip = document.getElementById("user-info"); chip.textContent = currentUser.name; chip.title = currentUser.role === 'admin' ? 'Yönetici' : 'Personel';
       applyRoleUI();
       if (!listenersAttached) { attachListeners(); listenersAttached = true; }
-    } catch (e) {
-      alert("Profil yüklenemedi: " + e.message + "\nKuralları yayınladığınızdan emin olun.");
-    }
-  } else {
-    currentUser = null;
-    document.getElementById("login-overlay").style.display = "flex";
-    document.getElementById("user-info").textContent = "";
-  }
+    } catch (e) { alert("Profil yüklenemedi: " + e.message + "\nKuralları yayınladığınızdan emin olun."); }
+  } else { currentUser = null; document.getElementById("login-overlay").style.display = "flex"; document.getElementById("user-info").textContent = ""; }
 });
 
 document.getElementById("login-password").addEventListener("keydown", (e) => { if (e.key === "Enter") window.doLogin(); });
 document.getElementById("login-username").addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("login-password").focus(); });
 
 function attachListeners() {
-  onValue(ref(db, ".info/connected"), snap => {
-    connected = !!snap.val();
-    const badge = document.getElementById("sync-badge");
-    if (connected) { badge.textContent = "● CANLI"; badge.classList.remove("offline"); }
-    else { badge.textContent = "● ÇEVRİMDIŞI"; badge.classList.add("offline"); }
-  });
-
+  onValue(ref(db, ".info/connected"), snap => { connected = !!snap.val(); const b = document.getElementById("sync-badge"); if (connected) { b.textContent = "● CANLI"; b.classList.remove("offline"); } else { b.textContent = "● ÇEVRİMDIŞI"; b.classList.add("offline"); } });
   onValue(ref(db, "veresiyeler"), snap => { state.veresiyeler = snap.val() || {}; renderAll(); });
-
+  onValue(ref(db, "mesai"), snap => { state.mesai = snap.val() || {}; renderAll(); });
+  onValue(ref(db, "ayarlar"), snap => { state.ayarlar = snap.val() || { baslangic: '09:00', bitis: '18:00', toleransDk: 5 }; renderAll(); });
   if (isAdmin()) {
+    onValue(ref(db, "ucretler"), snap => { state.ucretler = snap.val() || {}; renderAll(); });
+    onValue(ref(db, "users"), snap => { state.users = snap.val() || {}; renderAll(); });
     onValue(ref(db, "kuryeKayitlari"), snap => { state.kuryeKayitlari = snap.val() || {}; renderAll(); });
     onValue(ref(db, "kuryeOdemeleri"), snap => { state.kuryeOdemeleri = snap.val() || {}; renderAll(); });
     onValue(ref(db, "devirPlat"), snap => { state.devirPlat = Number(snap.val()) || 0; document.getElementById("plat-devir").value = state.devirPlat || ""; renderAll(); });
@@ -672,77 +726,48 @@ function attachListeners() {
   }
 }
 
-function pad2(n){ return String(n).padStart(2,'0'); }
-function dstr(d){ return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()); }
-
 window.setReportMode = function(mode, btn) {
   document.querySelectorAll('#sec-panel .range-btn').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
-  const today = new Date();
-  let from = '', to = '';
+  const today = new Date(); let from = '', to = '';
   if (mode === 'today') { from = to = dstr(today); }
-  else if (mode === 'yesterday') { const y = new Date(today); y.setDate(y.getDate()-1); from = to = dstr(y); }
-  else if (mode === 'week') { const d = new Date(today); const day = (d.getDay()+6)%7; d.setDate(d.getDate()-day); from = dstr(d); to = dstr(today); }
-  else if (mode === 'month') { const d = new Date(today.getFullYear(), today.getMonth(), 1); from = dstr(d); to = dstr(today); }
+  else if (mode === 'yesterday') { const y = new Date(today); y.setDate(y.getDate() - 1); from = to = dstr(y); }
+  else if (mode === 'week') { const d = new Date(today); const day = (d.getDay() + 6) % 7; d.setDate(d.getDate() - day); from = dstr(d); to = dstr(today); }
+  else if (mode === 'month') { from = dstr(new Date(today.getFullYear(), today.getMonth(), 1)); to = dstr(today); }
   reportFilter = { mode, from, to };
-  document.getElementById('rep-from').value = from;
-  document.getElementById('rep-to').value = to;
-  updateRangeInfo();
-  renderAll();
+  document.getElementById('rep-from').value = from; document.getElementById('rep-to').value = to;
+  updateRangeInfo(); renderAll();
 };
-
-window.setCustomRange = function() {
-  const from = document.getElementById('rep-from').value;
-  const to = document.getElementById('rep-to').value;
-  document.querySelectorAll('#sec-panel .range-btn').forEach(b => b.classList.remove('active'));
-  reportFilter = { mode: 'custom', from, to };
-  updateRangeInfo();
-  renderAll();
-};
-
-function updateRangeInfo() {
-  const el = document.getElementById('rep-range-info');
-  if (!el) return;
-  if (reportFilter.mode === 'all') el.textContent = 'Tüm zamanlar gösteriliyor.';
-  else el.textContent = 'Aralık: ' + (reportFilter.from || '...') + ' → ' + (reportFilter.to || '...');
-}
-
-function inReportRange(tarih) {
-  if (reportFilter.mode === 'all') return true;
-  if (!tarih) return false;
-  if (reportFilter.from && tarih < reportFilter.from) return false;
-  if (reportFilter.to && tarih > reportFilter.to) return false;
-  return true;
-}
+window.setCustomRange = function() { const from = document.getElementById('rep-from').value, to = document.getElementById('rep-to').value; document.querySelectorAll('#sec-panel .range-btn').forEach(b => b.classList.remove('active')); reportFilter = { mode: 'custom', from, to }; updateRangeInfo(); renderAll(); };
+function updateRangeInfo() { const el = document.getElementById('rep-range-info'); if (!el) return; if (reportFilter.mode === 'all') el.textContent = 'Tüm zamanlar gösteriliyor.'; else el.textContent = 'Aralık: ' + (reportFilter.from || '...') + ' → ' + (reportFilter.to || '...'); }
+function inReportRange(tarih) { if (reportFilter.mode === 'all') return true; if (!tarih) return false; if (reportFilter.from && tarih < reportFilter.from) return false; if (reportFilter.to && tarih > reportFilter.to) return false; return true; }
 
 window.setKuryeRangeMode = function(mode, btn) {
   document.querySelectorAll('#sec-kurye .range-btn').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
-  const today = new Date();
-  let from = '', to = '';
-  if (mode === 'week') {
-    const d = new Date(today); const day = (d.getDay()+6)%7; d.setDate(d.getDate()-day);
-    from = dstr(d); to = dstr(new Date(d.getFullYear(), d.getMonth(), d.getDate()+6));
-  } else if (mode === 'lastweek') {
-    const d = new Date(today); const day = (d.getDay()+6)%7; d.setDate(d.getDate()-day-7);
-    from = dstr(d); to = dstr(new Date(d.getFullYear(), d.getMonth(), d.getDate()+6));
-  } else if (mode === 'month') {
-    const d = new Date(today.getFullYear(), today.getMonth(), 1);
-    from = dstr(d); to = dstr(new Date(today.getFullYear(), today.getMonth()+1, 0));
-  }
+  const today = new Date(); let from = '', to = '';
+  if (mode === 'week') { const d = new Date(today); const day = (d.getDay() + 6) % 7; d.setDate(d.getDate() - day); from = dstr(d); to = dstr(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 6)); }
+  else if (mode === 'lastweek') { const d = new Date(today); const day = (d.getDay() + 6) % 7; d.setDate(d.getDate() - day - 7); from = dstr(d); to = dstr(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 6)); }
+  else if (mode === 'month') { from = dstr(new Date(today.getFullYear(), today.getMonth(), 1)); to = dstr(new Date(today.getFullYear(), today.getMonth() + 1, 0)); }
   kuryeRange = { mode, from, to };
-  const info = document.getElementById('kurye-range-info');
-  if (info) info.textContent = (mode === 'all') ? 'Tüm zamanlar gösteriliyor.' : ('Aralık: ' + from + ' → ' + to);
+  const info = document.getElementById('kurye-range-info'); if (info) info.textContent = (mode === 'all') ? 'Tüm zamanlar gösteriliyor.' : ('Aralık: ' + from + ' → ' + to);
   renderAll();
 };
+function inKuryeRange(tarih) { if (kuryeRange.mode === 'all') return true; if (!tarih) return false; if (kuryeRange.from && tarih < kuryeRange.from) return false; if (kuryeRange.to && tarih > kuryeRange.to) return false; return true; }
 
-function inKuryeRange(tarih) {
-  if (kuryeRange.mode === 'all') return true;
-  if (!tarih) return false;
-  if (kuryeRange.from && tarih < kuryeRange.from) return false;
-  if (kuryeRange.to && tarih > kuryeRange.to) return false;
-  return true;
-}
+window.setMesaiRange = function(mode, btn) {
+  document.querySelectorAll('#sec-mesai .range-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const today = new Date(); let from = '', to = '';
+  if (mode === 'week') { const d = new Date(today); const day = (d.getDay() + 6) % 7; d.setDate(d.getDate() - day); from = dstr(d); to = dstr(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 6)); }
+  else if (mode === 'month') { from = dstr(new Date(today.getFullYear(), today.getMonth(), 1)); to = dstr(new Date(today.getFullYear(), today.getMonth() + 1, 0)); }
+  else if (mode === 'year') { from = dstr(new Date(today.getFullYear(), 0, 1)); to = dstr(new Date(today.getFullYear(), 11, 31)); }
+  mesaiRange = { mode, from, to };
+  document.getElementById('mr-from').value = from; document.getElementById('mr-to').value = to;
+  renderMesaiReport();
+};
+window.setMesaiCustom = function() { const from = document.getElementById('mr-from').value, to = document.getElementById('mr-to').value; document.querySelectorAll('#sec-mesai .range-btn').forEach(b => b.classList.remove('active')); mesaiRange = { mode: 'custom', from, to }; renderMesaiReport(); };
+function inMesaiRange(tarih) { if (mesaiRange.mode === 'all') return true; if (!tarih) return false; if (mesaiRange.from && tarih < mesaiRange.from) return false; if (mesaiRange.to && tarih > mesaiRange.to) return false; return true; }
 
 function customCarisArray() { return Object.entries(state.caris || {}).map(([k, v]) => ({ key: k, ...v })); }
 function getAllCaris() { return [...DEFAULT_CARIS, ...customCarisArray()]; }
@@ -750,423 +775,393 @@ function findCariByCode(code) { return getAllCaris().find(c => c.code === String
 function findCariByName(name) { return getAllCaris().find(c => c.name === name); }
 function isPersonel(name) { return getAllCaris().some(c => c.type === "personel" && c.name === name); }
 
-function renderCariDatalist() {
-  const all = getAllCaris().slice().sort((a,b) => a.code.localeCompare(b.code, undefined, { numeric: true }));
-  document.getElementById("cari-datalist").innerHTML = all.map(c => `<option value="${escAttr(c.code)} - ${escAttr(c.name)}"></option>`).join("");
-}
+function renderCariDatalist() { const all = getAllCaris().slice().sort((a,b) => a.code.localeCompare(b.code, undefined, { numeric: true })); document.getElementById("cari-datalist").innerHTML = all.map(c => `<option value="${escAttr(c.code)} - ${escAttr(c.name)}"></option>`).join(""); }
 
 function updateCariHint() {
-  const input = document.getElementById("g-kalem-input");
-  const hidden = document.getElementById("g-kalem");
-  const hint = document.getElementById("g-kalem-hint");
+  const input = document.getElementById("g-kalem-input"), hidden = document.getElementById("g-kalem"), hint = document.getElementById("g-kalem-hint");
   const val = input.value.trim();
   if (!val) { hint.textContent = ""; hidden.value = ""; return; }
   const m = val.match(/^(\d+)\s*-\s*(.+)$/);
-  if (m) {
-    const found = findCariByCode(m[1]);
-    if (found) { hidden.value = found.name; hint.textContent = `✓ ${found.type==='personel'?'Personel':'Cari'}: ${found.name}`; hint.style.color = "var(--blue)"; return; }
-    const rawName = m[2].trim(); hidden.value = rawName; hint.textContent = `Yeni isim: ${rawName}`; hint.style.color = "var(--amber)"; return;
-  }
-  if (/^\d+$/.test(val)) {
-    const found = findCariByCode(val);
-    if (found) { hidden.value = found.name; hint.textContent = `✓ ${found.type==='personel'?'Personel':'Cari'}: ${found.name}`; hint.style.color = "var(--blue)"; return; }
-    hidden.value = val; hint.textContent = `⚠ "${val}" kodlu cari yok (yeni isim olarak kaydedilecek)`; hint.style.color = "var(--red)"; return;
-  }
-  const found = findCariByName(val);
-  if (found) { hidden.value = found.name; hint.textContent = `✓ ${found.type==='personel'?'Personel':'Cari'}: ${found.name}`; hint.style.color = "var(--blue)"; return; }
+  if (m) { const f = findCariByCode(m[1]); if (f) { hidden.value = f.name; hint.textContent = `✓ ${f.type==='personel'?'Personel':'Cari'}: ${f.name}`; hint.style.color = "var(--blue)"; return; } hidden.value = m[2].trim(); hint.textContent = `Yeni isim: ${m[2].trim()}`; hint.style.color = "var(--amber)"; return; }
+  if (/^\d+$/.test(val)) { const f = findCariByCode(val); if (f) { hidden.value = f.name; hint.textContent = `✓ ${f.type==='personel'?'Personel':'Cari'}: ${f.name}`; hint.style.color = "var(--blue)"; return; } hidden.value = val; hint.textContent = `⚠ "${val}" kodlu cari yok`; hint.style.color = "var(--red)"; return; }
+  const f = findCariByName(val); if (f) { hidden.value = f.name; hint.textContent = `✓ ${f.type==='personel'?'Personel':'Cari'}: ${f.name}`; hint.style.color = "var(--blue)"; return; }
   hidden.value = val; hint.textContent = `Yeni isim: ${val}`; hint.style.color = "var(--amber)";
 }
-function finalizeCariInput() {
-  const input = document.getElementById("g-kalem-input");
-  const val = input.value.trim();
-  if (/^\d+$/.test(val)) { const found = findCariByCode(val); if (found) input.value = `${found.code} - ${found.name}`; }
-  updateCariHint();
-}
+function finalizeCariInput() { const input = document.getElementById("g-kalem-input"); const val = input.value.trim(); if (/^\d+$/.test(val)) { const f = findCariByCode(val); if (f) input.value = `${f.code} - ${f.name}`; } updateCariHint(); }
 
 function initUI() {
-  const vSel = document.getElementById("v-isletme");
-  vSel.innerHTML = ISLETMELER.map(x => `<option value="${x}">${x}</option>`).join("");
+  document.getElementById("v-isletme").innerHTML = ISLETMELER.map(x => `<option value="${x}">${x}</option>`).join("");
   const t = todayStr();
-  ["c-tarih","p-tarih","g-tarih","v-tarih","k-tarih","ko-tarih"].forEach(id => document.getElementById(id).value = t);
-  const gInp = document.getElementById("g-kalem-input");
-  gInp.addEventListener("input", updateCariHint);
-  gInp.addEventListener("blur", finalizeCariInput);
+  ["c-tarih","p-tarih","g-tarih","v-tarih","k-tarih","ko-tarih"].forEach(id => { const el = document.getElementById(id); if (el) el.value = t; });
+  const gInp = document.getElementById("g-kalem-input"); gInp.addEventListener("input", updateCariHint); gInp.addEventListener("blur", finalizeCariInput);
   if (window.visualViewport) { window.visualViewport.addEventListener("resize", adjustNavHeight); adjustNavHeight(); }
-  updateRangeInfo();
-  window.setKuryeRangeMode('week', null);
-  updateKuryePreview();
+  updateRangeInfo(); window.setKuryeRangeMode('week', null); window.setMesaiRange('week', null); updateKuryePreview();
 }
+function adjustNavHeight() { if (!window.visualViewport) return; const nav = document.querySelector(".bottom-nav"); if (!nav) return; const vh = window.visualViewport.height, fullH = window.innerHeight; if (fullH - vh > 150) { nav.style.display = "none"; document.body.style.paddingBottom = "20px"; } else { nav.style.display = "grid"; document.body.style.paddingBottom = ""; } }
 
-function adjustNavHeight() {
-  if (!window.visualViewport) return;
-  const nav = document.querySelector(".bottom-nav"); if (!nav) return;
-  const vh = window.visualViewport.height, fullH = window.innerHeight;
-  if (fullH - vh > 150) { nav.style.display = "none"; document.body.style.paddingBottom = "20px"; }
-  else { nav.style.display = "grid"; document.body.style.paddingBottom = ""; }
-}
-
-window.navTo = function(sec, btn) {
-  document.querySelectorAll(".section").forEach(el => el.classList.remove("active"));
-  document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
-  document.getElementById("sec-" + sec).classList.add("active");
-  btn.classList.add("active");
-  window.scrollTo({ top: 0, behavior: 'instant' });
-};
-
-window.switchSubTab = function(tab, btn) {
-  document.querySelectorAll(".sub-tab").forEach(el => el.classList.remove("active"));
-  btn.classList.add("active");
-  document.getElementById("sub-tedarikci").style.display = tab === "tedarikci" ? "block" : "none";
-  document.getElementById("sub-personel").style.display = tab === "personel" ? "block" : "none";
-  document.getElementById("sub-musteri").style.display = tab === "musteri" ? "block" : "none";
-};
+window.navTo = function(sec, btn) { document.querySelectorAll(".section").forEach(el => el.classList.remove("active")); document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active")); document.getElementById("sec-" + sec).classList.add("active"); btn.classList.add("active"); window.scrollTo({ top: 0, behavior: 'instant' }); };
+window.switchSubTab = function(tab, btn) { document.querySelectorAll(".sub-tab").forEach(el => el.classList.remove("active")); btn.classList.add("active"); document.getElementById("sub-tedarikci").style.display = tab === "tedarikci" ? "block" : "none"; document.getElementById("sub-personel").style.display = tab === "personel" ? "block" : "none"; document.getElementById("sub-musteri").style.display = tab === "musteri" ? "block" : "none"; };
 
 window.moveToDeleted = async function(node, id, data, label) {
   if (!confirm("Bu kayıt silinsin mi? (Silinen Kayıtlar'a taşınacak, admin görebilir)")) return;
-  try {
-    await set(push(ref(db, "silinenler")), {
-      tur: node,
-      label: label || "",
-      orijinal: data || {},
-      silenAd: currentUser.name,
-      silenUid: currentUser.uid,
-      silinmeMs: Date.now(),
-      silinmeIso: new Date().toISOString()
-    });
-    await remove(ref(db, node + "/" + id));
-  } catch (e) { alert("Silme başarısız: " + e.message); }
+  try { await set(push(ref(db, "silinenler")), { tur: node, label: label || "", orijinal: data || {}, silenAd: currentUser.name, silenUid: currentUser.uid, silinmeMs: Date.now(), silinmeIso: new Date().toISOString() }); await remove(ref(db, node + "/" + id)); }
+  catch (e) { alert("Silme başarısız: " + e.message); }
 };
-
-window.hardDelSilinen = async function(id) {
-  if (!isAdmin()) return;
-  if (!confirm("Bu kayıt kalıcı olarak silinsin mi? (Geri getirilemez)")) return;
-  try { await remove(ref(db, "silinenler/" + id)); } catch (e) { alert("Silme başarısız: " + e.message); }
-};
+window.hardDelSilinen = async function(id) { if (!isAdmin()) return; if (!confirm("Kalıcı olarak silinsin mi?")) return; try { await remove(ref(db, "silinenler/" + id)); } catch (e) { alert("Silme başarısız: " + e.message); } };
 
 window.addCiro = async function() {
-  const tarih = document.getElementById("c-tarih").value;
-  const nakit = Math.max(0, parseFloat(document.getElementById("c-nakit").value) || 0);
-  const pos = Math.max(0, parseFloat(document.getElementById("c-pos").value) || 0);
-  const online = Math.max(0, parseFloat(document.getElementById("c-online").value) || 0);
-  const diger = Math.max(0, parseFloat(document.getElementById("c-diger").value) || 0);
-  if (!tarih || (nakit+pos+online+diger) === 0) return alert("Lütfen tarih ve en az bir tutar girin.");
+  const tarih = document.getElementById("c-tarih").value, nakit = Math.max(0, parseFloat(document.getElementById("c-nakit").value) || 0), pos = Math.max(0, parseFloat(document.getElementById("c-pos").value) || 0), online = Math.max(0, parseFloat(document.getElementById("c-online").value) || 0), diger = Math.max(0, parseFloat(document.getElementById("c-diger").value) || 0);
+  if (!tarih || (nakit + pos + online + diger) === 0) return alert("Lütfen tarih ve en az bir tutar girin.");
   const now = new Date().toISOString();
-  try {
-    if (editingCiroId) {
-      await update(ref(db, "cirolar/" + editingCiroId), { tarih, nakit, pos, online, diger, updatedAt: now, updatedByName: currentUser.name });
-    } else {
-      await set(push(ref(db, "cirolar")), { tarih, nakit, pos, online, diger, createdAt: now, createdByName: currentUser.name, createdByUid: currentUser.uid, deviceId: deviceId() });
-    }
-    resetCiroForm();
-  } catch (e) { alert("Kayıt başarısız: " + e.message); }
+  try { if (editingCiroId) { await update(ref(db, "cirolar/" + editingCiroId), { tarih, nakit, pos, online, diger, updatedAt: now, updatedByName: currentUser.name }); } else { await set(push(ref(db, "cirolar")), { tarih, nakit, pos, online, diger, createdAt: now, createdByName: currentUser.name, createdByUid: currentUser.uid, deviceId: deviceId() }); } resetCiroForm(); }
+  catch (e) { alert("Kayıt başarısız: " + e.message); }
 };
-window.editCiro = function(id) {
-  const c = state.cirolar[id]; if (!c) return;
-  editingCiroId = id;
-  document.getElementById("c-tarih").value = c.tarih || todayStr();
-  document.getElementById("c-nakit").value = c.nakit || "";
-  document.getElementById("c-pos").value = c.pos || "";
-  document.getElementById("c-online").value = c.online || "";
-  document.getElementById("c-diger").value = c.diger || "";
-  document.getElementById("btn-ciro-save").textContent = "Güncelle";
-  document.getElementById("btn-ciro-cancel").style.display = "block";
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-};
-window.resetCiroForm = function() {
-  editingCiroId = null;
-  ["c-nakit","c-pos","c-online","c-diger"].forEach(id => document.getElementById(id).value = "");
-  document.getElementById("btn-ciro-save").textContent = "+ Günlük Ciroyu Kaydet";
-  document.getElementById("btn-ciro-cancel").style.display = "none";
-};
-window.delCiro = async function(id) {
-  const c = state.cirolar[id]; if (!c) return;
-  await moveToDeleted("cirolar", id, c, "Ciro");
-};
+window.editCiro = function(id) { const c = state.cirolar[id]; if (!c) return; editingCiroId = id; document.getElementById("c-tarih").value = c.tarih || todayStr(); document.getElementById("c-nakit").value = c.nakit || ""; document.getElementById("c-pos").value = c.pos || ""; document.getElementById("c-online").value = c.online || ""; document.getElementById("c-diger").value = c.diger || ""; document.getElementById("btn-ciro-save").textContent = "Güncelle"; document.getElementById("btn-ciro-cancel").style.display = "block"; window.scrollTo({ top: 0, behavior: 'smooth' }); };
+window.resetCiroForm = function() { editingCiroId = null; ["c-nakit","c-pos","c-online","c-diger"].forEach(id => document.getElementById(id).value = ""); document.getElementById("btn-ciro-save").textContent = "+ Günlük Ciroyu Kaydet"; document.getElementById("btn-ciro-cancel").style.display = "none"; };
+window.delCiro = async function(id) { const c = state.cirolar[id]; if (!c) return; await moveToDeleted("cirolar", id, c, "Ciro"); };
 
-window.saveDevir = async function() {
-  const v = Math.max(0, parseFloat(document.getElementById("plat-devir").value) || 0);
-  try { await set(ref(db, "devirPlat"), v); alert("Devreden alacak güncellendi."); }
-  catch(e) { alert("Güncelleme başarısız: " + e.message); }
-};
+window.saveDevir = async function() { const v = Math.max(0, parseFloat(document.getElementById("plat-devir").value) || 0); try { await set(ref(db, "devirPlat"), v); alert("Güncellendi."); } catch(e) { alert("Hata: " + e.message); } };
 window.addPlatformPay = async function() {
-  const tarih = document.getElementById("p-tarih").value;
-  const platform = document.getElementById("p-platform").value;
-  const tutar = Math.max(0, parseFloat(document.getElementById("p-tutar").value) || 0);
-  const not = document.getElementById("p-not").value;
-  if (!tarih || tutar <= 0) return alert("Lütfen tarih ve yatan tutarı girin.");
-  try {
-    await set(push(ref(db, "platformOdemeler")), { tarih, platform, tutar, not, createdAt: new Date().toISOString(), createdByName: currentUser.name, createdByUid: currentUser.uid, deviceId: deviceId() });
-    document.getElementById("p-tutar").value = ""; document.getElementById("p-not").value = "";
-    alert("Ödeme kaydedildi.");
-  } catch(e) { alert("Kayıt başarısız: " + e.message); }
+  const tarih = document.getElementById("p-tarih").value, platform = document.getElementById("p-platform").value, tutar = Math.max(0, parseFloat(document.getElementById("p-tutar").value) || 0), not = document.getElementById("p-not").value;
+  if (!tarih || tutar <= 0) return alert("Lütfen tarih ve tutar girin.");
+  try { await set(push(ref(db, "platformOdemeler")), { tarih, platform, tutar, not, createdAt: new Date().toISOString(), createdByName: currentUser.name, createdByUid: currentUser.uid, deviceId: deviceId() }); document.getElementById("p-tutar").value = ""; document.getElementById("p-not").value = ""; alert("Kaydedildi."); }
+  catch(e) { alert("Hata: " + e.message); }
 };
-window.delPlatformPay = async function(id) {
-  const p = state.platformOdemeler[id]; if (!p) return;
-  await moveToDeleted("platformOdemeler", id, p, "Platform Ödeme");
-};
+window.delPlatformPay = async function(id) { const p = state.platformOdemeler[id]; if (!p) return; await moveToDeleted("platformOdemeler", id, p, "Platform Ödeme"); };
 
 window.addGider = async function() {
-  const tarih = document.getElementById("g-tarih").value;
-  const kalem = document.getElementById("g-kalem").value.trim();
-  const borc = Math.max(0, parseFloat(document.getElementById("g-borc").value) || 0);
-  const odenen = Math.max(0, parseFloat(document.getElementById("g-odenen").value) || 0);
-  const yontem = document.getElementById("g-yontem").value;
-  const not = document.getElementById("g-not").value;
-  if (!kalem) return alert("Lütfen cari / gider adı veya kodu girin.");
-  if (!tarih || (borc === 0 && odenen === 0)) return alert("Lütfen tarih ve alım veya ödeme tutarı girin.");
+  const tarih = document.getElementById("g-tarih").value, kalem = document.getElementById("g-kalem").value.trim(), borc = Math.max(0, parseFloat(document.getElementById("g-borc").value) || 0), odenen = Math.max(0, parseFloat(document.getElementById("g-odenen").value) || 0), yontem = document.getElementById("g-yontem").value, not = document.getElementById("g-not").value;
+  if (!kalem) return alert("Cari/gider adı girin."); if (!tarih || (borc === 0 && odenen === 0)) return alert("Tarih ve tutar girin.");
   const now = new Date().toISOString();
-  try {
-    if (editingGiderId) {
-      await update(ref(db, "giderler/" + editingGiderId), { tarih, kalem, yontem, borc, odenen, not, updatedAt: now, updatedByName: currentUser.name });
-    } else {
-      await set(push(ref(db, "giderler")), { tarih, kalem, yontem, borc, odenen, not, createdAt: now, createdByName: currentUser.name, createdByUid: currentUser.uid, deviceId: deviceId() });
-    }
-    resetGiderForm();
-  } catch (e) { alert("Kayıt başarısız: " + e.message); }
+  try { if (editingGiderId) { await update(ref(db, "giderler/" + editingGiderId), { tarih, kalem, yontem, borc, odenen, not, updatedAt: now, updatedByName: currentUser.name }); } else { await set(push(ref(db, "giderler")), { tarih, kalem, yontem, borc, odenen, not, createdAt: now, createdByName: currentUser.name, createdByUid: currentUser.uid, deviceId: deviceId() }); } resetGiderForm(); }
+  catch (e) { alert("Kayıt başarısız: " + e.message); }
 };
-window.editGider = function(id) {
-  const g = state.giderler[id]; if (!g) return;
-  editingGiderId = id;
-  document.getElementById("g-tarih").value = g.tarih || todayStr();
-  const cari = findCariByName(g.kalem);
-  document.getElementById("g-kalem-input").value = cari ? `${cari.code} - ${cari.name}` : g.kalem;
-  document.getElementById("g-kalem").value = g.kalem; updateCariHint();
-  document.getElementById("g-borc").value = g.borc || "";
-  document.getElementById("g-odenen").value = g.odenen || "";
-  document.getElementById("g-yontem").value = g.yontem || "Açık Hesap";
-  document.getElementById("g-not").value = g.not || "";
-  document.getElementById("btn-gider-save").textContent = "Güncelle";
-  document.getElementById("btn-gider-cancel").style.display = "block";
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-};
-window.resetGiderForm = function() {
-  editingGiderId = null;
-  ["g-borc","g-odenen","g-not"].forEach(id => document.getElementById(id).value = "");
-  document.getElementById("g-kalem-input").value = ""; document.getElementById("g-kalem").value = "";
-  document.getElementById("g-kalem-hint").textContent = "";
-  document.getElementById("btn-gider-save").textContent = "+ Hareketi Kaydet";
-  document.getElementById("btn-gider-cancel").style.display = "none";
-};
-window.delGider = async function(id) {
-  const g = state.giderler[id]; if (!g) return;
-  await moveToDeleted("giderler", id, g, "Gider");
-};
+window.editGider = function(id) { const g = state.giderler[id]; if (!g) return; editingGiderId = id; document.getElementById("g-tarih").value = g.tarih || todayStr(); const cari = findCariByName(g.kalem); document.getElementById("g-kalem-input").value = cari ? `${cari.code} - ${cari.name}` : g.kalem; document.getElementById("g-kalem").value = g.kalem; updateCariHint(); document.getElementById("g-borc").value = g.borc || ""; document.getElementById("g-odenen").value = g.odenen || ""; document.getElementById("g-yontem").value = g.yontem || "Açık Hesap"; document.getElementById("g-not").value = g.not || ""; document.getElementById("btn-gider-save").textContent = "Güncelle"; document.getElementById("btn-gider-cancel").style.display = "block"; window.scrollTo({ top: 0, behavior: 'smooth' }); };
+window.resetGiderForm = function() { editingGiderId = null; ["g-borc","g-odenen","g-not"].forEach(id => document.getElementById(id).value = ""); document.getElementById("g-kalem-input").value = ""; document.getElementById("g-kalem").value = ""; document.getElementById("g-kalem-hint").textContent = ""; document.getElementById("btn-gider-save").textContent = "+ Hareketi Kaydet"; document.getElementById("btn-gider-cancel").style.display = "none"; };
+window.delGider = async function(id) { const g = state.giderler[id]; if (!g) return; await moveToDeleted("giderler", id, g, "Gider"); };
 
 window.addVeresiye = async function() {
-  const tarih = document.getElementById("v-tarih").value;
-  const isletme = document.getElementById("v-isletme").value;
-  const spco = Math.max(0, parseInt(document.getElementById("v-spco").value, 10) || 0);
-  const spcb = Math.max(0, parseInt(document.getElementById("v-spcb").value, 10) || 0);
-  const kavo = Math.max(0, parseInt(document.getElementById("v-kavo").value, 10) || 0);
-  const kavb = Math.max(0, parseInt(document.getElementById("v-kavb").value, 10) || 0);
-  const odenen = Math.max(0, parseFloat(document.getElementById("v-odenen").value) || 0);
-  if (!tarih) return alert("Lütfen tarih girin.");
-  if ((spco+spcb+kavo+kavb) === 0 && odenen === 0) return alert("Lütfen pizza adedi veya tahsilat tutarı girin.");
-  const now = new Date().toISOString();
-  const nowMs = Date.now();
-  try {
-    if (editingVeresiyeId) {
-      await update(ref(db, "veresiyeler/" + editingVeresiyeId), { tarih, isletme, spco, spcb, kavo, kavb, odenen, updatedAt: now, updatedByName: currentUser.name });
-    } else {
-      await set(push(ref(db, "veresiyeler")), { tarih, isletme, spco, spcb, kavo, kavb, odenen, createdAt: now, createdAtMs: nowMs, createdByName: currentUser.name, createdByUid: currentUser.uid, deviceId: deviceId() });
-    }
-    resetVeresiyeForm();
-  } catch (e) { alert("Kayıt başarısız: " + e.message); }
+  const tarih = document.getElementById("v-tarih").value, isletme = document.getElementById("v-isletme").value, spco = Math.max(0, parseInt(document.getElementById("v-spco").value, 10) || 0), spcb = Math.max(0, parseInt(document.getElementById("v-spcb").value, 10) || 0), kavo = Math.max(0, parseInt(document.getElementById("v-kavo").value, 10) || 0), kavb = Math.max(0, parseInt(document.getElementById("v-kavb").value, 10) || 0), odenen = Math.max(0, parseFloat(document.getElementById("v-odenen").value) || 0);
+  if (!tarih) return alert("Tarih girin."); if ((spco + spcb + kavo + kavb) === 0 && odenen === 0) return alert("Pizza adedi veya tahsilat girin.");
+  const now = new Date().toISOString(), nowMs = Date.now();
+  try { if (editingVeresiyeId) { await update(ref(db, "veresiyeler/" + editingVeresiyeId), { tarih, isletme, spco, spcb, kavo, kavb, odenen, updatedAt: now, updatedByName: currentUser.name }); } else { await set(push(ref(db, "veresiyeler")), { tarih, isletme, spco, spcb, kavo, kavb, odenen, createdAt: now, createdAtMs: nowMs, createdByName: currentUser.name, createdByUid: currentUser.uid, deviceId: deviceId() }); } resetVeresiyeForm(); }
+  catch (e) { alert("Kayıt başarısız: " + e.message); }
 };
 window.editVeresiye = function(id) {
-  if (!isAdmin()) {
-    const v0 = state.veresiyeler[id];
-    if (!v0) return;
-    if (v0.createdByUid !== currentUser.uid) return alert("Sadece kendi kayıtlarınızı düzenleyebilirsiniz.");
-    const ms0 = Number(v0.createdAtMs) || 0;
-    if (!ms0 || (Date.now() - ms0) > 300000) return alert("Bu kaydı düzenleme süreniz doldu (5 dakika).");
-  }
-  const v = state.veresiyeler[id]; if (!v) return;
-  editingVeresiyeId = id;
-  document.getElementById("v-tarih").value = v.tarih || todayStr();
-  document.getElementById("v-isletme").value = v.isletme;
-  document.getElementById("v-spco").value = v.spco;
-  document.getElementById("v-spcb").value = v.spcb;
-  document.getElementById("v-kavo").value = v.kavo;
-  document.getElementById("v-kavb").value = v.kavb;
-  document.getElementById("v-odenen").value = v.odenen || "";
-  document.getElementById("btn-veresiye-save").textContent = "Güncelle";
-  document.getElementById("btn-veresiye-cancel").style.display = "block";
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (!isAdmin()) { const v0 = state.veresiyeler[id]; if (!v0) return; if (v0.createdByUid !== currentUser.uid) return alert("Sadece kendi kayıtlarınızı düzenleyebilirsiniz."); const ms0 = Number(v0.createdAtMs) || 0; if (!ms0 || (Date.now() - ms0) > 300000) return alert("Bu kaydı düzenleme süreniz doldu (5 dakika)."); }
+  const v = state.veresiyeler[id]; if (!v) return; editingVeresiyeId = id; document.getElementById("v-tarih").value = v.tarih || todayStr(); document.getElementById("v-isletme").value = v.isletme; document.getElementById("v-spco").value = v.spco; document.getElementById("v-spcb").value = v.spcb; document.getElementById("v-kavo").value = v.kavo; document.getElementById("v-kavb").value = v.kavb; document.getElementById("v-odenen").value = v.odenen || ""; document.getElementById("btn-veresiye-save").textContent = "Güncelle"; document.getElementById("btn-veresiye-cancel").style.display = "block"; window.scrollTo({ top: 0, behavior: 'smooth' });
 };
-window.resetVeresiyeForm = function() {
-  editingVeresiyeId = null;
-  ["v-spco","v-spcb","v-kavo","v-kavb"].forEach(id => document.getElementById(id).value = "0");
-  document.getElementById("v-odenen").value = "";
-  document.getElementById("btn-veresiye-save").textContent = "+ Veresiye Kaydı Ekle";
-  document.getElementById("btn-veresiye-cancel").style.display = "none";
-};
-window.delVeresiye = async function(id) {
-  if (!isAdmin()) return alert("Silme yetkiniz yok.");
-  const v = state.veresiyeler[id]; if (!v) return;
-  await moveToDeleted("veresiyeler", id, v, "Veresiye");
-};
+window.resetVeresiyeForm = function() { editingVeresiyeId = null; ["v-spco","v-spcb","v-kavo","v-kavb"].forEach(id => document.getElementById(id).value = "0"); document.getElementById("v-odenen").value = ""; document.getElementById("btn-veresiye-save").textContent = "+ Veresiye Kaydı Ekle"; document.getElementById("btn-veresiye-cancel").style.display = "none"; };
+window.delVeresiye = async function(id) { if (!isAdmin()) return alert("Silme yetkiniz yok."); const v = state.veresiyeler[id]; if (!v) return; await moveToDeleted("veresiyeler", id, v, "Veresiye"); };
 
-function kuryeHesap(k) {
-  const paket = Number(k.paket) || 0;
-  const ciro = Number(k.ciro) || 0;
-  const gider = Number(k.gider) || 0;
-  const birim = KURYE_BIRIM;
-  const hak = paket * birim;
-  const ort = paket > 0 ? ciro / paket : 0;
-  const net = hak - gider;
-  return { paket, birim, ciro, gider, hak, ort, net };
-}
-
-window.updateKuryePreview = function() {
-  const paket = Math.max(0, parseInt(document.getElementById("k-paket").value, 10) || 0);
-  const ciro = Math.max(0, parseFloat(document.getElementById("k-ciro").value) || 0);
-  const gider = Math.max(0, parseFloat(document.getElementById("k-gider").value) || 0);
-  const hak = paket * KURYE_BIRIM;
-  const ort = paket > 0 ? ciro / paket : 0;
-  const net = hak - gider;
-  const el = document.getElementById("k-preview");
-  if (!el) return;
-  el.innerHTML = `Paket: <strong>${fmtInt(paket)}</strong> × ${fmt(KURYE_BIRIM)} = <strong>${fmt(hak)}</strong><br>` +
-    `Ciro / paket ortalaması: <strong>${fmt(ort)}</strong><br>` +
-    `Gider: ${fmt(gider)} → Net hakediş: <strong style="color:var(--teal)">${fmt(net)}</strong>`;
-};
-
+function kuryeHesap(k) { const paket = Number(k.paket) || 0, ciro = Number(k.ciro) || 0, gider = Number(k.gider) || 0, birim = KURYE_BIRIM, hak = paket * birim, ort = paket > 0 ? ciro / paket : 0, net = hak - gider; return { paket, birim, ciro, gider, hak, ort, net }; }
+window.updateKuryePreview = function() { const paket = Math.max(0, parseInt(document.getElementById("k-paket").value, 10) || 0), ciro = Math.max(0, parseFloat(document.getElementById("k-ciro").value) || 0), gider = Math.max(0, parseFloat(document.getElementById("k-gider").value) || 0), hak = paket * KURYE_BIRIM, ort = paket > 0 ? ciro / paket : 0, net = hak - gider, el = document.getElementById("k-preview"); if (!el) return; el.innerHTML = `Paket: <strong>${fmtInt(paket)}</strong> × ${fmt(KURYE_BIRIM)} = <strong>${fmt(hak)}</strong><br>Ciro / paket ortalaması: <strong>${fmt(ort)}</strong><br>Gider: ${fmt(gider)} → Net hakediş: <strong style="color:var(--teal)">${fmt(net)}</strong>`; };
 window.addKuryeKayit = async function() {
-  const tarih = document.getElementById("k-tarih").value;
-  const paket = Math.max(0, parseInt(document.getElementById("k-paket").value, 10) || 0);
-  const ciro = Math.max(0, parseFloat(document.getElementById("k-ciro").value) || 0);
-  const gider = Math.max(0, parseFloat(document.getElementById("k-gider").value) || 0);
-  if (!tarih) return alert("Lütfen tarih girin.");
-  if (paket === 0 && ciro === 0) return alert("Paket adedi veya ciro girin.");
+  const tarih = document.getElementById("k-tarih").value, paket = Math.max(0, parseInt(document.getElementById("k-paket").value, 10) || 0), ciro = Math.max(0, parseFloat(document.getElementById("k-ciro").value) || 0), gider = Math.max(0, parseFloat(document.getElementById("k-gider").value) || 0);
+  if (!tarih) return alert("Tarih girin."); if (paket === 0 && ciro === 0) return alert("Paket veya ciro girin.");
   const now = new Date().toISOString();
-  try {
-    if (editingKuryeId) {
-      await update(ref(db, "kuryeKayitlari/" + editingKuryeId), { tarih, paket, ciro, gider, updatedAt: now, updatedByName: currentUser.name });
-    } else {
-      await set(push(ref(db, "kuryeKayitlari")), { tarih, paket, ciro, gider, createdAt: now, createdByName: currentUser.name, createdByUid: currentUser.uid, deviceId: deviceId() });
-    }
-    resetKuryeForm();
-  } catch (e) { alert("Kayıt başarısız: " + e.message); }
+  try { if (editingKuryeId) { await update(ref(db, "kuryeKayitlari/" + editingKuryeId), { tarih, paket, ciro, gider, updatedAt: now, updatedByName: currentUser.name }); } else { await set(push(ref(db, "kuryeKayitlari")), { tarih, paket, ciro, gider, createdAt: now, createdByName: currentUser.name, createdByUid: currentUser.uid, deviceId: deviceId() }); } resetKuryeForm(); }
+  catch (e) { alert("Kayıt başarısız: " + e.message); }
 };
-
-window.editKuryeKayit = function(id) {
-  const k = state.kuryeKayitlari[id]; if (!k) return;
-  editingKuryeId = id;
-  document.getElementById("k-tarih").value = k.tarih || todayStr();
-  document.getElementById("k-paket").value = k.paket || 0;
-  document.getElementById("k-ciro").value = k.ciro || "";
-  document.getElementById("k-gider").value = k.gider || "";
-  document.getElementById("btn-kurye-save").textContent = "Güncelle";
-  document.getElementById("btn-kurye-cancel").style.display = "block";
-  updateKuryePreview();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-};
-
-window.resetKuryeForm = function() {
-  editingKuryeId = null;
-  document.getElementById("k-paket").value = "";
-  document.getElementById("k-ciro").value = "";
-  document.getElementById("k-gider").value = "";
-  document.getElementById("btn-kurye-save").textContent = "+ Neon Go Kaydını Ekle";
-  document.getElementById("btn-kurye-cancel").style.display = "none";
-  updateKuryePreview();
-};
-
-window.delKuryeKayit = async function(id) {
-  const k = state.kuryeKayitlari[id]; if (!k) return;
-  await moveToDeleted("kuryeKayitlari", id, k, "Neon Go");
-};
-
+window.editKuryeKayit = function(id) { const k = state.kuryeKayitlari[id]; if (!k) return; editingKuryeId = id; document.getElementById("k-tarih").value = k.tarih || todayStr(); document.getElementById("k-paket").value = k.paket || 0; document.getElementById("k-ciro").value = k.ciro || ""; document.getElementById("k-gider").value = k.gider || ""; document.getElementById("btn-kurye-save").textContent = "Güncelle"; document.getElementById("btn-kurye-cancel").style.display = "block"; updateKuryePreview(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+window.resetKuryeForm = function() { editingKuryeId = null; document.getElementById("k-paket").value = ""; document.getElementById("k-ciro").value = ""; document.getElementById("k-gider").value = ""; document.getElementById("btn-kurye-save").textContent = "+ Neon Go Kaydını Ekle"; document.getElementById("btn-kurye-cancel").style.display = "none"; updateKuryePreview(); };
+window.delKuryeKayit = async function(id) { const k = state.kuryeKayitlari[id]; if (!k) return; await moveToDeleted("kuryeKayitlari", id, k, "Neon Go"); };
 window.addKuryeOdeme = async function() {
-  const tarih = document.getElementById("ko-tarih").value;
-  const tutar = Math.max(0, parseFloat(document.getElementById("ko-tutar").value) || 0);
-  const not = document.getElementById("ko-not").value.trim();
-  if (!tarih) return alert("Lütfen tarih girin.");
-  if (tutar <= 0) return alert("Lütfen tutar girin.");
-  try {
-    await set(push(ref(db, "kuryeOdemeleri")), { tarih, tutar, not, createdAt: new Date().toISOString(), createdByName: currentUser.name, createdByUid: currentUser.uid, deviceId: deviceId() });
-    document.getElementById("ko-tutar").value = "";
-    document.getElementById("ko-not").value = "";
-    alert("Ödeme kaydedildi.");
-  } catch (e) { alert("Kayıt başarısız: " + e.message); }
+  const tarih = document.getElementById("ko-tarih").value, tutar = Math.max(0, parseFloat(document.getElementById("ko-tutar").value) || 0), not = document.getElementById("ko-not").value.trim();
+  if (!tarih) return alert("Tarih girin."); if (tutar <= 0) return alert("Tutar girin.");
+  try { await set(push(ref(db, "kuryeOdemeleri")), { tarih, tutar, not, createdAt: new Date().toISOString(), createdByName: currentUser.name, createdByUid: currentUser.uid, deviceId: deviceId() }); document.getElementById("ko-tutar").value = ""; document.getElementById("ko-not").value = ""; alert("Kaydedildi."); }
+  catch (e) { alert("Kayıt başarısız: " + e.message); }
 };
-
-window.delKuryeOdeme = async function(id) {
-  const o = state.kuryeOdemeleri[id]; if (!o) return;
-  await moveToDeleted("kuryeOdemeleri", id, o, "Neon Go Ödeme");
-};
+window.delKuryeOdeme = async function(id) { const o = state.kuryeOdemeleri[id]; if (!o) return; await moveToDeleted("kuryeOdemeleri", id, o, "Neon Go Ödeme"); };
 
 window.addCari = async function() {
-  const code = document.getElementById("new-cari-code").value.trim();
-  const name = document.getElementById("new-cari-name").value.trim();
-  const type = document.getElementById("new-cari-type").value;
-  if (!code || !name) return alert("Kod ve ad zorunludur.");
-  if (!/^\d+$/.test(code)) return alert("Kod sadece rakamlardan oluşmalıdır.");
-  if (code.length > 6) return alert("Kod en fazla 6 haneli olabilir.");
-  const byCode = findCariByCode(code); if (byCode) return alert(`"${code}" kodu zaten kullanılıyor: ${byCode.name}`);
-  const byName = findCariByName(name); if (byName) return alert(`"${name}" adı zaten mevcut (kod: ${byName.code}).`);
-  try {
-    await set(push(ref(db, "caris")), { code, name, type, createdAt: new Date().toISOString(), createdByName: currentUser.name, deviceId: deviceId() });
-    document.getElementById("new-cari-code").value = "";
-    document.getElementById("new-cari-name").value = "";
-    alert(`"${name}" carisi eklendi (kod: ${code}).`);
-  } catch(e) { alert("Kayıt başarısız: " + e.message); }
+  const code = document.getElementById("new-cari-code").value.trim(), name = document.getElementById("new-cari-name").value.trim(), type = document.getElementById("new-cari-type").value;
+  if (!code || !name) return alert("Kod ve ad zorunlu."); if (!/^\d+$/.test(code)) return alert("Kod sadece rakam."); if (code.length > 6) return alert("En fazla 6 hane.");
+  const byCode = findCariByCode(code); if (byCode) return alert(`Kod kullanılıyor: ${byCode.name}`); const byName = findCariByName(name); if (byName) return alert(`Ad mevcut (kod: ${byName.code}).`);
+  try { await set(push(ref(db, "caris")), { code, name, type, createdAt: new Date().toISOString(), createdByName: currentUser.name, deviceId: deviceId() }); document.getElementById("new-cari-code").value = ""; document.getElementById("new-cari-name").value = ""; alert(`"${name}" eklendi (${code}).`); } catch(e) { alert("Kayıt başarısız: " + e.message); }
 };
-window.delCari = async function(key) {
-  const cari = state.caris[key]; if (!cari) return;
-  const txCount = Object.values(state.giderler || {}).filter(g => g.kalem === cari.name).length;
-  const msg = txCount > 0 ? `"${cari.name}" carisine ait ${txCount} hareket var. Cari silinirse özet tablosunda görünmez, ancak hareketler korunur. Devam edilsin mi?` : `"${cari.name}" carisi silinsin mi?`;
-  if (!confirm(msg)) return;
-  try { await remove(ref(db, "caris/" + key)); } catch(e) { alert("Silme başarısız: " + e.message); }
-};
+window.delCari = async function(key) { const cari = state.caris[key]; if (!cari) return; const txCount = Object.values(state.giderler || {}).filter(g => g.kalem === cari.name).length; const msg = txCount > 0 ? `"${cari.name}" carisine ait ${txCount} hareket var. Cari silinirse özet tablosunda görünmez, ancak hareketler korunur. Devam edilsin mi?` : `"${cari.name}" carisi silinsin mi?`; if (!confirm(msg)) return; try { await remove(ref(db, "caris/" + key)); } catch(e) { alert("Hata: " + e.message); } };
 
 window.closeModal = function() { document.getElementById("modal-overlay").style.display = "none"; document.body.style.overflow = ""; };
 window.showCariHistory = function(name) {
-  const cari = findCariByName(name);
-  const entries = Object.entries(state.giderler || {});
-  const rows = entries.filter(([k, g]) => g.kalem === name).map(([k, g]) => ({ id: k, ...g }))
-    .sort((a,b) => { const da = a.tarih || '', db = b.tarih || ''; if (db !== da) return db.localeCompare(da); return (b.createdAt || '').localeCompare(a.createdAt || ''); });
-  let html = `<div style="font-size:12px;color:var(--muted);margin-bottom:12px;">`;
-  if (cari) html += `Kod: <strong>${cari.code}</strong> • Tür: <strong>${cari.type === 'personel' ? 'Personel' : 'Tedarikçi'}</strong><br>`;
-  html += `Toplam <strong>${rows.length}</strong> hareket</div>`;
-  if (rows.length === 0) html += `<p style="text-align:center;color:var(--muted);padding:24px 0;">Bu cariye ait hareket bulunmuyor.</p>`;
-  else {
-    html += `<div class="table-wrap"><table><thead><tr><th>Tarih / Eklendi</th><th>İşlem</th><th class="num">Borç</th><th class="num">Ödenen</th><th>Giren</th><th>Not</th></tr></thead><tbody>`;
-    rows.forEach(g => { html += `<tr><td>${g.tarih||'-'}<br><span style="font-size:9.5px;color:var(--muted)">${formatCreatedAt(g.createdAt)||'-'}</span></td><td style="font-size:11px">${g.yontem||'-'}</td><td class="num">${fmt(g.borc)}</td><td class="num" style="color:var(--green)">${fmt(g.odenen)}</td><td style="font-size:11px">${g.createdByName||'-'}</td><td style="font-size:11px;color:var(--muted)">${g.not||'-'}</td></tr>`; });
-    html += `</tbody></table></div>`;
-  }
-  document.getElementById("modal-title").textContent = cari ? `${cari.code} - ${cari.name}` : name;
-  document.getElementById("modal-body").innerHTML = html;
-  document.getElementById("modal-overlay").style.display = "flex"; document.body.style.overflow = "hidden";
+  const cari = findCariByName(name); const rows = Object.entries(state.giderler || {}).filter(([k, g]) => g.kalem === name).map(([k, g]) => ({ id: k, ...g })).sort((a,b) => { const da = a.tarih || '', db = b.tarih || ''; if (db !== da) return db.localeCompare(da); return (b.createdAt || '').localeCompare(a.createdAt || ''); });
+  let html = `<div style="font-size:12px;color:var(--muted);margin-bottom:12px;">`; if (cari) html += `Kod: <strong>${cari.code}</strong> • Tür: <strong>${cari.type === 'personel' ? 'Personel' : 'Tedarikçi'}</strong><br>`; html += `Toplam <strong>${rows.length}</strong> hareket</div>`;
+  if (rows.length === 0) html += `<p style="text-align:center;color:var(--muted);padding:24px 0;">Hareket yok.</p>`; else { html += `<div class="table-wrap"><table><thead><tr><th>Tarih</th><th>İşlem</th><th class="num">Borç</th><th class="num">Ödenen</th><th>Giren</th><th>Not</th></tr></thead><tbody>`; rows.forEach(g => { html += `<tr><td>${g.tarih||'-'}<br><span style="font-size:9.5px;color:var(--muted)">${formatCreatedAt(g.createdAt)||'-'}</span></td><td style="font-size:11px">${g.yontem||'-'}</td><td class="num">${fmt(g.borc)}</td><td class="num" style="color:var(--green)">${fmt(g.odenen)}</td><td style="font-size:11px">${g.createdByName||'-'}</td><td style="font-size:11px;color:var(--muted)">${g.not||'-'}</td></tr>`; }); html += `</tbody></table></div>`; }
+  document.getElementById("modal-title").textContent = cari ? `${cari.code} - ${cari.name}` : name; document.getElementById("modal-body").innerHTML = html; document.getElementById("modal-overlay").style.display = "flex"; document.body.style.overflow = "hidden";
 };
 window.showVeresiyeHistory = function(isletme) {
-  const rows = Object.entries(state.veresiyeler || {}).filter(([k,v]) => v.isletme === isletme).map(([k,v]) => ({ id: k, ...v }))
-    .sort((a,b) => { const da = a.tarih || '', db = b.tarih || ''; if (db !== da) return db.localeCompare(da); return (b.createdAt || '').localeCompare(a.createdAt || ''); });
+  const rows = Object.entries(state.veresiyeler || {}).filter(([k,v]) => v.isletme === isletme).map(([k,v]) => ({ id: k, ...v })).sort((a,b) => { const da = a.tarih || '', db = b.tarih || ''; if (db !== da) return db.localeCompare(da); return (b.createdAt || '').localeCompare(a.createdAt || ''); });
   let html = `<div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Toplam <strong>${rows.length}</strong> hareket</div>`;
-  if (rows.length === 0) html += `<p style="text-align:center;color:var(--muted);padding:24px 0;">Bu işletmeye ait veresiye kaydı yok.</p>`;
-  else {
-    html += `<div class="table-wrap"><table><thead><tr><th>Tarih / Eklendi</th><th>Ürünler</th><th class="num">Tutar</th><th class="num">Ödenen</th><th>Giren</th></tr></thead><tbody>`;
-    rows.forEach(v => {
-      const tutar = v.spco*FIYATLAR.spco + v.spcb*FIYATLAR.spcb + v.kavo*FIYATLAR.kavo + v.kavb*FIYATLAR.kavb;
-      html += `<tr><td>${v.tarih||'-'}<br><span style="font-size:9.5px;color:var(--muted)">${formatCreatedAt(v.createdAt)||'-'}</span></td><td style="font-size:11px">S:${v.spco}/${v.spcb} K:${v.kavo}/${v.kavb}</td><td class="num">${fmt(tutar)}</td><td class="num" style="color:var(--green)">${fmt(v.odenen)}</td><td style="font-size:11px">${v.createdByName||'-'}</td></tr>`;
-    });
-    html += `</tbody></table></div>`;
-  }
-  document.getElementById("modal-title").textContent = isletme;
-  document.getElementById("modal-body").innerHTML = html;
-  document.getElementById("modal-overlay").style.display = "flex"; document.body.style.overflow = "hidden";
+  if (rows.length === 0) html += `<p style="text-align:center;color:var(--muted);padding:24px 0;">Kayıt yok.</p>`; else { html += `<div class="table-wrap"><table><thead><tr><th>Tarih</th><th>Ürünler</th><th class="num">Tutar</th><th class="num">Ödenen</th><th>Giren</th></tr></thead><tbody>`; rows.forEach(v => { const tutar = v.spco*FIYATLAR.spco + v.spcb*FIYATLAR.spcb + v.kavo*FIYATLAR.kavo + v.kavb*FIYATLAR.kavb; html += `<tr><td>${v.tarih||'-'}<br><span style="font-size:9.5px;color:var(--muted)">${formatCreatedAt(v.createdAt)||'-'}</span></td><td style="font-size:11px">S:${v.spco}/${v.spcb} K:${v.kavo}/${v.kavb}</td><td class="num">${fmt(tutar)}</td><td class="num" style="color:var(--green)">${fmt(v.odenen)}</td><td style="font-size:11px">${v.createdByName||'-'}</td></tr>`; }); html += `</tbody></table></div>`; }
+  document.getElementById("modal-title").textContent = isletme; document.getElementById("modal-body").innerHTML = html; document.getElementById("modal-overlay").style.display = "flex"; document.body.style.overflow = "hidden";
 };
 
+// ============ MESAİ ============
+window.mesaiGiris = async function() {
+  if (!currentUser) return;
+  const uid = currentUser.uid, today = todayStr(), now = new Date();
+  const giris = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+  const all = Object.entries(state.mesai || {}).map(([k, v]) => ({ id: k, ...v }));
+  if (all.find(r => r.uid === uid && r.tarih === today)) return alert("Bugün için zaten kayıt var.");
+  if (all.find(r => r.uid === uid && r.durum === 'acik')) return alert("Açık kaydınız var, önce onu kapatın veya admin'e başvurun.");
+  try {
+    await set(push(ref(db, "mesai")), { uid, name: currentUser.name, tarih: today, giris, girisMs: now.getTime(), cikis: null, cikisMs: null, durum: 'acik', createdAt: now.toISOString(), createdByName: currentUser.name });
+  } catch (e) { alert("Giriş kaydedilemedi: " + e.message); }
+};
+
+window.mesaiCikis = async function() {
+  if (!currentUser) return;
+  const uid = currentUser.uid, today = todayStr(), now = new Date();
+  const all = Object.entries(state.mesai || {}).map(([k, v]) => ({ id: k, ...v }));
+  const rec = all.find(r => r.uid === uid && r.tarih === today && r.durum === 'acik');
+  if (!rec) return alert("Açık kayıt yok.");
+  const cikis = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+  const ayar = state.ayarlar || {};
+  const basDk = timeToDk(ayar.baslangic || '09:00'), bitDk = timeToDk(ayar.bitis || '18:00');
+  const girisDk = timeToDk(rec.giris), cikisDk = timeToDk(cikis);
+  if (basDk == null || bitDk == null || girisDk == null || cikisDk == null) return alert("Saat hesaplanamadı.");
+  let erkenGelmeDk = 0, gecKalmaDk = 0, erkenCikmaDk = 0, fazlaCalismaDk = 0;
+  if (girisDk < basDk) erkenGelmeDk = basDk - girisDk;
+  if (girisDk > basDk) gecKalmaDk = girisDk - basDk;
+  if (cikisDk < bitDk) erkenCikmaDk = bitDk - cikisDk;
+  if (cikisDk > bitDk) fazlaCalismaDk = cikisDk - bitDk;
+  const effStart = Math.max(girisDk, basDk), effEnd = Math.min(cikisDk, bitDk);
+  const normalDk = Math.max(0, effEnd - effStart);
+  try {
+    await update(ref(db, "mesai/" + rec.id), { cikis, cikisMs: now.getTime(), durum: 'kapali', normalDk, erkenGelmeDk, gecKalmaDk, erkenCikmaDk, fazlaCalismaDk, updatedAt: now.toISOString() });
+  } catch (e) { alert("Çıkış kaydedilemedi: " + e.message); }
+};
+
+window.selectFazla = function(dk, btn) {
+  selectedFazlaDk = dk;
+  document.querySelectorAll('#fazla-quick button').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+  document.getElementById('fazla-dk').value = '';
+};
+
+window.gonderFazlaMesai = async function() {
+  const uid = currentUser.uid, today = todayStr();
+  const all = Object.entries(state.mesai || {}).map(([k, v]) => ({ id: k, ...v }));
+  const rec = all.find(r => r.uid === uid && r.tarih === today && r.durum === 'kapali');
+  if (!rec) return alert("Kayıt yok.");
+  let dk = selectedFazlaDk;
+  const custom = parseInt(document.getElementById('fazla-dk').value, 10);
+  if (custom > 0) dk = custom;
+  if (!dk || dk <= 0) return alert("Süre seçin.");
+  try {
+    await update(ref(db, "mesai/" + rec.id), { fazlaMesaiDk: dk, fazlaMesaiTalep: true, fazlaMesaiTalepMs: Date.now() });
+    selectedFazlaDk = null;
+    alert("Talebiniz admin onayına gönderildi.");
+  } catch (e) { alert("Gönderilemedi: " + e.message); }
+};
+
+window.saveAyarlar = async function() {
+  const bas = document.getElementById('ay-bas').value || '09:00', bit = document.getElementById('ay-bit').value || '18:00', tol = Math.max(0, parseInt(document.getElementById('ay-tol').value, 10) || 0);
+  try { await set(ref(db, "ayarlar"), { baslangic: bas, bitis: bit, toleransDk: tol }); alert("Kaydedildi."); }
+  catch (e) { alert("Hata: " + e.message); }
+};
+
+window.saveUcret = async function(uid) {
+  const val = Math.max(0, parseFloat(document.getElementById('ucret-' + uid).value) || 0);
+  try { await set(ref(db, "ucretler/" + uid), val); alert("Kaydedildi."); }
+  catch (e) { alert("Hata: " + e.message); }
+};
+
+window.onaylaFazla = async function(id) {
+  try { await update(ref(db, "mesai/" + id), { fazlaMesaiOnay: 'onaylandi', fazlaMesaiOnayMs: Date.now(), onaylayan: currentUser.name }); }
+  catch (e) { alert("Hata: " + e.message); }
+};
+window.reddetFazla = async function(id) {
+  try { await update(ref(db, "mesai/" + id), { fazlaMesaiOnay: 'reddedildi', fazlaMesaiOnayMs: Date.now(), onaylayan: currentUser.name }); }
+  catch (e) { alert("Hata: " + e.message); }
+};
+
+window.editMesai = async function(id) {
+  const r = state.mesai[id]; if (!r) return;
+  const giris = prompt("Giriş saati (HH:MM):", r.giris || '09:00'); if (giris === null) return;
+  const cikis = prompt("Çıkış saati (HH:MM):", r.cikis || '18:00'); if (cikis === null) return;
+  if (!/^\d{1,2}:\d{2}$/.test(giris) || !/^\d{1,2}:\d{2}$/.test(cikis)) return alert("Format: HH:MM (örn 09:15)");
+  const ayar = state.ayarlar || {};
+  const basDk = timeToDk(ayar.baslangic || '09:00'), bitDk = timeToDk(ayar.bitis || '18:00');
+  const girisDk = timeToDk(giris), cikisDk = timeToDk(cikis);
+  if (girisDk == null || cikisDk == null) return alert("Geçersiz saat.");
+  if (cikisDk < girisDk) return alert("Çıkış, girişten sonra olmalı.");
+  let erkenGelmeDk = 0, gecKalmaDk = 0, erkenCikmaDk = 0, fazlaCalismaDk = 0;
+  if (girisDk < basDk) erkenGelmeDk = basDk - girisDk;
+  if (girisDk > basDk) gecKalmaDk = girisDk - basDk;
+  if (cikisDk < bitDk) erkenCikmaDk = bitDk - cikisDk;
+  if (cikisDk > bitDk) fazlaCalismaDk = cikisDk - bitDk;
+  const effStart = Math.max(girisDk, basDk), effEnd = Math.min(cikisDk, bitDk);
+  const normalDk = Math.max(0, effEnd - effStart);
+  try { await update(ref(db, "mesai/" + id), { giris, cikis, normalDk, erkenGelmeDk, gecKalmaDk, erkenCikmaDk, fazlaCalismaDk, durum: 'kapali', updatedAt: new Date().toISOString() }); }
+  catch (e) { alert("Hata: " + e.message); }
+};
+
+window.delMesai = async function(id) {
+  const r = state.mesai[id]; if (!r) return;
+  await moveToDeleted("mesai", id, r, "Mesai");
+};
+
+function renderMesai() {
+  if (!currentUser) return;
+  const admin = isAdmin();
+  document.getElementById('mesai-personel').style.display = admin ? 'none' : 'block';
+  document.getElementById('mesai-admin').style.display = admin ? 'block' : 'none';
+  if (admin) renderMesaiAdmin(); else renderMesaiPersonel();
+}
+
+function renderMesaiPersonel() {
+  const uid = currentUser.uid, today = todayStr();
+  const all = Object.entries(state.mesai || {}).map(([k, v]) => ({ id: k, ...v }));
+  const todayRec = all.find(r => r.uid === uid && r.tarih === today);
+  const openOld = all.find(r => r.uid === uid && r.durum === 'acik' && r.tarih !== today);
+  const statusEl = document.getElementById('mp-status'), actionsEl = document.getElementById('mp-actions'), fazlaEl = document.getElementById('mp-fazla');
+  if (openOld) {
+    statusEl.innerHTML = `<div class="mesai-warn gec">⚠️ ${openOld.tarih} tarihinde açık kalan kaydınız var. Lütfen admin'e başvurun.</div>`;
+    actionsEl.innerHTML = ''; fazlaEl.style.display = 'none'; return;
+  }
+  if (!todayRec) {
+    statusEl.innerHTML = `<div class="mesai-warn info">Bugün henüz giriş yapmadınız.</div>`;
+    actionsEl.innerHTML = `<button class="mesai-big-btn mesai-in" onclick="mesaiGiris()">İŞE GİRİŞ YAPTIM<small>Butona basarak giriş yapın</small></button>`;
+    fazlaEl.style.display = 'none'; return;
+  }
+  const ayar = state.ayarlar || {};
+  const basDk = timeToDk(ayar.baslangic || '09:00'), tol = Number(ayar.toleransDk) || 5;
+  if (todayRec.durum === 'acik') {
+    const girisDk = timeToDk(todayRec.giris);
+    let warnHtml = '';
+    if (girisDk != null && basDk != null) {
+      if (girisDk < basDk) warnHtml = `<div class="mesai-warn erken">⏰ ${basDk - girisDk} dk erken geldiniz. Çalışma saatiniz ${ayar.baslangic} başlangıçlıdır.</div>`;
+      else if (girisDk > basDk + tol) warnHtml = `<div class="mesai-warn gec">⚠️ Bugün ${girisDk - basDk} dk geç kaldınız.</div>`;
+      else warnHtml = `<div class="mesai-warn ok">✅ Girişiniz kaydedildi.</div>`;
+    }
+    statusEl.innerHTML = `<div class="mesai-status"><div class="lbl">Giriş Saatiniz</div><div class="big">${todayRec.giris || '-'}</div></div>${warnHtml}`;
+    actionsEl.innerHTML = `<button class="mesai-big-btn mesai-out" onclick="mesaiCikis()">ÇIKIŞ YAPTIM<small>Butona basarak çıkış yapın</small></button>`;
+    fazlaEl.style.display = 'none'; return;
+  }
+  if (todayRec.durum === 'kapali') {
+    const normalDk = Number(todayRec.normalDk) || 0, fazlaDk = Number(todayRec.fazlaCalismaDk) || 0, fmDk = Number(todayRec.fazlaMesaiDk) || 0, fmOnay = todayRec.fazlaMesaiOnay, fmTalep = todayRec.fazlaMesaiTalep;
+    const erkenCikmaDk = Number(todayRec.erkenCikmaDk) || 0, gecKalmaDk = Number(todayRec.gecKalmaDk) || 0;
+    let html = `<div class="mesai-status"><div class="lbl">Bugün</div><div class="big">${dkToStr(normalDk)}</div><div style="font-size:11px;color:#94a3b8;margin-top:4px;">çalıştınız</div></div>`;
+    html += `<div class="mesai-warn ok">✅ Çıkışınız kaydedildi. Giriş: ${todayRec.giris} — Çıkış: ${todayRec.cikis}</div>`;
+    if (gecKalmaDk > tol) html += `<div class="mesai-warn gec">⚠️ Bugün ${gecKalmaDk} dk geç kaldınız.</div>`;
+    if (erkenCikmaDk > 0) html += `<div class="mesai-warn info">ℹ️ ${dkToStr(erkenCikmaDk)} erken çıktınız.</div>`;
+    statusEl.innerHTML = html; actionsEl.innerHTML = '';
+    if (fazlaDk > 0) {
+      fazlaEl.style.display = 'block';
+      let durumHtml = '';
+      if (fmOnay === 'onaylandi') durumHtml = `<span style="color:var(--green)">✅ ${dkToStr(fmDk)} ekstra mesai onaylandı.</span>`;
+      else if (fmOnay === 'reddedildi') durumHtml = `<span style="color:var(--red)">❌ Ekstra mesai talebiniz reddedildi.</span>`;
+      else if (fmTalep || fmOnay === 'bekliyor') durumHtml = `<span style="color:var(--amber)">⏳ ${dkToStr(fmDk)} ekstra mesai talebiniz onay bekliyor.</span>`;
+      document.getElementById('fazla-durum').innerHTML = durumHtml;
+      const quick = document.getElementById('fazla-quick');
+      const opts = [{ label: '30 dk', dk: 30 }, { label: '45 dk', dk: 45 }, { label: '1 sa', dk: 60 }, { label: '1.5 sa', dk: 90 }, { label: '2 sa', dk: 120 }];
+      if (fmOnay === 'onaylandi' || fmOnay === 'reddedildi' || fmTalep || fmOnay === 'bekliyor') {
+        quick.innerHTML = opts.map(o => `<button disabled>${o.label}</button>`).join('');
+        document.getElementById('fazla-dk').disabled = true;
+      } else {
+        quick.innerHTML = opts.map(o => `<button onclick="selectFazla(${o.dk}, this)">${o.label}</button>`).join('');
+        document.getElementById('fazla-dk').disabled = false;
+      }
+    } else {
+      fazlaEl.style.display = 'none';
+    }
+  }
+}
+
+function renderMesaiAdmin() {
+  const ay = state.ayarlar || {};
+  document.getElementById('ay-bas').value = ay.baslangic || '09:00';
+  document.getElementById('ay-bit').value = ay.bitis || '18:00';
+  document.getElementById('ay-tol').value = ay.toleransDk || 5;
+  const today = todayStr();
+  const all = Object.entries(state.mesai || {}).map(([k, v]) => ({ id: k, ...v }));
+  const todayAll = all.filter(r => r.tarih === today);
+  const personels = Object.entries(state.users || {}).filter(([uid, u]) => u.role !== 'admin');
+  let bugunHtml = '';
+  personels.forEach(([uid, u]) => {
+    const rec = todayAll.find(r => r.uid === uid);
+    let durum, giris, cikis, sure;
+    if (!rec) { durum = '<span class="pill pill-red">Gelmedi</span>'; giris = '-'; cikis = '-'; sure = '-'; }
+    else if (rec.durum === 'acik') { durum = '<span class="pill pill-green">İçeride</span>'; giris = rec.giris || '-'; cikis = '-'; sure = '-'; }
+    else { durum = '<span class="pill pill-blue">Çıktı</span>'; giris = rec.giris || '-'; cikis = rec.cikis || '-'; sure = dkToStr(Number(rec.normalDk) || 0); }
+    bugunHtml += `<tr><td><strong>${u.name || uid}</strong></td><td>${durum}</td><td>${giris}</td><td>${cikis}</td><td class="num">${sure}</td></tr>`;
+  });
+  document.getElementById('tbl-bugun').innerHTML = bugunHtml || `<tr><td colspan="5" style="text-align:center;color:var(--muted);font-size:12px;">Personel yok.</td></tr>`;
+  const pending = all.filter(r => r.fazlaMesaiTalep && !r.fazlaMesaiOnay);
+  const onayCard = document.getElementById('onay-card');
+  if (pending.length > 0) {
+    onayCard.style.display = 'block';
+    document.getElementById('tbl-onay').innerHTML = pending.map(r => {
+      const u = state.users && state.users[r.uid];
+      const name = u ? u.name : (r.name || r.uid);
+      return `<tr><td><strong>${name}</strong></td><td>${r.tarih || '-'}</td><td class="num">${dkToStr(Number(r.fazlaMesaiDk) || 0)}</td><td class="num">${dkToStr(Number(r.fazlaMesaiDk) || 0)}</td><td class="num" style="white-space:nowrap"><button class="btn btn-xs btn-green" onclick="onaylaFazla('${escAttr(r.id)}')">Onayla</button> <button class="btn btn-xs btn-red" onclick="reddetFazla('${escAttr(r.id)}')">Reddet</button></td></tr>`;
+    }).join('');
+  } else onayCard.style.display = 'none';
+  let ucretHtml = '';
+  personels.forEach(([uid, u]) => {
+    const rate = (state.ucretler && state.ucretler[uid]) || 0;
+    ucretHtml += `<tr><td><strong>${u.name || uid}</strong></td><td class="num"><input type="number" id="ucret-${uid}" value="${rate}" min="0" step="0.01" inputmode="decimal" style="width:120px;text-align:right"></td><td class="num"><button class="btn btn-xs btn-blue" onclick="saveUcret('${escAttr(uid)}')">Kaydet</button></td></tr>`;
+  });
+  document.getElementById('tbl-ucret').innerHTML = ucretHtml || `<tr><td colspan="3" style="text-align:center;color:var(--muted);font-size:12px;">Personel yok.</td></tr>`;
+  const sorted = all.slice().sort((a, b) => (b.tarih || '').localeCompare(a.tarih || ''));
+  document.getElementById('tbl-mesai').innerHTML = sorted.length === 0 ? `<tr><td colspan="6" style="text-align:center;color:var(--muted);font-size:12px;">Kayıt yok.</td></tr>` : sorted.slice(0, 100).map(r => {
+    const u = state.users && state.users[r.uid];
+    const name = u ? u.name : (r.name || r.uid);
+    let not = [];
+    if (Number(r.gecKalmaDk) > 0) not.push(`${r.gecKalmaDk} dk geç`);
+    if (Number(r.erkenGelmeDk) > 0) not.push(`${r.erkenGelmeDk} dk erken`);
+    if (Number(r.erkenCikmaDk) > 0) not.push(`${r.erkenCikmaDk} dk eksik`);
+    if (Number(r.fazlaCalismaDk) > 0) not.push(`+${r.fazlaCalismaDk} dk FM`);
+    if (r.fazlaMesaiOnay === 'onaylandi') not.push('FM onaylı');
+    if (r.fazlaMesaiOnay === 'reddedildi') not.push('FM red');
+    if (r.fazlaMesaiTalep && !r.fazlaMesaiOnay) not.push('FM bekliyor');
+    if (r.durum === 'acik') not.push('AÇIK');
+    const notStr = not.join(', ') || '-';
+    return `<tr><td><strong>${name}</strong><br><span style="font-size:11px;color:var(--muted)">${r.tarih || '-'}</span></td><td>${r.giris || '-'}</td><td>${r.cikis || '-'}</td><td class="num">${r.durum === 'kapali' ? dkToStr(Number(r.normalDk) || 0) : '-'}</td><td style="font-size:11px;color:var(--muted)">${notStr}</td><td class="num" style="white-space:nowrap"><button class="btn btn-xs btn-blue" onclick="editMesai('${escAttr(r.id)}')">✎</button> <button class="btn btn-xs btn-danger" onclick="delMesai('${escAttr(r.id)}')">✕</button></td></tr>`;
+  }).join('');
+  renderMesaiReport();
+}
+
+function renderMesaiReport() {
+  const info = document.getElementById('mesai-range-info');
+  if (info) info.textContent = (mesaiRange.mode === 'all') ? 'Tüm zamanlar.' : `Aralık: ${mesaiRange.from || '...'} → ${mesaiRange.to || '...'}`;
+  const all = Object.entries(state.mesai || {}).map(([k, v]) => ({ id: k, ...v })).filter(r => inMesaiRange(r.tarih));
+  const personels = Object.entries(state.users || {}).filter(([uid, u]) => u.role !== 'admin');
+  let rows = [];
+  personels.forEach(([uid, u]) => {
+    const recs = all.filter(r => r.uid === uid && r.durum === 'kapali');
+    if (recs.length === 0) return;
+    let totalDk = 0, totalGec = 0, totalFM = 0;
+    recs.forEach(r => { totalDk += Number(r.normalDk) || 0; totalGec += Number(r.gecKalmaDk) || 0; if (r.fazlaMesaiOnay === 'onaylandi') totalFM += Number(r.fazlaMesaiDk) || 0; });
+    const rate = Number((state.ucretler && state.ucretler[uid]) || 0);
+    const wage = ((totalDk + totalFM) / 60) * rate;
+    rows.push({ name: u.name || uid, days: recs.length, totalDk, totalGec, totalFM, wage });
+  });
+  document.getElementById('tbl-mesai-rapor').innerHTML = rows.length === 0 ? `<tr><td colspan="6" style="text-align:center;color:var(--muted);font-size:12px;">Bu aralıkta kayıt yok.</td></tr>` : rows.map(r => `<tr><td><strong>${r.name}</strong></td><td class="num">${r.days}</td><td class="num">${dkToStr(r.totalDk)}</td><td class="num" style="color:var(--red)">${r.totalGec > 0 ? dkToStr(r.totalGec) : '-'}</td><td class="num" style="color:var(--purple)">${r.totalFM > 0 ? dkToStr(r.totalFM) : '-'}</td><td class="num" style="color:var(--green)">${fmt(r.wage)}</td></tr>`).join('');
+}
+
+window.exportMesaiCSV = function() {
+  const all = Object.entries(state.mesai || {}).map(([k, v]) => ({ id: k, ...v })).filter(r => inMesaiRange(r.tarih));
+  const rows = [['Personel', 'Tarih', 'Giris', 'Cikis', 'NormalDk', 'GecKalmaDk', 'ErkenGelmeDk', 'ErkenCikmaDk', 'FazlaCalismaDk', 'FMOnay', 'FMdk']];
+  all.forEach(r => {
+    const u = state.users && state.users[r.uid];
+    rows.push([u ? u.name : r.uid, r.tarih || '', r.giris || '', r.cikis || '', Number(r.normalDk) || 0, Number(r.gecKalmaDk) || 0, Number(r.erkenGelmeDk) || 0, Number(r.erkenCikmaDk) || 0, Number(r.fazlaCalismaDk) || 0, r.fazlaMesaiOnay || '', Number(r.fazlaMesaiDk) || 0]);
+  });
+  const csv = '\uFEFF' + rows.map(r => r.map(x => `"${String(x == null ? '' : x).replace(/"/g, '""')}"`).join(';')).join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `VeLLino_Mesai_${mesaiRange.from || 'tum'}_${mesaiRange.to || ''}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+
+// ============ RENDER ANA ============
 function renderCustomCaris() {
-  const custom = customCarisArray();
-  const card = document.getElementById("custom-cari-list-card");
-  if (custom.length === 0) { card.style.display = "none"; return; }
-  card.style.display = "block";
-  document.getElementById("tbl-custom-caris").innerHTML = custom.map(c => `
-    <tr><td><strong>${c.code}</strong></td><td>${c.name}</td>
-    <td><span class="pill ${c.type === 'personel' ? 'pill-amber' : 'pill-blue'}">${c.type === 'personel' ? 'Personel' : 'Tedarikçi'}</span></td>
-    <td class="num"><button class="btn btn-xs btn-danger" onclick="delCari('${escAttr(c.key)}')">✕</button></td></tr>`).join("");
+  const custom = customCarisArray(); const card = document.getElementById("custom-cari-list-card");
+  if (custom.length === 0) { card.style.display = "none"; return; } card.style.display = "block";
+  document.getElementById("tbl-custom-caris").innerHTML = custom.map(c => `<tr><td><strong>${c.code}</strong></td><td>${c.name}</td><td><span class="pill ${c.type === 'personel' ? 'pill-amber' : 'pill-blue'}">${c.type === 'personel' ? 'Personel' : 'Tedarikçi'}</span></td><td class="num"><button class="btn btn-xs btn-danger" onclick="delCari('${escAttr(c.key)}')">✕</button></td></tr>`).join("");
 }
 
 function renderRecentActivity() {
@@ -1180,119 +1175,120 @@ function renderRecentActivity() {
   const recent = all.slice(0, 8);
   if (recent.length === 0) { document.getElementById("recent-activity").innerHTML = `<p style="text-align:center;color:var(--muted);padding:10px;font-size:12px;">Henüz hareket yok.</p>`; return; }
   const colorFor = t => t === 'Ciro' ? 'var(--green)' : t === 'Girdi' ? 'var(--amber)' : t === 'Veresiye' ? 'var(--blue)' : t === 'Neon Go' ? 'var(--teal)' : 'var(--indigo)';
-  document.getElementById("recent-activity").innerHTML = recent.map(r => `
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);gap:8px;">
-      <div style="min-width:0;flex:1;">
-        <span class="pill" style="background:${colorFor(r.type)}20;color:${colorFor(r.type)}">${r.type}</span>
-        <span style="margin-left:6px;font-size:12.5px;">${r.label}</span>
-        <br><span style="font-size:10px;color:var(--muted)">${r.tarih||'-'}${r.createdAt?' • '+formatCreatedAt(r.createdAt):''}${r.by?' • Giren: '+r.by:''}</span>
-      </div>
-      <div style="font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12.5px;">${fmt(r.amount)}</div>
-    </div>`).join("");
+  document.getElementById("recent-activity").innerHTML = recent.map(r => `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);gap:8px;"><div style="min-width:0;flex:1;"><span class="pill" style="background:${colorFor(r.type)}20;color:${colorFor(r.type)}">${r.type}</span><span style="margin-left:6px;font-size:12.5px;">${r.label}</span><br><span style="font-size:10px;color:var(--muted)">${r.tarih||'-'}${r.createdAt?' • '+formatCreatedAt(r.createdAt):''}${r.by?' • Giren: '+r.by:''}</span></div><div style="font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12.5px;">${fmt(r.amount)}</div></div>`).join("");
 }
 
 function renderAll() {
-  const cirolarF = Object.values(state.cirolar || {}).filter(c => inReportRange(c.tarih));
-  const giderlerF = Object.values(state.giderler || {}).filter(g => inReportRange(g.tarih));
-  const veresiyelerF = Object.values(state.veresiyeler || {}).filter(v => inReportRange(v.tarih));
-  const platF = Object.values(state.platformOdemeler || {}).filter(p => inReportRange(p.tarih));
-  const kuryeF = Object.values(state.kuryeKayitlari || {}).filter(k => inReportRange(k.tarih));
-  const kuryeOdemeleriF = Object.values(state.kuryeOdemeleri || {}).filter(o => inReportRange(o.tarih));
-
-  let tNakit=0, tPos=0, tOnBrutNormal=0, tDiger=0;
-  cirolarF.forEach(c => { tNakit+=c.nakit; tPos+=c.pos; tOnBrutNormal+=c.online; tDiger+=c.diger; });
-
-  let ngPaket=0, ngHak=0, ngGider=0, ngCiroOnline=0;
-  kuryeF.forEach(k => {
-    const h = kuryeHesap(k);
-    ngPaket += h.paket; ngHak += h.hak; ngGider += h.gider;
-    ngCiroOnline += h.ciro;
-  });
-
-  const tOnBrut = tOnBrutNormal + ngCiroOnline;
-  const tOnNet = tOnBrut * 0.87;
-  const tBrutCiro = tNakit + tPos + tOnBrut + tDiger;
-
-  const ngNet = ngHak - ngGider;
-  const ngOdenenRap = kuryeOdemeleriF.reduce((a,b) => a + (Number(b.tutar)||0), 0);
-  const ngKalanRap = ngNet - ngOdenenRap;
-  const ngOrt = ngPaket > 0 ? ngCiroOnline / ngPaket : 0;
-
-  const tNetCiro = tNakit + tPos + tOnNet + tDiger;
-  const tPlatYatan = platF.reduce((a,b) => a + b.tutar, 0);
-  const platKalan = (reportFilter.mode === 'all' ? (state.devirPlat || 0) : 0) + tOnNet - tPlatYatan;
-
-  let tedBorc=0, tedOdenen=0, perBorc=0, perOdenen=0;
-  giderlerF.forEach(g => { if (isPersonel(g.kalem)) { perBorc+=g.borc; perOdenen+=g.odenen; } else { tedBorc+=g.borc; tedOdenen+=g.odenen; } });
-  const topGider = tedBorc + perBorc, topOdenen = tedOdenen + perOdenen, kalanBorc = topGider - topOdenen;
-
-  let verTopBorc=0, verTopOdenen=0;
-  veresiyelerF.forEach(v => { const t = v.spco*FIYATLAR.spco + v.spcb*FIYATLAR.spcb + v.kavo*FIYATLAR.kavo + v.kavb*FIYATLAR.kavb; verTopBorc+=t; verTopOdenen+=v.odenen; });
-  const verKalan = verTopBorc - verTopOdenen;
-
-  let allPaket=0, allHak=0, allGider=0;
-  Object.values(state.kuryeKayitlari||{}).forEach(k => { const h = kuryeHesap(k); allPaket+=h.paket; allHak+=h.hak; allGider+=h.gider; });
-  const allOdenen = Object.values(state.kuryeOdemeleri||{}).reduce((a,b) => a + (Number(b.tutar)||0), 0);
-  const allKalan = (allHak - allGider) - allOdenen;
-
-  const netKar = tNetCiro - topGider - ngNet;
-
-  document.getElementById("top-brut-ciro").textContent = fmt(tBrutCiro);
-  document.getElementById("top-online-net").textContent = fmt(tOnNet);
-
-  document.getElementById("kpi-net-ciro").textContent = fmt(tNetCiro);
-  document.getElementById("kpi-gider").textContent = fmt(topGider + ngNet);
-  document.getElementById("kpi-kar").textContent = fmt(netKar);
-  document.getElementById("kpi-borc").textContent = fmt(kalanBorc + allKalan);
-  document.getElementById("kpi-plat").textContent = fmt(platKalan);
-  document.getElementById("kpi-veresiye").textContent = fmt(verKalan);
-  document.getElementById("kpi-kurye-paket").textContent = fmtInt(ngPaket) + " adet";
-  document.getElementById("kpi-kurye-kalan").textContent = fmt(allKalan);
-
-  document.getElementById("sum-nakit").textContent = fmt(tNakit);
-  document.getElementById("sum-pos").textContent = fmt(tPos);
-  document.getElementById("sum-on-brut").textContent = fmt(tOnBrut);
-  document.getElementById("sum-on-net").textContent = fmt(tOnNet);
-  document.getElementById("sum-diger").textContent = fmt(tDiger);
-  document.getElementById("sum-kurye-ciro").textContent = fmt(ngCiroOnline);
-  document.getElementById("sum-ted-gider").textContent = fmt(tedBorc);
-  document.getElementById("sum-per-gider").textContent = fmt(perBorc);
-  document.getElementById("sum-odenen").textContent = fmt(topOdenen);
-  document.getElementById("sum-kurye-brut").textContent = fmt(ngHak);
-  document.getElementById("sum-kurye-gider").textContent = fmt(ngGider);
-  document.getElementById("sum-kurye-net").textContent = fmt(ngNet);
-  document.getElementById("sum-kurye-odenen").textContent = fmt(ngOdenenRap);
-  document.getElementById("sum-kurye-ort").textContent = fmt(ngOrt);
-
-  const platEntries = Object.entries(state.platformOdemeler || {}).map(([k,p]) => ({ id:k, ...p })).sort((a,b) => (b.tarih||'').localeCompare(a.tarih||''));
-  document.getElementById("tbl-plat").innerHTML = platEntries.length === 0
-    ? `<tr><td colspan="3" style="text-align:center;color:var(--muted);font-size:12px;">Henüz yatan platform ödemesi yok.</td></tr>`
-    : platEntries.map(p => `<tr><td><strong>${p.platform}</strong><br><span style="font-size:11px;color:var(--muted)">${p.tarih}${p.not?' • '+p.not:''}${p.createdByName?' • Giren: '+p.createdByName:''}</span></td><td class="num" style="color:var(--blue)">${fmt(p.tutar)}</td><td class="num" style="white-space:nowrap"><button class="btn btn-xs btn-danger" onclick="delPlatformPay('${escAttr(p.id)}')">✕</button></td></tr>`).join("");
-
-  const ciroEntries = Object.entries(state.cirolar || {}).map(([k,c]) => ({ id:k, ...c })).sort((a,b) => (b.tarih||'').localeCompare(a.tarih||''));
-  document.getElementById("tbl-ciro").innerHTML = ciroEntries.map(c => {
-    const net = c.nakit + c.pos + c.online*0.87 + c.diger;
-    return `<tr><td>${c.tarih}${c.createdAt?`<br><span style="font-size:9.5px;color:var(--muted)">${formatCreatedAt(c.createdAt)}${c.createdByName?' • Giren: '+c.createdByName:''}</span>`:''}</td><td class="num">${fmt(c.online)}</td><td class="num" style="color:var(--green)">${fmt(net)}</td><td class="num" style="white-space:nowrap"><button class="btn btn-xs btn-blue" onclick="editCiro('${escAttr(c.id)}')">✎</button> <button class="btn btn-xs btn-danger" onclick="delCiro('${escAttr(c.id)}')">✕</button></td></tr>`;
-  }).join("");
-
-  const giderEntries = Object.entries(state.giderler || {}).map(([k,g]) => ({ id:k, ...g })).sort((a,b) => {
-    const da = a.tarih||'', db = b.tarih||''; if (db !== da) return db.localeCompare(da); return (b.createdAt||'').localeCompare(a.createdAt||'');
-  });
-  document.getElementById("tbl-gider").innerHTML = giderEntries.map(g => `<tr><td><strong>${g.kalem}</strong><br><span style="font-size:11px;color:var(--muted)">${g.tarih} • ${g.yontem}${g.not?' • '+g.not:''}</span>${g.createdAt?`<br><span style="font-size:9.5px;color:var(--muted)">Eklendi: ${formatCreatedAt(g.createdAt)}${g.createdByName?' • Giren: '+g.createdByName:''}</span>`:''}</td><td class="num">${fmt(g.borc)}</td><td class="num" style="color:var(--green)">${fmt(g.odenen)}</td><td class="num" style="white-space:nowrap"><button class="btn btn-xs btn-blue" onclick="editGider('${escAttr(g.id)}')">✎</button> <button class="btn btn-xs btn-danger" onclick="delGider('${escAttr(g.id)}')">✕</button></td></tr>`).join("");
-
+  if (!currentUser) return;
+  const admin = isAdmin();
+  if (admin) {
+    const cirolarF = Object.values(state.cirolar || {}).filter(c => inReportRange(c.tarih));
+    const giderlerF = Object.values(state.giderler || {}).filter(g => inReportRange(g.tarih));
+    const veresiyelerF = Object.values(state.veresiyeler || {}).filter(v => inReportRange(v.tarih));
+    const platF = Object.values(state.platformOdemeler || {}).filter(p => inReportRange(p.tarih));
+    const kuryeF = Object.values(state.kuryeKayitlari || {}).filter(k => inReportRange(k.tarih));
+    const kuryeOdemeleriF = Object.values(state.kuryeOdemeleri || {}).filter(o => inReportRange(o.tarih));
+    let tNakit=0, tPos=0, tOnBrutNormal=0, tDiger=0;
+    cirolarF.forEach(c => { tNakit+=c.nakit; tPos+=c.pos; tOnBrutNormal+=c.online; tDiger+=c.diger; });
+    let ngPaket=0, ngHak=0, ngGider=0, ngCiroOnline=0;
+    kuryeF.forEach(k => { const h = kuryeHesap(k); ngPaket += h.paket; ngHak += h.hak; ngGider += h.gider; ngCiroOnline += h.ciro; });
+    const tOnBrut = tOnBrutNormal + ngCiroOnline;
+    const tOnNet = tOnBrut * 0.87;
+    const tBrutCiro = tNakit + tPos + tOnBrut + tDiger;
+    const ngNet = ngHak - ngGider;
+    const ngOdenenRap = kuryeOdemeleriF.reduce((a,b) => a + (Number(b.tutar)||0), 0);
+    const ngOrt = ngPaket > 0 ? ngCiroOnline / ngPaket : 0;
+    const tNetCiro = tNakit + tPos + tOnNet + tDiger;
+    const tPlatYatan = platF.reduce((a,b) => a + b.tutar, 0);
+    const platKalan = (reportFilter.mode === 'all' ? (state.devirPlat || 0) : 0) + tOnNet - tPlatYatan;
+    let tedBorc=0, tedOdenen=0, perBorc=0, perOdenen=0;
+    giderlerF.forEach(g => { if (isPersonel(g.kalem)) { perBorc+=g.borc; perOdenen+=g.odenen; } else { tedBorc+=g.borc; tedOdenen+=g.odenen; } });
+    const topGider = tedBorc + perBorc, topOdenen = tedOdenen + perOdenen, kalanBorc = topGider - topOdenen;
+    let verTopBorc=0, verTopOdenen=0;
+    veresiyelerF.forEach(v => { const t = v.spco*FIYATLAR.spco + v.spcb*FIYATLAR.spcb + v.kavo*FIYATLAR.kavo + v.kavb*FIYATLAR.kavb; verTopBorc+=t; verTopOdenen+=v.odenen; });
+    const verKalan = verTopBorc - verTopOdenen;
+    let allPaket=0, allHak=0, allGider=0;
+    Object.values(state.kuryeKayitlari||{}).forEach(k => { const h = kuryeHesap(k); allPaket+=h.paket; allHak+=h.hak; allGider+=h.gider; });
+    const allOdenen = Object.values(state.kuryeOdemeleri||{}).reduce((a,b) => a + (Number(b.tutar)||0), 0);
+    const allKalan = (allHak - allGider) - allOdenen;
+    const netKar = tNetCiro - topGider - ngNet;
+    document.getElementById("top-brut-ciro").textContent = fmt(tBrutCiro);
+    document.getElementById("top-online-net").textContent = fmt(tOnNet);
+    document.getElementById("kpi-net-ciro").textContent = fmt(tNetCiro);
+    document.getElementById("kpi-gider").textContent = fmt(topGider + ngNet);
+    document.getElementById("kpi-kar").textContent = fmt(netKar);
+    document.getElementById("kpi-borc").textContent = fmt(kalanBorc + allKalan);
+    document.getElementById("kpi-plat").textContent = fmt(platKalan);
+    document.getElementById("kpi-veresiye").textContent = fmt(verKalan);
+    document.getElementById("kpi-kurye-paket").textContent = fmtInt(ngPaket) + " adet";
+    document.getElementById("kpi-kurye-kalan").textContent = fmt(allKalan);
+    document.getElementById("sum-nakit").textContent = fmt(tNakit);
+    document.getElementById("sum-pos").textContent = fmt(tPos);
+    document.getElementById("sum-on-brut").textContent = fmt(tOnBrut);
+    document.getElementById("sum-on-net").textContent = fmt(tOnNet);
+    document.getElementById("sum-diger").textContent = fmt(tDiger);
+    document.getElementById("sum-kurye-ciro").textContent = fmt(ngCiroOnline);
+    document.getElementById("sum-ted-gider").textContent = fmt(tedBorc);
+    document.getElementById("sum-per-gider").textContent = fmt(perBorc);
+    document.getElementById("sum-odenen").textContent = fmt(topOdenen);
+    document.getElementById("sum-kurye-brut").textContent = fmt(ngHak);
+    document.getElementById("sum-kurye-gider").textContent = fmt(ngGider);
+    document.getElementById("sum-kurye-net").textContent = fmt(ngNet);
+    document.getElementById("sum-kurye-odenen").textContent = fmt(ngOdenenRap);
+    document.getElementById("sum-kurye-ort").textContent = fmt(ngOrt);
+    const platEntries = Object.entries(state.platformOdemeler || {}).map(([k,p]) => ({ id:k, ...p })).sort((a,b) => (b.tarih||'').localeCompare(a.tarih||''));
+    document.getElementById("tbl-plat").innerHTML = platEntries.length === 0 ? `<tr><td colspan="3" style="text-align:center;color:var(--muted);font-size:12px;">Kayıt yok.</td></tr>` : platEntries.map(p => `<tr><td><strong>${p.platform}</strong><br><span style="font-size:11px;color:var(--muted)">${p.tarih}${p.not?' • '+p.not:''}${p.createdByName?' • Giren: '+p.createdByName:''}</span></td><td class="num" style="color:var(--blue)">${fmt(p.tutar)}</td><td class="num" style="white-space:nowrap"><button class="btn btn-xs btn-danger" onclick="delPlatformPay('${escAttr(p.id)}')">✕</button></td></tr>`).join("");
+    const ciroEntries = Object.entries(state.cirolar || {}).map(([k,c]) => ({ id:k, ...c })).sort((a,b) => (b.tarih||'').localeCompare(a.tarih||''));
+    document.getElementById("tbl-ciro").innerHTML = ciroEntries.map(c => { const net = c.nakit + c.pos + c.online*0.87 + c.diger; return `<tr><td>${c.tarih}${c.createdAt?`<br><span style="font-size:9.5px;color:var(--muted)">${formatCreatedAt(c.createdAt)}${c.createdByName?' • Giren: '+c.createdByName:''}</span>`:''}</td><td class="num">${fmt(c.online)}</td><td class="num" style="color:var(--green)">${fmt(net)}</td><td class="num" style="white-space:nowrap"><button class="btn btn-xs btn-blue" onclick="editCiro('${escAttr(c.id)}')">✎</button> <button class="btn btn-xs btn-danger" onclick="delCiro('${escAttr(c.id)}')">✕</button></td></tr>`; }).join("");
+    const giderEntries = Object.entries(state.giderler || {}).map(([k,g]) => ({ id:k, ...g })).sort((a,b) => { const da = a.tarih||'', db = b.tarih||''; if (db !== da) return db.localeCompare(da); return (b.createdAt||'').localeCompare(a.createdAt||''); });
+    document.getElementById("tbl-gider").innerHTML = giderEntries.map(g => `<tr><td><strong>${g.kalem}</strong><br><span style="font-size:11px;color:var(--muted)">${g.tarih} • ${g.yontem}${g.not?' • '+g.not:''}</span>${g.createdAt?`<br><span style="font-size:9.5px;color:var(--muted)">Eklendi: ${formatCreatedAt(g.createdAt)}${g.createdByName?' • Giren: '+g.createdByName:''}</span>`:''}</td><td class="num">${fmt(g.borc)}</td><td class="num" style="color:var(--green)">${fmt(g.odenen)}</td><td class="num" style="white-space:nowrap"><button class="btn btn-xs btn-blue" onclick="editGider('${escAttr(g.id)}')">✎</button> <button class="btn btn-xs btn-danger" onclick="delGider('${escAttr(g.id)}')">✕</button></td></tr>`).join("");
+    const kuryeEntries = Object.entries(state.kuryeKayitlari || {}).map(([k,x]) => ({ id:k, ...x })).sort((a,b) => { const da = a.tarih||'', db = b.tarih||''; if (db !== da) return db.localeCompare(da); return (b.createdAt||'').localeCompare(a.createdAt||''); });
+    document.getElementById("tbl-kurye").innerHTML = kuryeEntries.length === 0 ? `<tr><td colspan="7" style="text-align:center;color:var(--muted);font-size:12px;">Kayıt yok.</td></tr>` : kuryeEntries.map(k => { const h = kuryeHesap(k); return `<tr><td>${k.tarih||'-'}${k.createdByName?`<br><span style="font-size:9.5px;color:var(--muted)">Giren: ${k.createdByName}</span>`:''}</td><td class="num">${fmtInt(h.paket)}</td><td class="num">${fmt(h.ciro)}</td><td class="num">${fmt(h.ort)}</td><td class="num" style="color:var(--teal)">${fmt(h.hak)}</td><td class="num" style="color:var(--red)">${fmt(h.gider)}</td><td class="num" style="white-space:nowrap"><button class="btn btn-xs btn-blue" onclick="editKuryeKayit('${escAttr(k.id)}')">✎</button> <button class="btn btn-xs btn-danger" onclick="delKuryeKayit('${escAttr(k.id)}')">✕</button></td></tr>`; }).join("");
+    const kuryeOdemeEntries = Object.entries(state.kuryeOdemeleri || {}).map(([k,o]) => ({ id:k, ...o })).sort((a,b) => { const da = a.tarih||'', db = b.tarih||''; if (db !== da) return db.localeCompare(da); return (b.createdAt||'').localeCompare(a.createdAt||''); });
+    document.getElementById("tbl-kurye-odeme").innerHTML = kuryeOdemeEntries.length === 0 ? `<tr><td colspan="5" style="text-align:center;color:var(--muted);font-size:12px;">Kayıt yok.</td></tr>` : kuryeOdemeEntries.map(o => `<tr><td>${o.tarih||'-'}</td><td style="font-size:11px;color:var(--muted)">${o.not||'-'}</td><td class="num" style="color:var(--amber)">${fmt(o.tutar)}</td><td style="font-size:11px">${o.createdByName||'-'}</td><td class="num"><button class="btn btn-xs btn-danger" onclick="delKuryeOdeme('${escAttr(o.id)}')">✕</button></td></tr>`).join("");
+    let hPaket=0, hHak=0, hGider=0, hCiro=0;
+    Object.values(state.kuryeKayitlari||{}).filter(k => inKuryeRange(k.tarih)).forEach(k => { const h = kuryeHesap(k); hPaket+=h.paket; hHak+=h.hak; hGider+=h.gider; hCiro+=h.ciro; });
+    const hNet = hHak - hGider;
+    const hOdenen = Object.values(state.kuryeOdemeleri||{}).filter(o => inKuryeRange(o.tarih)).reduce((a,b) => a + (Number(b.tutar)||0), 0);
+    const hOrt = hPaket > 0 ? hCiro / hPaket : 0;
+    document.getElementById("ozet-ng-paket").textContent = fmtInt(hPaket) + " adet";
+    document.getElementById("ozet-ng-brut").textContent = fmt(hHak);
+    document.getElementById("ozet-ng-gider").textContent = fmt(hGider);
+    document.getElementById("ozet-ng-net").textContent = fmt(hNet);
+    document.getElementById("ozet-ng-odenen").textContent = fmt(hOdenen);
+    document.getElementById("ozet-ng-kalan").textContent = fmt(hNet - hOdenen);
+    document.getElementById("ozet-ng-ort").textContent = fmt(hOrt);
+    document.getElementById("ozet-tedarikci").innerHTML = getAllCaris().filter(c => c.type === 'tedarikci').map(c => { const rows = Object.values(state.giderler || {}).filter(x => x.kalem === c.name); const alim = rows.reduce((a,b) => a + b.borc, 0), od = rows.reduce((a,b) => a + b.odenen, 0), kal = alim - od; return `<tr class="clickable" onclick="showCariHistory(this.dataset.name)" data-name="${escAttr(c.name)}"><td><strong>${c.code}</strong> ${c.name}</td><td class="num">${fmt(alim)}</td><td class="num">${fmt(od)}</td><td class="num"><span class="pill ${kal > 0 ? 'pill-red' : 'pill-green'}">${fmt(kal)}</span></td></tr>`; }).join("");
+    document.getElementById("ozet-personel").innerHTML = getAllCaris().filter(c => c.type === 'personel').map(c => { const rows = Object.values(state.giderler || {}).filter(x => x.kalem === c.name); const hak = rows.reduce((a,b) => a + b.borc, 0), od = rows.reduce((a,b) => a + b.odenen, 0), kal = hak - od; return `<tr class="clickable" onclick="showCariHistory(this.dataset.name)" data-name="${escAttr(c.name)}"><td><strong>${c.code}</strong> ${c.name}</td><td class="num">${fmt(hak)}</td><td class="num">${fmt(od)}</td><td class="num"><span class="pill ${kal > 0 ? 'pill-amber' : 'pill-green'}">${fmt(kal)}</span></td></tr>`; }).join("");
+    document.getElementById("ozet-musteri").innerHTML = ISLETMELER.map(isl => { const rows = Object.values(state.veresiyeler || {}).filter(x => x.isletme === isl); const spco = rows.reduce((a,b) => a + b.spco, 0), spcb = rows.reduce((a,b) => a + b.spcb, 0), kavo = rows.reduce((a,b) => a + b.kavo, 0), kavb = rows.reduce((a,b) => a + b.kavb, 0), adet = spco + spcb + kavo + kavb, borc = spco*FIYATLAR.spco + spcb*FIYATLAR.spcb + kavo*FIYATLAR.kavo + kavb*FIYATLAR.kavb, od = rows.reduce((a,b) => a + b.odenen, 0), kal = borc - od; return `<tr class="clickable" onclick="showVeresiyeHistory(this.dataset.name)" data-name="${escAttr(isl)}"><td><strong>${isl}</strong></td><td class="num">${adet} ad.<br><span style="font-size:9.5px;color:var(--muted)">S:${spco}/${spcb} K:${kavo}/${kavb}</span></td><td class="num">${fmt(borc)}</td><td class="num"><span class="pill ${kal > 0 ? 'pill-blue' : 'pill-green'}">${fmt(kal)}</span></td></tr>`; }).join("");
+    const delCard = document.getElementById("deleted-card");
+    const silinenEntries = Object.entries(state.silinenler || {}).map(([k, x]) => ({ id:k, ...x })).sort((a,b) => (b.silinmeMs||0) - (a.silinmeMs||0));
+    delCard.style.display = "block";
+    document.getElementById("tbl-silinen").innerHTML = silinenEntries.length === 0 ? `<tr><td colspan="6" style="text-align:center;color:var(--muted);font-size:12px;">Silinen kayıt yok.</td></tr>` : silinenEntries.map(x => {
+      const o = x.orijinal || {}, tur = x.tur || '-';
+      let aciklama = "-", tutar = 0;
+      if (tur === "cirolar") { tutar = (o.nakit||0) + (o.pos||0) + (o.online||0)*0.87 + (o.diger||0); aciklama = `Nakit ${o.nakit||0} | POS ${o.pos||0} | Online ${o.online||0} | Diğer ${o.diger||0}`; }
+      else if (tur === "giderler") { tutar = o.borc || o.odenen || 0; aciklama = `${o.kalem||'-'} • ${o.yontem||'-'}${o.not?' • '+o.not:''}`; }
+      else if (tur === "veresiyeler") { tutar = (o.spco||0)*FIYATLAR.spco + (o.spcb||0)*FIYATLAR.spcb + (o.kavo||0)*FIYATLAR.kavo + (o.kavb||0)*FIYATLAR.kavb; aciklama = `${o.isletme||'-'} S:${o.spco||0}/${o.spcb||0} K:${o.kavo||0}/${o.kavb||0}`; }
+      else if (tur === "kuryeKayitlari") { const h = kuryeHesap(o); tutar = h.hak; aciklama = `${h.paket} paket • ciro ${fmt(h.ciro)}`; }
+      else if (tur === "kuryeOdemeleri") { tutar = o.tutar || 0; aciklama = o.not || "Neon Go ödeme"; }
+      else if (tur === "platformOdemeler") { tutar = o.tutar || 0; aciklama = `${o.platform||'-'}${o.not?' • '+o.not:''}`; }
+      else if (tur === "mesai") { tutar = 0; aciklama = `${o.tarih||'-'} ${o.giris||''} → ${o.cikis||''} (${dkToStr(Number(o.normalDk)||0)})`; }
+      const tarih = o.tarih || '-';
+      return `<tr><td><span class="pill pill-red">${x.label || tur}</span></td><td style="font-size:11px">${tarih}<br><span style="color:var(--muted)">${aciklama}</span></td><td class="num">${fmt(tutar)}</td><td style="font-size:11px">${x.silenAd||'-'}</td><td style="font-size:10px;color:var(--muted)">${formatCreatedAt(x.silinmeIso)||'-'}</td><td class="num"><button class="btn btn-xs btn-danger" onclick="hardDelSilinen('${escAttr(x.id)}')">Kalıcı Sil</button></td></tr>`;
+    }).join("");
+    renderCustomCaris();
+    renderRecentActivity();
+  }
+  // Veresiye tablosu (admin + personel)
   const now = new Date();
   const six = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 6, 0, 0, 0);
   if (now < six) six.setDate(six.getDate() - 1);
   const vardiyaBaslangicMs = six.getTime();
   const verEntriesRaw = Object.entries(state.veresiyeler || {}).map(([k,v]) => ({ id:k, ...v }));
-  const verEntriesFiltered = isAdmin() ? verEntriesRaw : verEntriesRaw.filter(v => {
-    const ms = Number(v.createdAtMs);
-    return ms && ms >= vardiyaBaslangicMs;
-  });
-  const verEntries = verEntriesFiltered.sort((a,b) => {
-    const da = a.tarih||'', db = b.tarih||''; if (db !== da) return db.localeCompare(da); return (b.createdAt||'').localeCompare(a.createdAt||'');
-  });
-  const canManage = isAdmin();
+  const verEntriesFiltered = admin ? verEntriesRaw : verEntriesRaw.filter(v => { const ms = Number(v.createdAtMs); return ms && ms >= vardiyaBaslangicMs; });
+  const verEntries = verEntriesFiltered.sort((a,b) => { const da = a.tarih||'', db = b.tarih||''; if (db !== da) return db.localeCompare(da); return (b.createdAt||'').localeCompare(a.createdAt||''); });
+  const canManage = admin;
   document.getElementById("tbl-veresiye").innerHTML = verEntries.map(v => {
     const adet = v.spco + v.spcb + v.kavo + v.kavb;
     const tutar = v.spco*FIYATLAR.spco + v.spcb*FIYATLAR.spcb + v.kavo*FIYATLAR.kavo + v.kavb*FIYATLAR.kavb;
@@ -1300,165 +1296,34 @@ function renderAll() {
     const ms = Number(v.createdAtMs) || 0;
     const within5min = ms && (Date.now() - ms) <= 300000;
     const canEditThis = canManage || (isMine && within5min);
-    const actions = (canEditThis ? `<button class="btn btn-xs btn-blue" onclick="editVeresiye('${escAttr(v.id)}')">✎</button>` : '') +
-      (canManage ? ` <button class="btn btn-xs btn-danger" onclick="delVeresiye('${escAttr(v.id)}')">✕</button>` : '');
+    const actions = (canEditThis ? `<button class="btn btn-xs btn-blue" onclick="editVeresiye('${escAttr(v.id)}')">✎</button>` : '') + (canManage ? ` <button class="btn btn-xs btn-danger" onclick="delVeresiye('${escAttr(v.id)}')">✕</button>` : '');
     return `<tr><td><strong>${v.isletme}</strong><br><span style="font-size:11px;color:var(--muted)">${v.tarih||'-'}</span><br><span style="font-size:10px;color:var(--muted)">Giren: ${v.createdByName||'-'}</span></td><td>${adet} ad.</td><td class="num">${fmt(tutar)}</td><td class="num" style="color:var(--green)">${fmt(v.odenen)}</td><td class="num" style="white-space:nowrap">${actions}</td></tr>`;
   }).join("");
-
-  const kuryeEntries = Object.entries(state.kuryeKayitlari || {}).map(([k,x]) => ({ id:k, ...x })).sort((a,b) => {
-    const da = a.tarih||'', db = b.tarih||''; if (db !== da) return db.localeCompare(da); return (b.createdAt||'').localeCompare(a.createdAt||'');
-  });
-  document.getElementById("tbl-kurye").innerHTML = kuryeEntries.length === 0
-    ? `<tr><td colspan="7" style="text-align:center;color:var(--muted);font-size:12px;">Henüz Neon Go kaydı yok.</td></tr>`
-    : kuryeEntries.map(k => {
-      const h = kuryeHesap(k);
-      const actions = `<button class="btn btn-xs btn-blue" onclick="editKuryeKayit('${escAttr(k.id)}')">✎</button> <button class="btn btn-xs btn-danger" onclick="delKuryeKayit('${escAttr(k.id)}')">✕</button>`;
-      return `<tr><td>${k.tarih||'-'}${k.createdByName?`<br><span style="font-size:9.5px;color:var(--muted)">Giren: ${k.createdByName}</span>`:''}</td><td class="num">${fmtInt(h.paket)}</td><td class="num">${fmt(h.ciro)}</td><td class="num">${fmt(h.ort)}</td><td class="num" style="color:var(--teal)">${fmt(h.hak)}</td><td class="num" style="color:var(--red)">${fmt(h.gider)}</td><td class="num" style="white-space:nowrap">${actions}</td></tr>`;
-    }).join("");
-
-  const kuryeOdemeEntries = Object.entries(state.kuryeOdemeleri || {}).map(([k,o]) => ({ id:k, ...o })).sort((a,b) => {
-    const da = a.tarih||'', db = b.tarih||''; if (db !== da) return db.localeCompare(da); return (b.createdAt||'').localeCompare(a.createdAt||'');
-  });
-  document.getElementById("tbl-kurye-odeme").innerHTML = kuryeOdemeEntries.length === 0
-    ? `<tr><td colspan="5" style="text-align:center;color:var(--muted);font-size:12px;">Henüz Neon Go ödemesi yok.</td></tr>`
-    : kuryeOdemeEntries.map(o => {
-      const actions = `<button class="btn btn-xs btn-danger" onclick="delKuryeOdeme('${escAttr(o.id)}')">✕</button>`;
-      return `<tr><td>${o.tarih||'-'}</td><td style="font-size:11px;color:var(--muted)">${o.not||'-'}</td><td class="num" style="color:var(--amber)">${fmt(o.tutar)}</td><td style="font-size:11px">${o.createdByName||'-'}</td><td class="num">${actions}</td></tr>`;
-    }).join("");
-
-  let hPaket=0, hHak=0, hGider=0, hCiro=0;
-  Object.values(state.kuryeKayitlari||{}).filter(k => inKuryeRange(k.tarih)).forEach(k => {
-    const h = kuryeHesap(k); hPaket+=h.paket; hHak+=h.hak; hGider+=h.gider; hCiro+=h.ciro;
-  });
-  const hNet = hHak - hGider;
-  const hOdenen = Object.values(state.kuryeOdemeleri||{}).filter(o => inKuryeRange(o.tarih)).reduce((a,b) => a + (Number(b.tutar)||0), 0);
-  const hKalan = hNet - hOdenen;
-  const hOrt = hPaket > 0 ? hCiro / hPaket : 0;
-  document.getElementById("ozet-ng-paket").textContent = fmtInt(hPaket) + " adet";
-  document.getElementById("ozet-ng-brut").textContent = fmt(hHak);
-  document.getElementById("ozet-ng-gider").textContent = fmt(hGider);
-  document.getElementById("ozet-ng-net").textContent = fmt(hNet);
-  document.getElementById("ozet-ng-odenen").textContent = fmt(hOdenen);
-  document.getElementById("ozet-ng-kalan").textContent = fmt(hKalan);
-  document.getElementById("ozet-ng-ort").textContent = fmt(hOrt);
-
-  document.getElementById("ozet-tedarikci").innerHTML = getAllCaris().filter(c => c.type === 'tedarikci').map(c => {
-    const rows = Object.values(state.giderler || {}).filter(x => x.kalem === c.name);
-    const alim = rows.reduce((a,b) => a + b.borc, 0);
-    const od = rows.reduce((a,b) => a + b.odenen, 0);
-    const kal = alim - od;
-    return `<tr class="clickable" onclick="showCariHistory(this.dataset.name)" data-name="${escAttr(c.name)}"><td><strong>${c.code}</strong> ${c.name}</td><td class="num">${fmt(alim)}</td><td class="num">${fmt(od)}</td><td class="num"><span class="pill ${kal > 0 ? 'pill-red' : 'pill-green'}">${fmt(kal)}</span></td></tr>`;
-  }).join("");
-
-  document.getElementById("ozet-personel").innerHTML = getAllCaris().filter(c => c.type === 'personel').map(c => {
-    const rows = Object.values(state.giderler || {}).filter(x => x.kalem === c.name);
-    const hak = rows.reduce((a,b) => a + b.borc, 0);
-    const od = rows.reduce((a,b) => a + b.odenen, 0);
-    const kal = hak - od;
-    return `<tr class="clickable" onclick="showCariHistory(this.dataset.name)" data-name="${escAttr(c.name)}"><td><strong>${c.code}</strong> ${c.name}</td><td class="num">${fmt(hak)}</td><td class="num">${fmt(od)}</td><td class="num"><span class="pill ${kal > 0 ? 'pill-amber' : 'pill-green'}">${fmt(kal)}</span></td></tr>`;
-  }).join("");
-
-  document.getElementById("ozet-musteri").innerHTML = ISLETMELER.map(isl => {
-    const rows = Object.values(state.veresiyeler || {}).filter(x => x.isletme === isl);
-    const spco = rows.reduce((a,b) => a + b.spco, 0);
-    const spcb = rows.reduce((a,b) => a + b.spcb, 0);
-    const kavo = rows.reduce((a,b) => a + b.kavo, 0);
-    const kavb = rows.reduce((a,b) => a + b.kavb, 0);
-    const adet = spco + spcb + kavo + kavb;
-    const borc = spco*FIYATLAR.spco + spcb*FIYATLAR.spcb + kavo*FIYATLAR.kavo + kavb*FIYATLAR.kavb;
-    const od = rows.reduce((a,b) => a + b.odenen, 0);
-    const kal = borc - od;
-    return `<tr class="clickable" onclick="showVeresiyeHistory(this.dataset.name)" data-name="${escAttr(isl)}"><td><strong>${isl}</strong></td><td class="num">${adet} ad.<br><span style="font-size:9.5px;color:var(--muted)">S:${spco}/${spcb} K:${kavo}/${kavb}</span></td><td class="num">${fmt(borc)}</td><td class="num"><span class="pill ${kal > 0 ? 'pill-blue' : 'pill-green'}">${fmt(kal)}</span></td></tr>`;
-  }).join("");
-
-  // Silinen Kayıtlar (sadece admin)
-  const delCard = document.getElementById("deleted-card");
-  const silinenEntries = Object.entries(state.silinenler || {}).map(([k, x]) => ({ id:k, ...x }))
-    .sort((a,b) => (b.silinmeMs||0) - (a.silinmeMs||0));
-  if (isAdmin()) {
-    delCard.style.display = "block";
-    document.getElementById("tbl-silinen").innerHTML = silinenEntries.length === 0
-      ? `<tr><td colspan="6" style="text-align:center;color:var(--muted);font-size:12px;">Silinen kayıt yok.</td></tr>`
-      : silinenEntries.map(x => {
-        const o = x.orijinal || {};
-        const tur = x.tur || '-';
-        let aciklama = "-";
-        let tutar = 0;
-        if (tur === "cirolar") { tutar = (o.nakit||0) + (o.pos||0) + (o.online||0)*0.87 + (o.diger||0); aciklama = `Nakit ${o.nakit||0} | POS ${o.pos||0} | Online ${o.online||0} | Diğer ${o.diger||0}`; }
-        else if (tur === "giderler") { tutar = o.borc || o.odenen || 0; aciklama = `${o.kalem||'-'} • ${o.yontem||'-'}${o.not?' • '+o.not:''}`; }
-        else if (tur === "veresiyeler") { tutar = (o.spco||0)*FIYATLAR.spco + (o.spcb||0)*FIYATLAR.spcb + (o.kavo||0)*FIYATLAR.kavo + (o.kavb||0)*FIYATLAR.kavb; aciklama = `${o.isletme||'-'} S:${o.spco||0}/${o.spcb||0} K:${o.kavo||0}/${o.kavb||0}`; }
-        else if (tur === "kuryeKayitlari") { const h = kuryeHesap(o); tutar = h.hak; aciklama = `${h.paket} paket • ciro ${fmt(h.ciro)}`; }
-        else if (tur === "kuryeOdemeleri") { tutar = o.tutar || 0; aciklama = o.not || "Neon Go ödeme"; }
-        else if (tur === "platformOdemeler") { tutar = o.tutar || 0; aciklama = `${o.platform||'-'}${o.not?' • '+o.not:''}`; }
-        const tarih = o.tarih || '-';
-        return `<tr>
-          <td><span class="pill pill-red">${x.label || tur}</span></td>
-          <td style="font-size:11px">${tarih}<br><span style="color:var(--muted)">${aciklama}</span></td>
-          <td class="num">${fmt(tutar)}</td>
-          <td style="font-size:11px">${x.silenAd||'-'}</td>
-          <td style="font-size:10px;color:var(--muted)">${formatCreatedAt(x.silinmeIso)||'-'}</td>
-          <td class="num"><button class="btn btn-xs btn-danger" onclick="hardDelSilinen('${escAttr(x.id)}')">Kalıcı Sil</button></td>
-        </tr>`;
-      }).join("");
-  } else {
-    delCard.style.display = "none";
-  }
-
-  renderCustomCaris();
-  renderRecentActivity();
+  renderMesai();
 }
 
 window.exportReportCSV = function() {
   const rows = [['Tur','Tarih','Aciklama','Tutar','Odenen','Giren']];
-  Object.values(state.cirolar||{}).filter(c=>inReportRange(c.tarih)).forEach(c=>{
-    const net = c.nakit + c.pos + c.online*0.87 + c.diger;
-    rows.push(['Ciro', c.tarih, `Nakit ${c.nakit} | POS ${c.pos} | Online ${c.online} | Diger ${c.diger}`, net, '', c.createdByName||'']);
-  });
-  Object.values(state.giderler||{}).filter(g=>inReportRange(g.tarih)).forEach(g=>{
-    rows.push(['Gider', g.tarih, `${g.kalem} (${g.yontem})${g.not?' - '+g.not:''}`, g.borc, g.odenen, g.createdByName||'']);
-  });
-  Object.values(state.veresiyeler||{}).filter(v=>inReportRange(v.tarih)).forEach(v=>{
-    const tutar = v.spco*FIYATLAR.spco + v.spcb*FIYATLAR.spcb + v.kavo*FIYATLAR.kavo + v.kavb*FIYATLAR.kavb;
-    rows.push(['Veresiye', v.tarih, `${v.isletme} S:${v.spco}/${v.spcb} K:${v.kavo}/${v.kavb}`, tutar, v.odenen, v.createdByName||'']);
-  });
-  Object.values(state.kuryeKayitlari||{}).filter(k=>inReportRange(k.tarih)).forEach(k=>{
-    const h = kuryeHesap(k);
-    rows.push(['Neon Go', k.tarih, `${h.paket} paket x ${KURYE_BIRIM} (ciro ${h.ciro}, ort ${h.ort.toFixed(2)})`, h.hak, h.gider, k.createdByName||'']);
-  });
-  Object.values(state.kuryeOdemeleri||{}).filter(o=>inReportRange(o.tarih)).forEach(o=>{
-    rows.push(['Neon Go Ödeme', o.tarih, `${o.not||''}`, o.tutar, '', o.createdByName||'']);
-  });
-  Object.values(state.platformOdemeler||{}).filter(p=>inReportRange(p.tarih)).forEach(p=>{
-    rows.push(['Platform', p.tarih, `${p.platform}${p.not?' - '+p.not:''}`, p.tutar, '', p.createdByName||'']);
-  });
+  Object.values(state.cirolar||{}).filter(c=>inReportRange(c.tarih)).forEach(c=>{ const net = c.nakit + c.pos + c.online*0.87 + c.diger; rows.push(['Ciro', c.tarih, `Nakit ${c.nakit} | POS ${c.pos} | Online ${c.online} | Diger ${c.diger}`, net, '', c.createdByName||'']); });
+  Object.values(state.giderler||{}).filter(g=>inReportRange(g.tarih)).forEach(g=>{ rows.push(['Gider', g.tarih, `${g.kalem} (${g.yontem})${g.not?' - '+g.not:''}`, g.borc, g.odenen, g.createdByName||'']); });
+  Object.values(state.veresiyeler||{}).filter(v=>inReportRange(v.tarih)).forEach(v=>{ const tutar = v.spco*FIYATLAR.spco + v.spcb*FIYATLAR.spcb + v.kavo*FIYATLAR.kavo + v.kavb*FIYATLAR.kavb; rows.push(['Veresiye', v.tarih, `${v.isletme} S:${v.spco}/${v.spcb} K:${v.kavo}/${v.kavb}`, tutar, v.odenen, v.createdByName||'']); });
+  Object.values(state.kuryeKayitlari||{}).filter(k=>inReportRange(k.tarih)).forEach(k=>{ const h = kuryeHesap(k); rows.push(['Neon Go', k.tarih, `${h.paket} paket x ${KURYE_BIRIM} (ciro ${h.ciro}, ort ${h.ort.toFixed(2)})`, h.hak, h.gider, k.createdByName||'']); });
+  Object.values(state.kuryeOdemeleri||{}).filter(o=>inReportRange(o.tarih)).forEach(o=>{ rows.push(['Neon Go Ödeme', o.tarih, `${o.not||''}`, o.tutar, '', o.createdByName||'']); });
+  Object.values(state.platformOdemeler||{}).filter(p=>inReportRange(p.tarih)).forEach(p=>{ rows.push(['Platform', p.tarih, `${p.platform}${p.not?' - '+p.not:''}`, p.tutar, '', p.createdByName||'']); });
   const csv = '\uFEFF' + rows.map(r => r.map(x => `"${String(x==null?'':x).replace(/"/g,'""')}"`).join(';')).join('\r\n');
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `VeLLino_Rapor_${reportFilter.from||'tum'}_${reportFilter.to||''}.csv`;
+  const a = document.createElement('a'); a.href = url; a.download = `VeLLino_Rapor_${reportFilter.from||'tum'}_${reportFilter.to||''}.csv`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(url), 1000);
 };
 
 function collectStateForExport() {
-  return {
-    devirPlat: state.devirPlat,
-    caris: customCarisArray().map(c => ({ code: c.code, name: c.name, type: c.type, createdAt: c.createdAt })),
-    cirolar: Object.values(state.cirolar || {}),
-    platformOdemeler: Object.values(state.platformOdemeler || {}),
-    giderler: Object.values(state.giderler || {}),
-    veresiyeler: Object.values(state.veresiyeler || {}),
-    kuryeKayitlari: Object.values(state.kuryeKayitlari || {}),
-    kuryeOdemeleri: Object.values(state.kuryeOdemeleri || {}),
-    silinenler: Object.values(state.silinenler || {})
-  };
+  return { devirPlat: state.devirPlat, caris: customCarisArray().map(c => ({ code: c.code, name: c.name, type: c.type, createdAt: c.createdAt })), cirolar: Object.values(state.cirolar || {}), platformOdemeler: Object.values(state.platformOdemeler || {}), giderler: Object.values(state.giderler || {}), veresiyeler: Object.values(state.veresiyeler || {}), kuryeKayitlari: Object.values(state.kuryeKayitlari || {}), kuryeOdemeleri: Object.values(state.kuryeOdemeleri || {}), silinenler: Object.values(state.silinenler || {}), mesai: Object.values(state.mesai || {}), ayarlar: state.ayarlar || {}, ucretler: state.ucretler || {} };
 }
 window.exportBackup = function() {
   const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(collectStateForExport(), null, 2));
-  const a = document.createElement("a");
-  a.setAttribute("href", dataStr);
-  a.setAttribute("download", "VeLLino_Muhasebe_Yedek_" + new Date().toISOString().slice(0,10) + ".json");
+  const a = document.createElement("a"); a.setAttribute("href", dataStr); a.setAttribute("download", "VeLLino_Muhasebe_Yedek_" + new Date().toISOString().slice(0,10) + ".json");
   document.body.appendChild(a); a.click(); a.remove();
 };
 window.importBackup = async function(ev) {
@@ -1468,23 +1333,20 @@ window.importBackup = async function(ev) {
     try {
       const imported = JSON.parse(e.target.result);
       if (!confirm("Bu yedek mevcut bulut verilerinize EKLENECEK. Devam edilsin mi?")) { ev.target.value = ""; return; }
-      const now = new Date().toISOString();
-      const dev = deviceId();
+      const now = new Date().toISOString(), dev = deviceId();
       if (imported.devirPlat != null) await set(ref(db, "devirPlat"), Number(imported.devirPlat) || 0);
-      for (const c of (imported.caris || [])) {
-        if (!c.code || !c.name) continue;
-        if (findCariByCode(c.code) || findCariByName(c.name)) continue;
-        await set(push(ref(db, "caris")), { code: String(c.code), name: c.name, type: c.type === "personel" ? "personel" : "tedarikci", createdAt: c.createdAt || now, deviceId: dev });
-      }
+      if (imported.ayarlar) await set(ref(db, "ayarlar"), imported.ayarlar);
+      for (const c of (imported.caris || [])) { if (!c.code || !c.name) continue; if (findCariByCode(c.code) || findCariByName(c.name)) continue; await set(push(ref(db, "caris")), { code: String(c.code), name: c.name, type: c.type === "personel" ? "personel" : "tedarikci", createdAt: c.createdAt || now, deviceId: dev }); }
       for (const c of (imported.cirolar || [])) { const { id, ...rest } = c; await set(push(ref(db, "cirolar")), { ...rest, createdAt: rest.createdAt || now, deviceId: dev }); }
       for (const p of (imported.platformOdemeler || [])) { const { id, ...rest } = p; await set(push(ref(db, "platformOdemeler")), { ...rest, createdAt: rest.createdAt || now, deviceId: dev }); }
       for (const g of (imported.giderler || [])) { const { id, ...rest } = g; await set(push(ref(db, "giderler")), { ...rest, createdAt: rest.createdAt || now, deviceId: dev }); }
       for (const v of (imported.veresiyeler || [])) { const { id, ...rest } = v; await set(push(ref(db, "veresiyeler")), { ...rest, createdAt: rest.createdAt || now, deviceId: dev }); }
       for (const k of (imported.kuryeKayitlari || [])) { const { id, ...rest } = k; await set(push(ref(db, "kuryeKayitlari")), { ...rest, createdAt: rest.createdAt || now, deviceId: dev }); }
       for (const o of (imported.kuryeOdemeleri || [])) { const { id, ...rest } = o; await set(push(ref(db, "kuryeOdemeleri")), { ...rest, createdAt: rest.createdAt || now, deviceId: dev }); }
-      alert("Yedek başarıyla yüklendi ve buluta eklendi!");
-    } catch (err) { alert("Dosya okunamadı veya geçersiz yedek: " + err.message); }
-    finally { ev.target.value = ""; }
+      for (const m of (imported.mesai || [])) { const { id, ...rest } = m; await set(push(ref(db, "mesai")), { ...rest, createdAt: rest.createdAt || now, deviceId: dev }); }
+      if (imported.ucretler) { for (const [uid, v] of Object.entries(imported.ucretler)) { await set(ref(db, "ucretler/" + uid), v); } }
+      alert("Yedek yüklendi!");
+    } catch (err) { alert("Hata: " + err.message); } finally { ev.target.value = ""; }
   };
   reader.readAsText(file);
 };
@@ -1494,6 +1356,3 @@ document.addEventListener("focusin", e => { const t = e.target; if (!t.matches("
 
 initUI();
 renderAll();
-</script>
-</body>
-</html>
