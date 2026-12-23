@@ -409,7 +409,7 @@
     </div>
     <div id="mesai-admin" style="display:none;">
       <div class="card">
-        <div class="card-title">Mesai Ayarları</div>
+        <div class="card-title">Genel Mesai Ayarları (varsayılan)</div>
         <div class="form-row">
           <div class="form-group"><label>Mesai Başlangıç</label><input type="time" id="ay-bas"></div>
           <div class="form-group"><label>Mesai Bitiş</label><input type="time" id="ay-bit"></div>
@@ -418,6 +418,24 @@
           <div class="form-group"><label>Geç Kalma Toleransı (dk)</label><input type="number" id="ay-tol" min="0" inputmode="numeric"></div>
           <div class="form-group" style="display:flex;align-items:flex-end;"><button class="btn btn-blue" style="margin-top:0" onclick="saveAyarlar()">Ayarları Kaydet</button></div>
         </div>
+        <p style="font-size:11px;color:var(--muted);">Gece vardiyası için başlangıç &gt; bitiş olabilir (örn. 23:00 → 05:00).</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Personel Yönetimi <span style="font-size:10px;font-weight:400;color:var(--muted)">manuel ekle / sil</span></div>
+        <div class="form-row">
+          <div class="form-group"><label>Kullanıcı Adı (email öneki)</label><input type="text" id="np-username" placeholder="örn: ahmet" autocapitalize="none" spellcheck="false"></div>
+          <div class="form-group"><label>Görünen Ad</label><input type="text" id="np-name" placeholder="örn: Ahmet"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Rol</label>
+            <select id="np-role">
+              <option value="personel">Personel</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <div class="form-group" style="display:flex;align-items:flex-end;"><button class="btn btn-green" style="margin-top:0" onclick="addPersonel()">+ Personel Ekle</button></div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Kullanıcı Adı</th><th>Ad</th><th>Rol</th><th></th></tr></thead><tbody id="tbl-personeller"></tbody></table></div>
       </div>
       <div class="card"><div class="card-title">Bugünün Durumu</div><div class="table-wrap"><table><thead><tr><th>Personel</th><th>Durum</th><th>Giriş</th><th>Çıkış</th><th class="num">Süre</th></tr></thead><tbody id="tbl-bugun"></tbody></table></div></div>
       <div class="card" id="onay-card" style="display:none">
@@ -425,8 +443,8 @@
         <div class="table-wrap"><table><thead><tr><th>Personel</th><th>Tarih</th><th class="num">Talep</th><th class="num">Onaylanacak</th><th></th></tr></thead><tbody id="tbl-onay"></tbody></table></div>
       </div>
       <div class="card">
-        <div class="card-title">Saatlik Ücretler <span style="font-size:10px;font-weight:400;color:var(--muted)">sadece admin görür</span></div>
-        <div class="table-wrap"><table><thead><tr><th>Personel</th><th class="num">Saatlik Ücret (₺)</th><th></th></tr></thead><tbody id="tbl-ucret"></tbody></table></div>
+        <div class="card-title">Personel Ücret & Mesai Saatleri <span style="font-size:10px;font-weight:400;color:var(--muted)">sadece admin görür</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Personel</th><th>Başlangıç</th><th>Bitiş</th><th class="num">Saatlik Ücret (₺)</th><th></th></tr></thead><tbody id="tbl-ucret"></tbody></table></div>
       </div>
       <div class="card"><div class="card-title">Mesai Kayıtları</div><div class="table-wrap"><table><thead><tr><th>Tarih / Personel</th><th>Giriş</th><th>Çıkış</th><th class="num">Süre</th><th>Not</th><th></th></tr></thead><tbody id="tbl-mesai"></tbody></table></div></div>
       <div class="card">
@@ -466,8 +484,7 @@
   </div>
 </div>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+<script type="module">import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getDatabase, ref, onValue, push, set, update, remove, get } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
@@ -496,7 +513,7 @@ const DEFAULT_CARIS = [
   ...PERSONELLER.map((name,i)=>({code:String(201+i),name,type:"personel",isDefault:true}))
 ];
 
-let state = { devirPlat:0, caris:{}, cirolar:{}, platformOdemeler:{}, giderler:{}, veresiyeler:{}, kuryeKayitlari:{}, kuryeOdemeleri:{}, silinenler:{}, mesai:{}, ayarlar:{baslangic:'09:00',bitis:'18:00',toleransDk:5}, ucretler:{}, users:{} };
+let state = { devirPlat:0, caris:{}, cirolar:{}, platformOdemeler:{}, giderler:{}, veresiyeler:{}, kuryeKayitlari:{}, kuryeOdemeleri:{}, silinenler:{}, mesai:{}, ayarlar:{baslangic:'09:00',bitis:'18:00',toleransDk:5,personel:{}}, ucretler:{}, users:{} };
 let currentUser = null;
 let reportFilter = { mode:'all', from:'', to:'' };
 let kuryeRange = { mode:'week', from:'', to:'' };
@@ -515,6 +532,34 @@ function pad2(n){ return String(n).padStart(2,'0'); }
 function dstr(d){ return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
 function timeToDk(s){ if(!s) return null; const m=String(s).match(/^(\d{1,2}):(\d{2})$/); if(!m) return null; const h=parseInt(m[1],10), mn=parseInt(m[2],10); if(isNaN(h)||isNaN(mn)||h<0||h>23||mn<0||mn>59) return null; return h*60+mn; }
 function dkToStr(dk){ dk=Number(dk)||0; if(dk<=0) return '0 dk'; const h=Math.floor(dk/60), m=dk%60; if(h===0) return `${m} dk`; if(m===0) return `${h} sa`; return `${h} sa ${m} dk`; }
+
+function getAyarForUid(uid){
+  const g = state.ayarlar || {};
+  const p = (g.personel && g.personel[uid]) || {};
+  return {
+    baslangic: p.baslangic || g.baslangic || '09:00',
+    bitis: p.bitis || g.bitis || '18:00',
+    toleransDk: (p.toleransDk != null ? p.toleransDk : (g.toleransDk != null ? g.toleransDk : 5))
+  };
+}
+
+// Vardiya hesabı: girisDk, cikisDk, basDk, bitDk; gece yarısını geçen vardiyaları destekler
+function hesaplaVardiya(girisDk, cikisDk, basDk, bitDk){
+  let cikis = cikisDk;
+  if (cikis < girisDk) cikis += 1440;
+  let bas = basDk, bit = bitDk;
+  if (bit <= bas) bit += 1440;
+  let giris = girisDk;
+  if (bas > 720 && giris < 720) giris += 1440;
+  let erkenGelmeDk=0, gecKalmaDk=0, erkenCikmaDk=0, fazlaCalismaDk=0;
+  if (giris < bas) erkenGelmeDk = bas - giris;
+  if (giris > bas) gecKalmaDk = giris - bas;
+  if (cikis < bit) erkenCikmaDk = bit - cikis;
+  if (cikis > bit) fazlaCalismaDk = cikis - bit;
+  const effStart = Math.max(giris, bas), effEnd = Math.min(cikis, bit);
+  const normalDk = Math.max(0, effEnd - effStart);
+  return { normalDk, erkenGelmeDk, gecKalmaDk, erkenCikmaDk, fazlaCalismaDk };
+}
 
 async function ensureProfile(user){
   const uid = user.uid;
@@ -575,7 +620,7 @@ function attachListeners(){
   onValue(ref(db,".info/connected"), snap=>{ connected=!!snap.val(); const b=document.getElementById("sync-badge"); if(connected){ b.textContent="● CANLI"; b.classList.remove("offline"); } else { b.textContent="● ÇEVRİMDIŞI"; b.classList.add("offline"); } });
   onValue(ref(db,"veresiyeler"), snap=>{ state.veresiyeler=snap.val()||{}; renderAll(); });
   onValue(ref(db,"mesai"), snap=>{ state.mesai=snap.val()||{}; renderAll(); });
-  onValue(ref(db,"ayarlar"), snap=>{ state.ayarlar=snap.val()||{baslangic:'09:00',bitis:'18:00',toleransDk:5}; renderAll(); });
+  onValue(ref(db,"ayarlar"), snap=>{ state.ayarlar=snap.val()||{baslangic:'09:00',bitis:'18:00',toleransDk:5,personel:{}}; renderAll(); });
   if(isAdmin()){
     onValue(ref(db,"ucretler"), snap=>{ state.ucretler=snap.val()||{}; renderAll(); });
     onValue(ref(db,"users"), snap=>{ state.users=snap.val()||{}; renderAll(); });
@@ -754,6 +799,25 @@ window.showVeresiyeHistory = function(isletme){
   document.getElementById("modal-title").textContent=isletme; document.getElementById("modal-body").innerHTML=html; document.getElementById("modal-overlay").style.display="flex"; document.body.style.overflow="hidden";
 };
 
+window.addPersonel = async function(){
+  const username=document.getElementById("np-username").value.trim().toLowerCase();
+  const name=document.getElementById("np-name").value.trim();
+  const role=document.getElementById("np-role").value;
+  if(!username||!name) return alert("Kullanıcı adı ve ad zorunlu.");
+  if(!/^[a-z0-9._-]+$/.test(username)) return alert("Kullanıcı adı sadece küçük harf, rakam, . _ - olabilir.");
+  const email = username + "@vellino.local";
+  const existing = Object.entries(state.users||{}).find(([uid,u]) => u && (u.name||'').toLowerCase() === name.toLowerCase());
+  if(existing) return alert("Bu ad zaten kayıtlı.");
+  alert("Lütfen önce Firebase Authentication → Users'ta " + email + " hesabını oluşturun, sonra buraya aynı kullanıcı adını ekleyin. (Bu ekran sadece yetki verir.)");
+};
+
+window.delPersonel = async function(uid){
+  const u = state.users && state.users[uid]; if(!u) return;
+  if(u.role === 'admin'){ const admins = Object.entries(state.users||{}).filter(([k,x])=>x && x.role==='admin'); if(admins.length <= 1) return alert("Son admin silinemez."); }
+  if(!confirm(`${u.name||uid} kullanıcısı silinsin mi? (Authentication'daki hesabı silmez, sadece yetkiyi kaldırır)`)) return;
+  try { await remove(ref(db,"users/"+uid)); } catch(e){ alert("Hata: "+e.message); }
+};
+
 window.mesaiGiris = async function(){
   if(!currentUser) return;
   const uid=currentUser.uid, today=todayStr(), now=new Date();
@@ -771,15 +835,12 @@ window.mesaiCikis = async function(){
   const rec=all.find(r=>r.uid===uid && r.tarih===today && r.durum==='acik');
   if(!rec) return alert("Açık kayıt yok.");
   const cikis=pad2(now.getHours())+':'+pad2(now.getMinutes());
-  const ayar=state.ayarlar||{}; const basDk=timeToDk(ayar.baslangic||'09:00'), bitDk=timeToDk(ayar.bitis||'18:00'); const girisDk=timeToDk(rec.giris), cikisDk=timeToDk(cikis);
+  const ayar=getAyarForUid(uid);
+  const basDk=timeToDk(ayar.baslangic), bitDk=timeToDk(ayar.bitis);
+  const girisDk=timeToDk(rec.giris), cikisDk=timeToDk(cikis);
   if(basDk==null||bitDk==null||girisDk==null||cikisDk==null) return alert("Saat hesaplanamadı.");
-  let erkenGelmeDk=0, gecKalmaDk=0, erkenCikmaDk=0, fazlaCalismaDk=0;
-  if(girisDk<basDk) erkenGelmeDk=basDk-girisDk;
-  if(girisDk>basDk) gecKalmaDk=girisDk-basDk;
-  if(cikisDk<bitDk) erkenCikmaDk=bitDk-cikisDk;
-  if(cikisDk>bitDk) fazlaCalismaDk=cikisDk-bitDk;
-  const effStart=Math.max(girisDk,basDk), effEnd=Math.min(cikisDk,bitDk), normalDk=Math.max(0,effEnd-effStart);
-  try{ await update(ref(db,"mesai/"+rec.id),{cikis,cikisMs:now.getTime(),durum:'kapali',normalDk,erkenGelmeDk,gecKalmaDk,erkenCikmaDk,fazlaCalismaDk,updatedAt:now.toISOString()}); }
+  const h = hesaplaVardiya(girisDk, cikisDk, basDk, bitDk);
+  try{ await update(ref(db,"mesai/"+rec.id),{cikis,cikisMs:now.getTime(),durum:'kapali',normalDk:h.normalDk,erkenGelmeDk:h.erkenGelmeDk,gecKalmaDk:h.gecKalmaDk,erkenCikmaDk:h.erkenCikmaDk,fazlaCalismaDk:h.fazlaCalismaDk,updatedAt:now.toISOString()}); }
   catch(e){ alert("Çıkış kaydedilemedi: "+e.message); }
 };
 window.selectFazla = function(dk, btn){ selectedFazlaDk=dk; document.querySelectorAll('#fazla-quick button').forEach(b=>b.classList.remove('sel')); btn.classList.add('sel'); document.getElementById('fazla-dk').value=''; };
@@ -792,24 +853,21 @@ window.gonderFazlaMesai = async function(){
   try{ await update(ref(db,"mesai/"+rec.id),{fazlaMesaiDk:dk,fazlaMesaiTalep:true,fazlaMesaiTalepMs:Date.now()}); selectedFazlaDk=null; alert("Talebiniz admin onayına gönderildi."); }
   catch(e){ alert("Gönderilemedi: "+e.message); }
 };
-window.saveAyarlar = async function(){ const bas=document.getElementById('ay-bas').value||'09:00', bit=document.getElementById('ay-bit').value||'18:00', tol=Math.max(0,parseInt(document.getElementById('ay-tol').value,10)||0); try{ await set(ref(db,"ayarlar"),{baslangic:bas,bitis:bit,toleransDk:tol}); alert("Kaydedildi."); }catch(e){ alert("Hata: "+e.message); } };
-window.saveUcret = async function(uid){ const val=Math.max(0,parseFloat(document.getElementById('ucret-'+uid).value)||0); try{ await set(ref(db,"ucretler/"+uid),val); alert("Kaydedildi."); }catch(e){ alert("Hata: "+e.message); } };
+window.saveAyarlar = async function(){ const bas=document.getElementById('ay-bas').value||'09:00', bit=document.getElementById('ay-bit').value||'18:00', tol=Math.max(0,parseInt(document.getElementById('ay-tol').value,10)||0); try{ const cur=state.ayarlar||{}; await set(ref(db,"ayarlar"),{baslangic:bas,bitis:bit,toleransDk:tol,personel:cur.personel||{}}); alert("Kaydedildi."); }catch(e){ alert("Hata: "+e.message); } };
+window.saveUcret = async function(uid){ const val=Math.max(0,parseFloat(document.getElementById('ucret-'+uid).value)||0); const bas=document.getElementById('bas-'+uid).value||'09:00'; const bit=document.getElementById('bit-'+uid).value||'18:00'; try{ await set(ref(db,"ucretler/"+uid),val); await update(ref(db,"ayarlar/personel/"+uid),{baslangic:bas,bitis:bit}); alert("Kaydedildi."); }catch(e){ alert("Hata: "+e.message); } };
 window.onaylaFazla = async function(id){ try{ await update(ref(db,"mesai/"+id),{fazlaMesaiOnay:'onaylandi',fazlaMesaiOnayMs:Date.now(),onaylayan:currentUser.name}); }catch(e){ alert("Hata: "+e.message); } };
 window.reddetFazla = async function(id){ try{ await update(ref(db,"mesai/"+id),{fazlaMesaiOnay:'reddedildi',fazlaMesaiOnayMs:Date.now(),onaylayan:currentUser.name}); }catch(e){ alert("Hata: "+e.message); } };
 window.editMesai = async function(id){
-  const r=state.mesai[id]; if(!r) return;
-  const giris=prompt("Giriş saati (HH:MM):", r.giris||'09:00'); if(giris===null) return;
-  const cikis=prompt("Çıkış saati (HH:MM):", r.cikis||'18:00'); if(cikis===null) return;
+  const r0=state.mesai[id]; if(!r0) return;
+  const giris=prompt("Giriş saati (HH:MM):", r0.giris||'09:00'); if(giris===null) return;
+  const cikis=prompt("Çıkış saati (HH:MM):", r0.cikis||'18:00'); if(cikis===null) return;
   if(!/^\d{1,2}:\d{2}$/.test(giris)||!/^\d{1,2}:\d{2}$/.test(cikis)) return alert("Format: HH:MM (örn 09:15)");
-  const ayar=state.ayarlar||{}; const basDk=timeToDk(ayar.baslangic||'09:00'), bitDk=timeToDk(ayar.bitis||'18:00'); const girisDk=timeToDk(giris), cikisDk=timeToDk(cikis);
-  if(girisDk==null||cikisDk==null) return alert("Geçersiz saat."); if(cikisDk<girisDk) return alert("Çıkış, girişten sonra olmalı.");
-  let erkenGelmeDk=0, gecKalmaDk=0, erkenCikmaDk=0, fazlaCalismaDk=0;
-  if(girisDk<basDk) erkenGelmeDk=basDk-girisDk;
-  if(girisDk>basDk) gecKalmaDk=girisDk-basDk;
-  if(cikisDk<bitDk) erkenCikmaDk=bitDk-cikisDk;
-  if(cikisDk>bitDk) fazlaCalismaDk=cikisDk-bitDk;
-  const effStart=Math.max(girisDk,basDk), effEnd=Math.min(cikisDk,bitDk), normalDk=Math.max(0,effEnd-effStart);
-  try{ await update(ref(db,"mesai/"+id),{giris,cikis,normalDk,erkenGelmeDk,gecKalmaDk,erkenCikmaDk,fazlaCalismaDk,durum:'kapali',updatedAt:new Date().toISOString()}); }catch(e){ alert("Hata: "+e.message); }
+  const ayar=getAyarForUid(r0.uid);
+  const basDk=timeToDk(ayar.baslangic), bitDk=timeToDk(ayar.bitis);
+  const girisDk=timeToDk(giris), cikisDk=timeToDk(cikis);
+  if(girisDk==null||cikisDk==null) return alert("Geçersiz saat.");
+  const h = hesaplaVardiya(girisDk, cikisDk, basDk, bitDk);
+  try{ await update(ref(db,"mesai/"+id),{giris,cikis,normalDk:h.normalDk,erkenGelmeDk:h.erkenGelmeDk,gecKalmaDk:h.gecKalmaDk,erkenCikmaDk:h.erkenCikmaDk,fazlaCalismaDk:h.fazlaCalismaDk,durum:'kapali',updatedAt:new Date().toISOString()}); }catch(e){ alert("Hata: "+e.message); }
 };
 window.delMesai = async function(id){ const r=state.mesai[id]; if(!r) return; await moveToDeleted("mesai", id, r, "Mesai"); };
 
@@ -829,10 +887,16 @@ function renderMesaiPersonel(){
   const statusEl=document.getElementById('mp-status'), actionsEl=document.getElementById('mp-actions'), fazlaEl=document.getElementById('mp-fazla');
   if(openOld){ statusEl.innerHTML=`<div class="mesai-warn gec">⚠️ ${openOld.tarih} tarihinde açık kalan kaydınız var. Lütfen admin'e başvurun.</div>`; actionsEl.innerHTML=''; fazlaEl.style.display='none'; return; }
   if(!todayRec){ statusEl.innerHTML=`<div class="mesai-warn info">Bugün henüz giriş yapmadınız.</div>`; actionsEl.innerHTML=`<button class="mesai-big-btn mesai-in" onclick="mesaiGiris()">İŞE GİRİŞ YAPTIM<small>Butona basarak giriş yapın</small></button>`; fazlaEl.style.display='none'; return; }
-  const ayar=state.ayarlar||{}; const basDk=timeToDk(ayar.baslangic||'09:00'), tol=Number(ayar.toleransDk)||5;
+  const ayar=getAyarForUid(uid);
+  const basDk=timeToDk(ayar.baslangic), bitDk=timeToDk(ayar.bitis), tol=Number(ayar.toleransDk)||5;
   if(todayRec.durum==='acik'){
     const girisDk=timeToDk(todayRec.giris); let warnHtml='';
-    if(girisDk!=null && basDk!=null){ if(girisDk<basDk) warnHtml=`<div class="mesai-warn erken">⏰ ${basDk-girisDk} dk erken geldiniz. Çalışma saatiniz ${ayar.baslangic} başlangıçlıdır.</div>`; else if(girisDk>basDk+tol) warnHtml=`<div class="mesai-warn gec">⚠️ Bugün ${girisDk-basDk} dk geç kaldınız.</div>`; else warnHtml=`<div class="mesai-warn ok">✅ Girişiniz kaydedildi.</div>`; }
+    if(girisDk!=null && basDk!=null && bitDk!=null){
+      const h = hesaplaVardiya(girisDk, girisDk, basDk, bitDk);
+      if(h.erkenGelmeDk > 0) warnHtml=`<div class="mesai-warn erken">⏰ ${h.erkenGelmeDk} dk erken geldiniz. Çalışma saatiniz ${ayar.baslangic} başlangıçlıdır.</div>`;
+      else if(h.gecKalmaDk > tol) warnHtml=`<div class="mesai-warn gec">⚠️ Bugün ${h.gecKalmaDk} dk geç kaldınız.</div>`;
+      else warnHtml=`<div class="mesai-warn ok">✅ Girişiniz kaydedildi.</div>`;
+    }
     statusEl.innerHTML=`<div class="mesai-status"><div class="lbl">Giriş Saatiniz</div><div class="big">${todayRec.giris||'-'}</div></div>${warnHtml}`;
     actionsEl.innerHTML=`<button class="mesai-big-btn mesai-out" onclick="mesaiCikis()">ÇIKIŞ YAPTIM<small>Butona basarak çıkış yapın</small></button>`;
     fazlaEl.style.display='none'; return;
@@ -867,6 +931,15 @@ function renderMesaiAdmin(){
   const all=Object.entries(state.mesai||{}).map(([k,v])=>({id:k,...v}));
   const todayAll=all.filter(r=>r.tarih===today);
   const personels=Object.entries(state.users||{}).filter(([uid,u])=>u.role!=='admin');
+
+  const tblPersoneller=document.getElementById('tbl-personeller');
+  if(tblPersoneller){
+    const allUsers=Object.entries(state.users||{});
+    tblPersoneller.innerHTML=allUsers.length===0?`<tr><td colspan="4" style="text-align:center;color:var(--muted);font-size:12px;">Kullanıcı yok.</td></tr>`:allUsers.map(([uid,u])=>{
+      return `<tr><td><strong>${u.username||(u.name||uid)}</strong><br><span style="font-size:10px;color:var(--muted)">${uid.slice(0,8)}…</span></td><td>${u.name||'-'}</td><td><span class="pill ${u.role==='admin'?'pill-purple':'pill-blue'}">${u.role==='admin'?'Admin':'Personel'}</span></td><td class="num"><button class="btn btn-xs btn-danger" onclick="delPersonel('${escAttr(uid)}')">Sil</button></td></tr>`;
+    }).join('');
+  }
+
   let bugunHtml='';
   personels.forEach(([uid,u])=>{
     const rec=todayAll.find(r=>r.uid===uid);
@@ -887,8 +960,15 @@ function renderMesaiAdmin(){
     }).join('');
   } else onayCard.style.display='none';
   let ucretHtml='';
-  personels.forEach(([uid,u])=>{ const rate=(state.ucretler && state.ucretler[uid])||0; ucretHtml+=`<tr><td><strong>${u.name||uid}</strong></td><td class="num"><input type="number" id="ucret-${uid}" value="${rate}" min="0" step="0.01" inputmode="decimal" style="width:120px;text-align:right"></td><td class="num"><button class="btn btn-xs btn-blue" onclick="saveUcret('${escAttr(uid)}')">Kaydet</button></td></tr>`; });
-  document.getElementById('tbl-ucret').innerHTML=ucretHtml||`<tr><td colspan="3" style="text-align:center;color:var(--muted);font-size:12px;">Personel yok.</td></tr>`;
+  const genelAy=state.ayarlar||{};
+  personels.forEach(([uid,u])=>{
+    const rate=(state.ucretler && state.ucretler[uid])||0;
+    const pAy=(genelAy.personel && genelAy.personel[uid])||{};
+    const pBas=pAy.baslangic||genelAy.baslangic||'09:00';
+    const pBit=pAy.bitis||genelAy.bitis||'18:00';
+    ucretHtml+=`<tr><td><strong>${u.name||uid}</strong></td><td><input type="time" id="bas-${uid}" value="${pBas}" style="width:110px;min-height:38px;padding:6px"></td><td><input type="time" id="bit-${uid}" value="${pBit}" style="width:110px;min-height:38px;padding:6px"></td><td class="num"><input type="number" id="ucret-${uid}" value="${rate}" min="0" step="0.01" inputmode="decimal" style="width:110px;text-align:right;min-height:38px;padding:6px"></td><td class="num"><button class="btn btn-xs btn-blue" onclick="saveUcret('${escAttr(uid)}')">Kaydet</button></td></tr>`;
+  });
+  document.getElementById('tbl-ucret').innerHTML=ucretHtml||`<tr><td colspan="5" style="text-align:center;color:var(--muted);font-size:12px;">Personel yok.</td></tr>`;
   const sorted=all.slice().sort((a,b)=>(b.tarih||'').localeCompare(a.tarih||''));
   document.getElementById('tbl-mesai').innerHTML=sorted.length===0?`<tr><td colspan="6" style="text-align:center;color:var(--muted);font-size:12px;">Kayıt yok.</td></tr>`:sorted.slice(0,100).map(r=>{
     const u=state.users && state.users[r.uid]; const name=u?u.name:(r.name||r.uid);
